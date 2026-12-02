@@ -5,7 +5,11 @@ GIFs playing; the HTML pages open in a browser from a local checkout (`open demo
 
 ## The real rig
 
-The Prusa i3 MK3S colony picker running (sped up 10 times):
+Two runs side by side, aligned step by step (pick, tube, ethanol, home; step times read by eye):
+
+![Two real runs, synchronised](media/prototype_runs_synced.gif)
+
+The two runs on their own (sped up 10 times):
 
 | Run 1 | Run 2 |
 |---|---|

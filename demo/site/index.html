@@ -283,6 +283,7 @@ details.table-view summary { cursor: pointer; font-weight: 600; color: var(--lin
 .score-table tbody tr + tr td { border-top: 1px solid var(--rule); }
 
 /* bench */
+.gifs.synced { display: block; } .gifs.synced img { width: 100%; height: auto; max-width: 560px; }
 .bench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 72px); align-items: start; }
 @media (max-width: 900px) { .bench { grid-template-columns: minmax(0, 1fr); } }
 .gifs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 0; }
@@ -591,16 +592,12 @@ footer p strong { color: var(--sheet-ink); }
     <h2 id="b-h">From simulation to the bench</h2>
     <div class="bench">
       <div>
-        <figure class="gifs">
+        <figure class="gifs synced">
           <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="stills/prototype_run1_10x_still.jpg">
-            <img src="../media/prototype_run1_10x.gif" width="360" height="640" loading="lazy" alt="The real Prusa colony picker, sped up ten times: the pin lowers onto an agar plate and then travels to a culture tube held at the right.">
+            <source media="(prefers-reduced-motion: reduce)" srcset="../media/prototype_runs_synced_still.jpg">
+            <img src="../media/prototype_runs_synced.gif" width="450" height="483" loading="lazy" alt="Two runs of the real Prusa colony picker side by side, aligned so both do the same step at the same moment: pick a colony from the agar, dip into the tube, rinse the pin in ethanol, and go back up, with a four-step tracker underneath.">
           </picture>
-          <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="stills/prototype_run2_10x_still.jpg">
-            <img src="../media/prototype_run2_10x.gif" width="360" height="640" loading="lazy" alt="A second run of the real colony picker, sped up ten times, moving between the plate and the tubes.">
-          </picture>
-          <figcaption style="grid-column: 1 / -1">Two runs of the real rig, sped up ten times. The pin hangs below the nozzle; the plate sits at the front of the bed and the tubes at the right.</figcaption>
+          <figcaption style="grid-column: 1 / -1">Two runs of the real rig side by side, aligned step by step so both pick, dip into the tube, rinse in ethanol and go home at the same moment (the step times were read by eye; 8 times faster).</figcaption>
         </figure>
       </div>
       <div>
