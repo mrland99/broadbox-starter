@@ -1,0 +1,23 @@
+{
+ "_comment": "Copy to hardware/rig.json and fill in. Measure before lowering z_floor_mm. Units: mm and mm/min.",
+ "port": "/dev/cu.usbmodem14101",
+ "baud": 115200,
+ "start_mm": [240, 105, 180],
+ "go_to_start_first": true,
+ "pin_length_mm": null,
+ "z_floor_mm": 100,
+ "travel_z_mm": 180,
+ "z_max_mm": 200,
+ "feed_xy": 1200,
+ "feed_z": 300,
+ "camera_index": null,
+ "capture_size": [1920, 1080],
+ "photo_size": [960, 540],
+ "max_photos": 12,
+ "settle_s": 0.7,
+ "autofocus": true,
+ "focus": null,
+ "save_full_resolution": false,
+ "touch_endstop": null,
+ "touch_step_mm": 0.5
+}

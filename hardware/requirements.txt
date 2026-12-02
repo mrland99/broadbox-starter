@@ -1,0 +1,6 @@
+pyserial>=3.5
+opencv-python-headless>=4.8
+numpy>=1.26
+pillow>=10
+jsonschema>=4.18
+pytest>=8

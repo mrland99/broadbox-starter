@@ -1,0 +1,6 @@
+# Output from tests, smoke checks and dry runs. Live runs (runs/live) are not ignored: photos are about
+# 0.3 to 1 MB each, so check the size before committing a long session.
+runs/tests/
+runs/smoke/
+runs/dry/
+__pycache__/
