@@ -24,6 +24,8 @@ var = next(v for v in cfg["variants"] if v["name"] == "nozzle_camera")
 V = {**var["settings"], **json.load(open(BOX / "private" / "variants.json"))["nozzle_camera"]}
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 H = S.instances(seed, V)["hidden"]
+# Square the camera to the grid for the slides; in the sandbox its turn is hidden and a few degrees off.
+H["ncam"]["turn"] = float(np.radians(90.0))
 C = S.COLOURS
 K = 2.0                                     # map pixels per mm
 MW, MH = int(250 * K), int(210 * K)

@@ -728,7 +728,7 @@ const DECK = {
 })();
 // Illustrative nozzle camera: about 80 degrees wide, about 25 mm in front of the nozzle, lens 15 mm above it.
 const W = PUBLIC.img[0], H = PUBLIC.img[1];
-const CAM = { dx: 4, dy: -25, lens: 15, turn: 3 * Math.PI / 180, bodyHalf: [14, 10] };
+const CAM = { dx: 0, dy: -25, lens: 15, turn: 0, bodyHalf: [14, 10] };   // square to the grid on this page
 CAM.focal = (W / 2) / Math.tan((80 * Math.PI / 180) / 2);
 const COS = Math.cos(CAM.turn), SIN = Math.sin(CAM.turn);
 let interacted = false;
@@ -821,8 +821,7 @@ function renderPhoto(ctx, n) {
   for (const gy of PUBLIC.gridY) line(P(PUBLIC.gridX[0], gy, 0), P(PUBLIC.gridX[PUBLIC.gridX.length - 1], gy, 0));
   const d = DECK.dish, w = DECK.wash, r = DECK.rack, rOut = d.rIn + d.wall;
   const things = [[d.rim, "dish"], [w.rim, "wash"], [r.top, "rack"]].concat(Object.entries(DECK.tubes).map(([k, t]) => [t.rim, k]));
-  things.sort((a, b) => a[0] - b[0]);
-  for (const [, what] of things) {
+  const drawObject = what => {
     if (what === "dish") {
       walls(circle(d.x, d.y, rOut), 0, d.rim, C.dish);
       poly(circle(d.x, d.y, rOut), d.rim, C.dish);
@@ -840,15 +839,43 @@ function renderPhoto(ctx, n) {
       poly(circle(t.x, t.y, DECK.tubeOuter), t.rim, C.tube);
       poly(circle(t.x, t.y, DECK.tubeInner), t.rim, C.tubeLiquid);
     }
-  }
-  const a = P(n.x, n.y, n.z), b = P(n.x, n.y, n.z - DECK.pin);         // the pin below the nozzle
-  if (a && b) {
-    const fTip = CAM.focal / (CAM.lens + DECK.pin);
-    ctx.strokeStyle = C.pin; ctx.lineWidth = Math.max(2, Math.round(0.8 * fTip)); ctx.lineCap = "butt";
+  };
+  // The pin is drawn in depth order with everything else, so taller things drawn after a piece cover it, and the
+  // part inside a tube, the ethanol box or the dish shows only through that container's opening (as a camera sees it).
+  const fTip = CAM.focal / (CAM.lens + DECK.pin);
+  const pinW = Math.max(2, Math.round(0.8 * fTip)), tipR = Math.max(2, 0.6 * fTip);
+  let container = null;
+  for (const t of Object.values(DECK.tubes)) if (Math.hypot(n.x - t.x, n.y - t.y) < DECK.tubeInner) container = [t.rim, circle(t.x, t.y, DECK.tubeInner)];
+  if (Math.abs(n.x - w.x) < w.hx - w.wall && Math.abs(n.y - w.y) < w.hy - w.wall)
+    container = [w.rim, rect(w.x - w.hx + w.wall, w.y - w.hy + w.wall, w.x + w.hx - w.wall, w.y + w.hy - w.wall)];
+  if (Math.hypot(n.x - d.x, n.y - d.y) < d.rIn) container = [d.rim, circle(d.x, d.y, d.rIn)];
+  const drawPin = (zHi, zLo, withTip, clip) => {
+    const a = P(n.x, n.y, zHi), b = P(n.x, n.y, zLo);
+    if (!a || !b) return;
+    ctx.save();
+    if (clip) {
+      const pts = clip[1].map(([x, y]) => P(x, y, clip[0]));
+      if (!pts.every(Boolean)) { ctx.restore(); return; }
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.clip();
+    }
+    ctx.strokeStyle = C.pin; ctx.lineWidth = pinW; ctx.lineCap = "butt";
     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-    const rt = Math.max(2, 0.6 * fTip);
-    ctx.fillStyle = C.tip; ctx.beginPath(); ctx.arc(b[0], b[1], rt, 0, 2 * Math.PI); ctx.fill();
+    if (withTip) { ctx.fillStyle = C.tip; ctx.beginPath(); ctx.arc(b[0], b[1], tipR, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.restore();
+  };
+  const zTop = n.z, zTip = n.z - DECK.pin;
+  const items = things.map(([top, what]) => [top, 0, () => drawObject(what)]);
+  let lowestFree = zTip;
+  if (container && zTip < container[0]) {
+    lowestFree = Math.min(container[0], zTop);
+    items.push([container[0] + 1e-6, 1, () => drawPin(lowestFree, zTip, true, container)]);
   }
+  for (let hi = zTop; hi > lowestFree + 1e-9; hi -= 1) {
+    const lo = Math.max(lowestFree, hi - 1);
+    items.push([lo, 1, () => drawPin(hi, lo, lo === zTip, null)]);
+  }
+  items.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  for (const it of items) it[2]();
 }
 
 /* ============================================================================================================

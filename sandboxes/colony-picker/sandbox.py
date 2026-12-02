@@ -306,7 +306,7 @@ def render_nozzle_photo(hidden, v, xn, yn, zn):
     """What the camera beside the nozzle sees with the nozzle at (xn, yn, zn): a flat-coloured perspective picture.
     Each object is drawn as its walls (the hull of its outline at its base and at its top) and then its top surface,
     lowest objects first, so taller things cover what lies behind them."""
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageChops, ImageDraw
     c, pin = COLOURS, hidden["pin"]
     im = Image.new("RGB", tuple(hidden["ncam"]["size"]), c["bed"])
     d = ImageDraw.Draw(im)
@@ -355,7 +355,8 @@ def render_nozzle_photo(hidden, v, xn, yn, zn):
     ro, ri = v["tube_outer_radius_mm"], v["tube_inner_radius_mm"]
     things = [(hidden["dish_rim"], "dish"), (w["rim"], "wash"), (v["rack_top_mm"], "rack")]
     things += [(t["rim"], name) for name, t in hidden["tubes"].items()]
-    for _, what in sorted(things, key=lambda t: t[0]):
+
+    def draw_object(what):
         if what == "dish":
             walls(circle(*dish, r_out), 0.0, hidden["dish_rim"], c["dish"])
             poly(circle(*dish, r_out), hidden["dish_rim"], c["dish"])
@@ -376,12 +377,57 @@ def render_nozzle_photo(hidden, v, xn, yn, zn):
             walls(circle(*t["xy"], ro), v["rack_top_mm"], t["rim"], c["tube"])
             poly(circle(*t["xy"], ro), t["rim"], c["tube"])
             poly(circle(*t["xy"], ri), t["rim"], c["tube_liquid"])
-    a, b = P(xn, yn, zn), P(xn, yn, zn - pin)                                     # the pin below the nozzle
-    if a and b:
-        f_tip = hidden["ncam"]["focal"] / (hidden["ncam"]["lens"] + pin)
-        d.line([a, b], fill=c["pin"], width=max(2, int(round(0.8 * f_tip))))
-        rt = max(2.0, 0.6 * f_tip)
-        d.ellipse([b[0] - rt, b[1] - rt, b[0] + rt, b[1] + rt], fill=c["tip"])
+
+    # The pin, drawn in depth order with everything else: a piece is covered by anything taller drawn after it, and
+    # the part of the pin inside a tube, the ethanol box or the dish shows only through that container's opening.
+    f_tip = hidden["ncam"]["focal"] / (hidden["ncam"]["lens"] + pin)
+    pin_w, tip_r = max(2, int(round(0.8 * f_tip))), max(2.0, 0.6 * f_tip)
+    container = None
+    for name, t in hidden["tubes"].items():
+        if np.hypot(xn - t["xy"][0], yn - t["xy"][1]) < ri:
+            container = (t["rim"], circle(*t["xy"], ri))
+    if abs(xn - w["xy"][0]) < hx - wall and abs(yn - w["xy"][1]) < hy - wall:
+        container = (w["rim"], rect(w["xy"][0] - hx + wall, w["xy"][1] - hy + wall, w["xy"][0] + hx - wall, w["xy"][1] + hy - wall))
+    if np.hypot(xn - dish[0], yn - dish[1]) < r_in:
+        container = (hidden["dish_rim"], circle(*dish, r_in))
+
+    def draw_pin(z_hi, z_lo, with_tip, clip=None):
+        a, b = P(xn, yn, z_hi), P(xn, yn, z_lo)
+        if not (a and b):
+            return
+        mask = Image.new("L", im.size, 0)
+        md = ImageDraw.Draw(mask)
+        md.line([a, b], fill=255, width=pin_w)
+        tmask = Image.new("L", im.size, 0)
+        if with_tip:
+            ImageDraw.Draw(tmask).ellipse([b[0] - tip_r, b[1] - tip_r, b[0] + tip_r, b[1] + tip_r], fill=255)
+        if clip is not None:
+            z_open, outline = clip
+            pts = [P(x, y, z_open) for x, y in outline]
+            if not all(pts):
+                return
+            cm = Image.new("L", im.size, 0)
+            ImageDraw.Draw(cm).polygon([(float(u), float(q)) for u, q in pts], fill=255)
+            mask = ImageChops.multiply(mask, cm)
+            tmask = ImageChops.multiply(tmask, cm)
+        im.paste(c["pin"], mask=mask)
+        if with_tip:
+            im.paste(c["tip"], mask=tmask)
+
+    z_top, z_tip = zn, zn - pin
+    items = [(top, 0, ("obj", what)) for top, what in things]
+    lowest_free = z_tip
+    if container and z_tip < container[0]:
+        lowest_free = min(container[0], z_top)
+        items.append((container[0] + 1e-6, 1, ("pin", (lowest_free, z_tip, True, container))))
+    edges = list(np.arange(z_top, lowest_free, -1.0)) + [lowest_free]
+    for hi, lo in zip(edges[:-1], edges[1:]):
+        items.append((lo, 1, ("pin", (hi, lo, lo == z_tip, None))))
+    for _, _, (kind, payload) in sorted(items, key=lambda t: (t[0], t[1])):
+        if kind == "obj":
+            draw_object(payload)
+        else:
+            draw_pin(*payload)
     buf = io.BytesIO()
     im.save(buf, format="PNG")
     return buf.getvalue()
