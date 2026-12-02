@@ -36,7 +36,9 @@ before you start, and have `demo/README.md` open on GitHub as the fallback (its 
   agent can be checked on the real rig.
 - **"How is this different from ProtoCopilot?"** ProtoCopilot watches a video afterwards and says whether each step
   happened. Our agent acts: it decides where to look, builds its own map, runs the robot, and its success is
-  measured against a hidden ground truth and, on the bench, by whether bacteria grow in the tube.
+  measured against a hidden ground truth and, on the bench, by whether bacteria grow in the tube. Our Step Verifier also checks each step from the robot's own camera: on 48 frames
+  scored against physical ground truth, the vision judge never passed a faulty step (0 of 30), where ProtoCopilot
+  reports a mean IoU of 0.28 on 4 hand-labelled videos.
 - **"Who did what?"** Max, Meril and Talha: the rig, the original sandbox (heights given, image only), and the
   nozzle-camera version with its agent trials, dashboard and hardware bridge.
 

@@ -126,6 +126,26 @@ def model_verdict(png_bytes, step, model="claude-opus-5-5", client=None):
     return {**out, **json.loads(text)}
 
 
+def cli_verdict(frame_path, step, model="sonnet"):
+    """The same question asked through the Claude Code command line (`claude -p`), which signs in with the user's
+    own Claude login: for when no API key is available. The model opens the frame with its Read tool."""
+    import subprocess
+    prompt = (SYSTEM + f"\n\nOpen the image file {frame_path} with your Read tool. Step to check: {STEPS[step]}. "
+              'Reply with only a JSON object: {"verdict": "green" | "amber" | "red", "reason": "<one sentence>", '
+              '"confidence": <0 to 1>}.')
+    out = {"step": step, "judge": f"claude-cli:{model}"}
+    try:
+        r = subprocess.run(["claude", "-p", prompt, "--model", model, "--strict-mcp-config", "--tools", "Read",
+                            "--allowedTools", "Read"], capture_output=True, text=True, timeout=240)
+        text = r.stdout.strip()
+        j = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        if j.get("verdict") not in ("green", "amber", "red"):
+            raise ValueError("no verdict")
+        return {**out, **j}
+    except Exception as e:  # timeouts, no JSON, CLI missing
+        return {**out, "verdict": None, "reason": f"not run: {type(e).__name__}", "confidence": None}
+
+
 if __name__ == "__main__":
     frame, step = sys.argv[1], sys.argv[2]
     data = open(frame, "rb").read()

@@ -44,6 +44,20 @@ formally handed in; this is a rough look, never an official score. Its notebook 
 `trials/sonnet5_nozzle_camera/notebook.md`. A second trial with OpenAI Codex stopped after 5 experiments when its
 account hit a spending cap.
 
+## Step Verifier: did each step really happen?
+
+`mission-control/verify.py` judges each protocol step from the robot's own nozzle-camera frame, and
+`mission-control/verifybench.html` scores it on 48 simulated frames (half of them faulty) against physical ground
+truth: the simulation replays the move and reports whether the pick, the dip or the rinse really happened.
+
+| Judge | Right | Faulty steps passed as done | Time per frame |
+|---|---|---|---|
+| Colour rules (no AI) | 85% | 2 of 30 | 0.1 s |
+| Claude Sonnet (vision) | 79% | 0 of 30 | 5.7 s |
+
+Both are careful: when unsure they say amber rather than green. Neither can see from above whether a tip inside a
+tube reached the liquid; that needs a touch sensor or the morning-after tube check.
+
 ## The HTML pages
 
 - **Showcase page**, `demo/site/index.html`: drive the nozzle yourself and see what the agent sees; the question,

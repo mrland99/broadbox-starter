@@ -82,13 +82,13 @@ def main():
     out_dir.mkdir(exist_ok=True)
     rows = []
     client = None
-    if models:
+    if any(not m.startswith("cli:") for m in models):
         try:
             import anthropic
             client = anthropic.Anthropic()
         except Exception as e:  # no SDK or no credentials
-            print("model judges skipped:", type(e).__name__)
-            models = []
+            print("API model judges skipped:", type(e).__name__)
+            models = [m for m in models if m.startswith("cli:")]
     for seed in range(1, n + 1):
         h = S.instances(seed, V)["hidden"]
         rng = np.random.default_rng(seed)
@@ -103,7 +103,8 @@ def main():
             row["judges"]["rule"] = {**verify.rule_verdict(png, step), "seconds": time.perf_counter() - t0}
             for m in models:
                 t0 = time.perf_counter()
-                v = verify.model_verdict(png, step, m, client)
+                v = (verify.cli_verdict(str(out_dir / name), step, m[4:]) if m.startswith("cli:")
+                     else verify.model_verdict(png, step, m, client))
                 row["judges"][m] = {**v, "seconds": time.perf_counter() - t0}
                 if v and v.get("verdict") is None:
                     print(f"{m}: {v['reason']}; skipping this judge from now on")
