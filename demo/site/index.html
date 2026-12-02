@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colony Picker: a BroadBox sandbox by team E. Colinator</title>
+<meta name="description" content="Can an AI agent turn a 3D printer into a colony picker when its only eye is a camera beside the nozzle? Drive the nozzle yourself and see what the agent sees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ------------------------------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --paper: #f4f6f2;
+  --paper-2: #e8ece5;
+  --ink: #172019;
+  --ink-2: #48534a;
+  --ink-3: #6b766d;
+  --rule: #c9d0c6;
+  --link: #1d58c0;
+  --focus: #1d58c0;
+  --bar: #2a78d6;
+  --bar-muted: #7a837a;
+  --critical: #d03b3b;
+
+  /* the rig's own colours (identical in both themes) */
+  --sheet: #3e483e;
+  --sheet-deep: #2f372f;
+  --sheet-ink: #eef1ea;
+  --sheet-ink-2: #c2cabd;
+  --grid: #cdd2c3;
+  --prusa: #fa6831;
+  --agar: #f5e196;
+  --colony: #e66e50;
+  --tube: #1e5ac8;
+  --tube-liquid: #96c8ff;
+  --ethanol: #78dcd2;
+  --wash: #00786e;
+  --rack: #969696;
+  --tip: #dc0000;
+  --pin: #3c3c3c;
+  --hero-focus: #ffd2bd;
+  --metal: #2b2f2c;
+  --metal-2: #1b1e1c;
+
+  --font: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --measure: 66ch;
+  --page: 1320px;
+  --gutter: clamp(18px, 4vw, 56px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper: #161b17;
+    --paper-2: #1f2620;
+    --ink: #e6ebe4;
+    --ink-2: #b3bcb2;
+    --ink-3: #8f998f;
+    --rule: #333d34;
+    --link: #93b9ff;
+    --focus: #93b9ff;
+    --bar: #3987e5;
+    --bar-muted: #6f786f;
+    --metal: #5d665e;
+    --metal-2: #8a948b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161b17;
+  --paper-2: #1f2620;
+  --ink: #e6ebe4;
+  --ink-2: #b3bcb2;
+  --ink-3: #8f998f;
+  --rule: #333d34;
+  --link: #93b9ff;
+  --focus: #93b9ff;
+  --bar: #3987e5;
+  --bar-muted: #6f786f;
+  --metal: #5d665e;
+  --metal-2: #8a948b;
+}
+
+/* ---------- Base -------------------------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: clamp(17px, 0.55vw + 13px, 20px); line-height: 1.55;
+  font-variation-settings: "wdth" 100; overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; z-index: 50; }
+.skip:focus { left: 8px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.75rem, 2.4vw + 0.8rem, 2.75rem); font-weight: 760; font-variation-settings: "wdth" 118; }
+h3 { font-size: clamp(1.15rem, 0.5vw + 1rem, 1.4rem); font-weight: 680; font-variation-settings: "wdth" 108; line-height: 1.2; }
+p { margin: 0 0 0.9em; max-width: var(--measure); }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Top bar ----------------------------------------------------------------------------------------- */
+.topbar { background: var(--sheet-deep); color: var(--sheet-ink); }
+.topbar .wrap { display: flex; align-items: center; gap: 24px; min-height: 56px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { font-weight: 800; font-variation-settings: "wdth" 122; font-size: 1.05rem; letter-spacing: 0.01em; color: var(--sheet-ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand svg { flex: none; }
+.brand small { font-weight: 450; font-variation-settings: "wdth" 100; color: var(--sheet-ink-2); font-size: 0.85rem; }
+.topnav { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; font-size: 0.92rem; }
+.topnav a { color: var(--sheet-ink); text-decoration: none; }
+.topnav a:hover { text-decoration: underline; }
+.topbar :focus-visible, .hero :focus-visible { outline-color: var(--hero-focus); }
+.theme-btn { font: inherit; font-size: 0.85rem; color: var(--sheet-ink); background: transparent; border: 1px solid #66725f; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+@media (max-width: 760px) { .topnav { display: none; } .theme-btn { margin-left: auto; } }
+
+/* ---------- Hero: the explorer ------------------------------------------------------------------------------ */
+.hero { background: var(--sheet); color: var(--sheet-ink); padding: clamp(22px, 3vw, 40px) 0 clamp(26px, 3vw, 40px); }
+.hero-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 22px; }
+.hero h1 { font-size: clamp(1.75rem, 1.5vw + 1rem, 2.45rem); font-weight: 800; font-variation-settings: "wdth" 116; line-height: 1.06; max-width: 30ch; }
+.hero-lede { color: var(--sheet-ink-2); margin: 0; font-size: 1rem; max-width: 52ch; }
+.hero-lede strong { color: var(--sheet-ink); font-weight: 650; }
+@media (max-width: 900px) { .hero-head { grid-template-columns: minmax(0, 1fr); } }
+
+.explorer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6.2fr) auto; gap: 18px; align-items: start; }
+.pane-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 34px; margin-bottom: 8px; }
+.pane-title { font-weight: 700; font-variation-settings: "wdth" 112; font-size: 1rem; margin: 0; }
+.pane-sub { color: var(--sheet-ink-2); font-size: 0.85rem; }
+.map-canvas, .cam-canvas { display: block; width: 100%; border-radius: 3px; touch-action: none; }
+.map-canvas { aspect-ratio: 270 / 230; cursor: crosshair; background: #5a5a5a; }
+.cam-frame { position: relative; border-radius: 4px; box-shadow: 0 0 0 1px #59645a; }
+.cam-canvas { aspect-ratio: 4 / 3; background: #5a5a5a; }
+.cam-flag { position: absolute; left: 10px; top: 10px; right: 10px; display: none; padding: 8px 12px; border-radius: 3px; font-weight: 650; font-size: 0.95rem; line-height: 1.3; }
+.cam-frame[data-state="warn"] .cam-flag { display: block; background: #fab219; color: #1b1405; }
+.cam-frame[data-state="crash"] { box-shadow: 0 0 0 4px var(--critical); }
+.cam-frame[data-state="crash"] .cam-flag { display: block; background: var(--critical); color: #fff; }
+.cam-frame.flash { animation: flash 0.32s ease-out 3; }
+@keyframes flash { 0% { box-shadow: 0 0 0 10px #ff4d4d; } 100% { box-shadow: 0 0 0 4px var(--critical); } }
+@media (prefers-reduced-motion: reduce) { .cam-frame.flash { animation: none; } }
+.cam-hud { position: absolute; right: 10px; bottom: 10px; background: rgba(20, 26, 21, 0.78); color: #f0f3ec; padding: 4px 9px; border-radius: 3px; font-size: 0.82rem; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--sheet-ink); cursor: pointer; user-select: none; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--prusa); margin: 0; }
+.map-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--sheet-ink-2); margin-top: 6px; }
+.illus { color: #ffd9c7; font-weight: 600; }
+
+.zrail { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 92px; padding-top: 42px; }
+.zrail label { font-weight: 700; font-size: 0.9rem; font-variation-settings: "wdth" 112; }
+.zval { font-size: 1.25rem; font-weight: 700; }
+.zval small { font-size: 0.75rem; font-weight: 500; color: var(--sheet-ink-2); }
+.zslider { writing-mode: vertical-lr; direction: rtl; width: 34px; height: 300px; accent-color: var(--prusa); margin: 4px 0; cursor: ns-resize; }
+.zbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+.zb { font: inherit; font-size: 0.82rem; font-weight: 650; padding: 7px 10px; min-width: 44px; color: var(--sheet-ink); background: var(--sheet-deep); border: 1px solid #66725f; border-radius: 3px; cursor: pointer; }
+.zb:hover { background: #263026; }
+
+.dock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 36px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #56625a; }
+.photo-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.btn-photo { font: inherit; font-weight: 760; font-variation-settings: "wdth" 110; font-size: 1rem; color: #141a15; background: var(--prusa); border: 0; border-radius: 4px; padding: 10px 18px; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; }
+.btn-photo:hover { background: #ff7d4b; }
+.btn-photo:disabled { background: #6c766c; color: #d8ddd5; cursor: not-allowed; }
+.photos-left { font-size: 1rem; }
+.photos-left b { font-size: 1.35rem; }
+.strip { display: grid; grid-template-columns: repeat(12, minmax(48px, 1fr)); gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.slot { aspect-ratio: 4 / 3; border-radius: 2px; background: var(--sheet-deep); box-shadow: inset 0 0 0 1px #56625a; overflow: hidden; position: relative; }
+.slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot span { position: absolute; left: 3px; bottom: 1px; font-size: 0.66rem; color: #fff; text-shadow: 0 0 3px #000; }
+.slot.fresh { animation: stamp 0.45s ease-out; }
+@keyframes stamp { from { transform: scale(1.35); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slot.fresh { animation: none; } }
+.keys { font-size: 0.82rem; color: var(--sheet-ink-2); margin: 10px 0 0; max-width: none; }
+@media (pointer: coarse) { .keys { display: none; } }
+kbd { font-family: inherit; font-size: 0.78rem; font-weight: 650; border: 1px solid #6b776b; border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; color: var(--sheet-ink); background: var(--sheet-deep); }
+
+.steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0 0 10px; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; font-size: 0.74rem; line-height: 1.15; color: var(--sheet-ink-2); padding: 6px 6px 7px; background: var(--sheet-deep); border-top: 4px solid #56625a; }
+.steps li::before { content: counter(s); display: block; font-weight: 800; font-size: 1rem; color: var(--sheet-ink); }
+.steps li.done { border-top-color: #4fc46a; color: var(--sheet-ink); }
+.steps li.now { border-top-color: var(--prusa); color: var(--sheet-ink); }
+.status-row { display: flex; gap: 10px 22px; flex-wrap: wrap; align-items: baseline; font-size: 0.9rem; }
+.status-row .num b { font-size: 1.05rem; }
+.status { min-height: 2.6em; font-size: 0.95rem; color: var(--sheet-ink); margin: 6px 0 8px; }
+.btn-plain { font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--sheet-ink); background: transparent; border: 1px solid #77837a; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.btn-plain:hover { background: var(--sheet-deep); }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.readout { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 0.86rem; color: var(--sheet-ink-2); margin-top: 6px; }
+.readout b { color: var(--sheet-ink); font-weight: 650; }
+.cam-note { font-size: 0.8rem; color: var(--sheet-ink-2); margin: 6px 0 0; max-width: 70ch; }
+
+@media (max-width: 1100px) {
+  .explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .zrail { grid-column: 1 / -1; flex-direction: row; width: auto; padding-top: 0; flex-wrap: wrap; }
+  .zslider { writing-mode: horizontal-tb; direction: ltr; width: auto; flex: 1 1 200px; height: 34px; cursor: ew-resize; }
+  .zbtns { grid-template-columns: repeat(4, auto); width: auto; }
+}
+@media (max-width: 760px) {
+  .explorer, .dock { grid-template-columns: minmax(0, 1fr); }
+  .strip { grid-template-columns: repeat(12, 56px); }
+  .steps li { font-size: 0.66rem; padding: 5px 3px; }
+}
+
+/* ---------- Sections ---------------------------------------------------------------------------------------- */
+section.block { padding: clamp(48px, 6vw, 88px) 0 0; }
+section.block > .wrap > h2 { margin-bottom: 0.6em; }
+.lead { font-size: 1.12em; color: var(--ink); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.88rem; }
+
+.figure-setup { margin: 0; }
+.figure-setup svg { width: 100%; height: auto; display: block; }
+.figure-setup figcaption, figure figcaption { font-size: 0.86rem; color: var(--ink-2); margin-top: 8px; max-width: 60ch; }
+.svg-ink { fill: var(--ink); }
+.svg-ink2 { fill: var(--ink-2); }
+.svg-line { stroke: var(--ink-2); }
+
+.readers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-top: 3px solid var(--ink); }
+.readers > div { padding: 22px clamp(0px, 3vw, 40px) 8px 0; }
+.readers > div + div { border-left: 1px solid var(--rule); padding-left: clamp(18px, 3vw, 40px); }
+.readers h3 { margin-bottom: 0.6em; }
+@media (max-width: 860px) { .readers { grid-template-columns: minmax(0, 1fr); } .readers > div + div { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; } }
+
+.how { list-style: none; margin: 0; padding: 0; counter-reset: how; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(24px, 3vw, 48px); }
+.how li { counter-increment: how; position: relative; padding-top: 58px; }
+.how li::before { content: counter(how); position: absolute; top: 0; left: 0; font-size: 2.6rem; font-weight: 820; font-variation-settings: "wdth" 125; line-height: 1; color: var(--ink); }
+.how li::after { content: ""; position: absolute; top: 20px; left: 48px; right: -12px; height: 2px; background: var(--rule); }
+.how li:nth-child(3n)::after, .how li:last-child::after { right: 0; }
+.how h3 { margin-bottom: 0.45em; }
+.how p { font-size: 0.95em; color: var(--ink-2); }
+@media (max-width: 960px) { .how { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 600px) { .how { grid-template-columns: minmax(0, 1fr); } }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; }
+.versions { min-width: 760px; table-layout: fixed; }
+.versions col.c0 { width: 16%; }
+.vicon { display: block; margin-bottom: 8px; color: var(--ink-2); }
+.versions thead th { font-size: 1.05rem; font-weight: 720; font-variation-settings: "wdth" 110; border-bottom: 3px solid var(--ink); padding-bottom: 10px; }
+.versions thead th.new { border-bottom-color: var(--prusa); }
+.versions tbody th { font-weight: 650; color: var(--ink-2); width: 16%; font-size: 0.9rem; }
+.versions tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.versions td.new { background: color-mix(in srgb, var(--prusa) 9%, transparent); padding-left: 14px; }
+.versions thead th.new { padding-left: 14px; }
+.tag-new { display: inline-block; font-size: 0.72rem; font-weight: 700; background: var(--prusa); color: #141a15; padding: 1px 7px; border-radius: 3px; vertical-align: 2px; margin-left: 6px; }
+
+.facts { max-width: 980px; }
+.facts th { width: 30%; font-weight: 650; color: var(--ink-2); font-size: 0.92rem; padding-left: 12px; }
+.facts tr:nth-child(odd) { background: var(--paper-2); }
+.facts td { padding-right: 12px; }
+@media (max-width: 600px) { .facts th, .facts td { display: block; width: auto; padding: 6px 12px; } .facts th { padding-top: 12px; } .facts td { padding-bottom: 12px; } }
+
+/* scoreboard */
+.score { max-width: 1040px; }
+.score-legend { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 0.86rem; color: var(--ink-2); margin: 0 0 14px; }
+.score-legend i { display: inline-block; width: 18px; height: 10px; border-radius: 0 3px 3px 0; vertical-align: 0; margin-right: 6px; }
+.srow { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 4px 22px; padding: 12px 0; border-top: 1px solid var(--rule); position: relative; }
+.srow:last-of-type { border-bottom: 1px solid var(--rule); }
+.srow:focus-visible { outline-offset: 0; }
+.sname { font-weight: 650; }
+.sdetail { font-size: 0.84rem; color: var(--ink-2); line-height: 1.35; margin-top: 2px; }
+.strack { position: relative; min-height: 28px; display: flex; align-items: center; }
+.sbar { height: 12px; border-radius: 0 4px 4px 0; background: var(--bar-muted); }
+.sbar.em { background: var(--bar); }
+.sval { margin-left: 8px; font-size: 0.9rem; white-space: nowrap; }
+.spending { font-size: 0.92rem; color: var(--ink-3); font-style: italic; }
+.sfail { font-size: 0.92rem; display: inline-flex; gap: 6px; align-items: center; }
+.sfail svg { flex: none; }
+.saxis { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 22px; font-size: 0.78rem; color: var(--ink-3); }
+.saxis .ticks { position: relative; height: 18px; border-top: 1px solid var(--rule); }
+.saxis .ticks span { position: absolute; top: 2px; transform: translateX(-50%); }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 0.82rem; line-height: 1.4; padding: 8px 11px; border-radius: 4px; max-width: 300px; opacity: 0; transition: opacity 0.12s; }
+.tip.on { opacity: 1; }
+@media (max-width: 700px) { .srow, .saxis { grid-template-columns: minmax(0, 1fr); } .saxis > :first-child { display: none; } }
+details.table-view { margin-top: 16px; }
+details.table-view summary { cursor: pointer; font-weight: 600; color: var(--link); }
+.score-table { min-width: 640px; margin-top: 10px; font-size: 0.9rem; }
+.score-table th { font-weight: 650; border-bottom: 2px solid var(--ink); }
+.score-table td, .score-table th { padding-right: 18px; }
+.score-table tbody tr + tr td { border-top: 1px solid var(--rule); }
+
+/* bench */
+.bench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 72px); align-items: start; }
+@media (max-width: 900px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.gifs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 0; }
+.gifs img, .simgif img { border-radius: 3px; background: var(--paper-2); }
+.simgif { margin: 28px 0 0; }
+.tubes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.tubes figure { margin: 0; }
+.tubes img, .tubes .after { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; border-radius: 3px; }
+.tubes .after { display: grid; place-items: center; text-align: center; padding: 10px; font-size: 0.82rem; color: var(--ink-2); background: var(--paper-2); box-shadow: inset 0 0 0 2px var(--rule); }
+.tubes figcaption { font-size: 0.8rem; margin-top: 4px; }
+@media (max-width: 600px) { .tubes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.bridge { margin: 0; padding: 0; list-style: none; }
+.bridge li { padding: 10px 0 10px 0; border-top: 1px solid var(--rule); max-width: var(--measure); }
+.bridge li b { display: block; font-weight: 680; }
+.untested { display: inline-block; margin-top: 6px; font-weight: 650; color: var(--ink); background: color-mix(in srgb, #fab219 28%, transparent); padding: 2px 8px; border-radius: 3px; }
+
+.shows h3 { margin-bottom: 0.5em; }
+.shows ul { margin: 0; padding-left: 1.1em; max-width: var(--measure); }
+.shows li { margin-bottom: 0.55em; }
+.shows li::marker { color: var(--ink-3); }
+
+footer { margin-top: clamp(56px, 7vw, 96px); background: var(--sheet-deep); color: var(--sheet-ink); padding: 40px 0 48px; }
+footer h2 { font-size: clamp(1.4rem, 1.5vw + 0.8rem, 2rem); margin-bottom: 0.5em; }
+footer a { color: #ffd2bd; }
+footer p { color: var(--sheet-ink-2); }
+footer p strong { color: var(--sheet-ink); }
+</style>
+</head>
+<body>
+<a class="skip" href="#explorer">Skip to the nozzle camera explorer</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Colony Picker, a BroadBox sandbox">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="20" height="7" rx="1" fill="#cdd2c3"/><path d="M10 9h6l-3 5z" fill="#fa6831"/><rect x="12.3" y="14" width="1.4" height="7" fill="#cdd2c3"/><circle cx="13" cy="22" r="2" fill="#dc0000"/></svg>
+      Colony Picker <small>a BroadBox sandbox</small>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#question">The question</a>
+      <a href="#how">How it works</a>
+      <a href="#versions">Versions</a>
+      <a href="#facts">Key facts</a>
+      <a href="#scores">Scoreboard</a>
+      <a href="#bench">At the bench</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===================================================================================================== HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1 id="h1">Can an AI agent turn a 3D printer into a colony picker when its only eye rides beside the nozzle?</h1>
+      <p class="hero-lede">This is the agent's whole world. <strong>Drive the nozzle</strong> by dragging on the deck map, with the arrow keys, or with the height slider. The camera view shows what the camera beside the nozzle sees, drawn by the same rules as the sandbox. <strong>Try to pick a colony without crashing.</strong></p>
+    </div>
+
+    <div class="explorer" id="explorer">
+      <div class="pane-map">
+        <div class="pane-head">
+          <h2 class="pane-title">Deck, seen from above</h2>
+          <label class="toggle"><input type="checkbox" id="agentView"> Show only what the agent knows</label>
+        </div>
+        <canvas class="map-canvas" id="map" tabindex="0" role="application"
+          aria-label="Deck map. Click or drag to move the nozzle. Arrow keys or W, A, S, D move it 2 mm, with Shift 10 mm. Q raises and E lowers it 1 mm, with Shift 0.2 mm. P takes a photo."
+          aria-describedby="keysHelp"></canvas>
+        <div class="map-foot">
+          <span class="illus">Illustrative deck, not a test deck.</span>
+          <span class="num" id="hoverRead" aria-hidden="true">Point at the map to read X and Y in mm</span>
+        </div>
+      </div>
+
+      <div class="pane-cam">
+        <div class="pane-head">
+          <h2 class="pane-title">Nozzle camera, live</h2>
+          <span class="pane-sub illus">Illustrative camera</span>
+        </div>
+        <div class="cam-frame" id="camFrame">
+          <canvas class="cam-canvas" id="cam" width="800" height="600" role="img" aria-label="Live view from the camera beside the nozzle"></canvas>
+          <div class="cam-flag" id="camFlag" role="alert"></div>
+          <div class="cam-hud num" id="camHud" aria-hidden="true"></div>
+        </div>
+        <div class="readout num" id="readout" aria-live="off"></div>
+        <p class="cam-note">The illustrative camera sees about 80 degrees across and sits about 25 mm in front of the nozzle, with its lens 15 mm above it. In the sandbox these are hidden and differ on every deck.</p>
+      </div>
+
+      <div class="zrail">
+        <label for="z">Nozzle Z</label>
+        <div class="zval num" aria-hidden="true"><span id="zOut">180.0</span> <small>mm</small></div>
+        <input class="zslider" type="range" id="z" min="0" max="200" step="0.1" value="180" aria-describedby="zHelp">
+        <span id="zHelp" class="visually-hidden">Height of the nozzle above the bed, 0 to 200 mm. The pin tip hangs below it.</span>
+        <div class="zbtns">
+          <button class="zb" type="button" data-dz="5" aria-label="Raise 5 mm">+5</button>
+          <button class="zb" type="button" data-dz="0.5" aria-label="Raise 0.5 mm">+0.5</button>
+          <button class="zb" type="button" data-dz="-5" aria-label="Lower 5 mm">&minus;5</button>
+          <button class="zb" type="button" data-dz="-0.5" aria-label="Lower 0.5 mm">&minus;0.5</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div>
+        <div class="photo-row">
+          <button class="btn-photo" id="photoBtn" type="button">
+            <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 4h4l1.5-2h5L14 4h4v10H2z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            Take photo
+          </button>
+          <span class="photos-left num" aria-live="polite">Photos left: <b id="photosLeft">12</b></span>
+        </div>
+        <div class="strip" id="strip" aria-label="Photos taken in this run"></div>
+        <p class="keys" id="keysHelp">Click the map first, then: <kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&rarr;</kbd> <kbd>&darr;</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move 2 mm (with <kbd>Shift</kbd> 10 mm). <kbd>Q</kbd> raises and <kbd>E</kbd> lowers 1 mm (with <kbd>Shift</kbd> 0.2 mm). <kbd>P</kbd> takes a photo.</p>
+      </div>
+      <div>
+        <ol class="steps" id="steps" aria-label="The seven protocol steps">
+          <li>Pick a colony</li><li>Dip into T1</li><li>Rinse in ethanol</li><li>Pick another colony</li><li>Dip into T2</li><li>Rinse again</li><li>Return to start</li>
+        </ol>
+        <div class="status-row">
+          <span class="num">Nozzle travel: <b id="travel">0</b> mm</span>
+          <span id="carry">Pin is clean</span>
+        </div>
+        <p class="status" id="status" aria-live="polite">Start high. From Z 180 the camera sees most of the bed in one photo.</p>
+        <div class="btn-row">
+          <button class="btn-plain" id="homeBtn" type="button">Go back to the start position</button>
+          <button class="btn-plain" id="resetBtn" type="button">Start a new run</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================================================ QUESTION -->
+<section class="block" id="question" aria-labelledby="q-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="q-h">The question</h2>
+      <p class="lead">A 3D printer can place a tool to a fraction of a millimetre. Can an AI agent learn, from a handful of its own experiments, to drive one safely enough to pick bacterial colonies?</p>
+      <p>Our rig is a Prusa i3 MK3S 3D printer with a thin steel pin hanging below its nozzle. The protocol has seven steps: pick a colony from an agar dish, dip it into culture tube T1, rinse the pin in ethanol, pick a different colony, dip it into tube T2, rinse again, and return to the start.</p>
+      <p>The agent is told almost nothing about the deck. It knows where the nozzle starts, where grid lines are printed on the bed, and how long the pin is. Where the dish, the colonies, the tubes and the ethanol box are, and how tall each one is, it has to find out in at most 20 experiments. Then it hands in a protocol, which is replayed once on the hidden deck.</p>
+      <h3 style="margin: 1.4em 0 0.5em">Why it matters</h3>
+      <p>Hobby 3D printers cost far less than dedicated lab robots, and they already move with fine precision. What keeps them out of the lab is calibration: someone has to measure where everything is, every time the deck changes. An agent that calibrates first and acts second would turn a cheap printer into a lab instrument. The same skill, building a map from your own observations before an action you cannot undo, is what any agent running real lab equipment needs.</p>
+    </div>
+    <figure class="figure-setup">
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="setupTitle setupDesc">
+        <title id="setupTitle">Side view of the colony picker</title>
+        <desc id="setupDesc">The printer carriage carries the nozzle, with a steel pin hanging below it ending in a red tip. A small camera is clamped beside the nozzle and looks straight down. Below sit the agar dish, a rack holding a tall culture tube, and the bed. The pin length is given to the agent; the camera's offset from the nozzle, the height of its lens and its turn are hidden.</desc>
+        <!-- bed -->
+        <rect x="20" y="338" width="600" height="14" fill="var(--sheet)"/>
+        <g stroke="var(--grid)" stroke-width="2"><line x1="70" y1="338" x2="70" y2="352"/><line x1="220" y1="338" x2="220" y2="352"/><line x1="370" y1="338" x2="370" y2="352"/><line x1="520" y1="338" x2="520" y2="352"/></g>
+        <!-- dish -->
+        <rect x="90" y="318" width="190" height="20" fill="#c8aa5a"/>
+        <rect x="96" y="324" width="178" height="14" fill="var(--agar)"/>
+        <ellipse cx="150" cy="324" rx="6" ry="3" fill="var(--colony)"/><ellipse cx="200" cy="324" rx="5" ry="3" fill="var(--colony)"/><ellipse cx="240" cy="324" rx="6" ry="3" fill="var(--colony)"/>
+        <!-- rack and tube -->
+        <rect x="420" y="282" width="140" height="56" fill="var(--rack)"/>
+        <rect x="470" y="150" width="34" height="188" rx="3" fill="var(--tube)"/>
+        <rect x="475" y="196" width="24" height="136" fill="var(--tube-liquid)"/>
+        <!-- view cone -->
+        <path d="M250 92 L30 338 L470 338 Z" fill="var(--focus)" opacity="0.08"/>
+        <line x1="250" y1="92" x2="30" y2="338" class="svg-line" stroke-width="1" opacity="0.6"/>
+        <line x1="250" y1="92" x2="470" y2="338" class="svg-line" stroke-width="1" opacity="0.6"/>
+        <!-- carriage -->
+        <rect x="200" y="30" width="190" height="56" rx="4" fill="var(--metal)"/>
+        <path d="M318 86 h24 l-12 18 z" fill="var(--prusa)"/>
+        <line x1="330" y1="104" x2="330" y2="262" stroke="var(--pin)" stroke-width="4"/>
+        <circle cx="330" cy="264" r="6" fill="var(--tip)"/>
+        <!-- camera -->
+        <rect x="228" y="60" width="44" height="28" rx="3" fill="var(--metal-2)" stroke="var(--paper)" stroke-width="1.5"/>
+        <rect x="241" y="86" width="18" height="6" fill="#4a4f4c"/>
+        <!-- pin length bracket -->
+        <g class="svg-line" stroke-width="1.5" fill="none"><path d="M352 104 h8 v160 h-8"/></g>
+        <text x="368" y="178" class="svg-ink" font-size="15" font-weight="650">pin length</text>
+        <text x="368" y="196" class="svg-ink2" font-size="14">given</text>
+        <!-- offset -->
+        <g class="svg-line" stroke-width="1.5"><line x1="250" y1="16" x2="330" y2="16"/><line x1="250" y1="10" x2="250" y2="24"/><line x1="330" y1="10" x2="330" y2="24"/></g>
+        <text x="404" y="14" class="svg-ink" font-size="15" font-weight="650">camera offset from nozzle</text>
+        <text x="404" y="31" class="svg-ink2" font-size="14">hidden</text>
+        <line x1="334" y1="16" x2="398" y2="12" class="svg-line" stroke-width="1"/>
+        <!-- lens height -->
+        <line x1="152" y1="76" x2="224" y2="76" class="svg-line" stroke-width="1"/>
+        <text x="30" y="72" class="svg-ink" font-size="15" font-weight="650">camera lens height</text>
+        <text x="30" y="89" class="svg-ink2" font-size="14">and turn: hidden</text>
+        <!-- labels -->
+        <text x="110" y="310" class="svg-ink" font-size="14" font-weight="650">agar dish, 12 colonies</text>
+        <text x="420" y="274" class="svg-ink" font-size="14" font-weight="650">rack</text>
+        <text x="515" y="164" class="svg-ink" font-size="14" font-weight="650">tube</text>
+        <text x="30" y="378" class="svg-ink2" font-size="13">front</text>
+        <text x="570" y="378" class="svg-ink2" font-size="13">back</text>
+        <text x="230" y="378" class="svg-ink2" font-size="13">bed with printed grid lines (given)</text>
+      </svg>
+      <figcaption>The rig from the side. The pin and the grid lines are the agent's only references in millimetres. The camera travels with the nozzle, so it can also hit tall things such as the tubes.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================================================= READERS -->
+<section class="block" id="readers" aria-label="Explanations for two audiences">
+  <div class="wrap">
+    <div class="readers">
+      <div>
+        <h3>If you work in biology</h3>
+        <p>Picking a colony isolates the offspring of a single cell, so the culture that grows in the tube is pure. Here, the pin counts as having picked a colony when its tip enters the colony 0.2 to 2 mm deep. Any deeper and it reaches the dish, which is a crash.</p>
+        <p>A tube is pure when it received exactly one colony and the two tubes received different colonies. The ethanol rinse between picks keeps cells from the first colony out of the second tube. On the real rig, the result shows the next morning: broth that was clear turns cloudy as the bacteria grow.</p>
+      </div>
+      <div>
+        <h3>If you work in machine learning</h3>
+        <p>This is active perception on a budget. The agent decides where its camera goes, and the camera's pose is unknown: how far it sits from the nozzle, how high its lens is and how it is turned. The only references in millimetres are the printed grid and the pin.</p>
+        <p>The camera is a pinhole looking straight down, so nearer things look bigger and tall things lean outward. A tube's opening is not where the flat grid says it is, so mapping pixels to millimetres needs the height of each surface. Twenty experiments of up to 40 moves and 12 photos force a trade between looking and touching. The answer is 200 waypoints, and any collision scores as a failure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================================================ HOW IT WORKS -->
+<section class="block" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works</h2>
+    <p class="muted">One run, in the order the agent has to do it.</p>
+    <ol class="how">
+      <li><h3>Look from high up</h3><p>From near the top of the Z range the camera sees most of the bed in one small photo. The agent finds the dish, the rack with its two tubes, and the ethanol box.</p></li>
+      <li><h3>Calibrate the camera</h3><p>The grid lines sit at known positions and the pin has a known length. Photos of them from two or more heights give the camera's offset from the nozzle, the height of its lens and its turn.</p></li>
+      <li><h3>Locate the targets</h3><p>Closer photos show single colonies large enough to aim at. Because nearer things look bigger and shift outward, each position is corrected for the height of the surface it sits on.</p></li>
+      <li><h3>Test with touches</h3><p>Lowering the pin straight down reports where it stopped and any liquid it entered. One touch each on the agar, in a tube and in the ethanol turns guessed heights into measured ones.</p></li>
+      <li><h3>Write the protocol</h3><p>The agent hands in 200 numbered nozzle positions: travel high, drop straight down, rise straight up, and never sweep sideways through anything.</p></li>
+      <li><h3>Replay on the hidden deck</h3><p>The protocol runs once. The score is the nozzle's total travel if all seven steps finish without a crash, and 100,000 mm if they do not.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================================================================================================ VERSIONS -->
+<section class="block" id="versions" aria-labelledby="v-h">
+  <div class="wrap">
+    <h2 id="v-h">Three versions, one question</h2>
+    <p>All three ask for the same seven-step protocol, with the same budget of 20 experiments and the same scoring. They differ in what the agent can see.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of the three versions">
+      <table class="versions"><colgroup><col class="c0"><col><col><col></colgroup>
+        <thead><tr><th scope="col"><span class="visually-hidden">Aspect</span></th><th scope="col"><svg class="vicon" width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><rect x="24" y="2" width="16" height="9" rx="2" fill="currentColor"/><path d="M32 11 L14 38 M32 11 L50 38" stroke="currentColor" stroke-width="1" opacity="0.6"/><rect x="14" y="34" width="36" height="5" fill="var(--agar)" stroke="#c8aa5a"/><rect x="2" y="39" width="60" height="3" fill="var(--sheet)"/></svg>Heights given</th><th scope="col"><svg class="vicon" width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><rect x="8" y="2" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="34" y="2" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="11" r="5" fill="var(--agar)"/><rect x="38" y="13" width="14" height="4" fill="var(--agar)"/><path d="M45 4v8" stroke="var(--pin)" stroke-width="1.5"/><text x="12" y="36" font-size="9" fill="currentColor">top</text><text x="36" y="36" font-size="9" fill="currentColor">front</text></svg>Image only</th><th scope="col" class="new"><svg class="vicon" width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><rect x="18" y="2" width="30" height="8" rx="1.5" fill="currentColor"/><path d="M39 10h6l-3 4z" fill="var(--prusa)"/><path d="M42 14v14" stroke="var(--pin)" stroke-width="1.5"/><circle cx="42" cy="29" r="1.8" fill="var(--tip)"/><rect x="20" y="10" width="9" height="6" fill="currentColor"/><path d="M24.5 16 L8 39 M24.5 16 L41 39" stroke="currentColor" stroke-width="1" opacity="0.6"/><rect x="2" y="39" width="60" height="3" fill="var(--sheet)"/></svg>Nozzle camera <span class="tag-new">new</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The agent's eye</th><td>A fixed camera above the dish</td><td>Two square-on pictures, one from above and one from the front</td><td class="new">A camera clamped beside the nozzle, which the agent moves to explore</td></tr>
+          <tr><th scope="row">Given in mm</th><td>Start position, grid lines, pin length, the bounding box of each tube, the dish and the ethanol box, and the heights of the agar and of each liquid</td><td>Start position, grid lines and pin length</td><td class="new">Start position, grid lines and pin length</td></tr>
+          <tr><th scope="row">Each experiment returns</th><td>What happened on the way, and pixel positions of grid crossings, colonies and the pin tip</td><td>What happened on the way, and both pictures with the pin in frame</td><td class="new">What happened on the way, photos at up to 12 marked moves, and one where the nozzle ended</td></tr>
+          <tr><th scope="row">The hard part</th><td>The raised agar looks bigger and shifted against the flat grid</td><td>One unknown scale and offset shared by both pictures</td><td class="new">The camera's offset, lens height and turn are unknown, and its body can crash too</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================================================== FACTS -->
+<section class="block" id="facts" aria-labelledby="f-h">
+  <div class="wrap">
+    <h2 id="f-h">Key facts</h2>
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">The robot</th><td>A Prusa i3 MK3S 3D printer with a floating steel pin below the nozzle</td></tr>
+        <tr><th scope="row">Where feedback comes from</th><td>Rules we wrote: a simulation modelled on our real rig. Each hidden deck is drawn from a seed.</td></tr>
+        <tr><th scope="row">Workspace</th><td class="num">X 0 to 250 mm, Y 0 to 210 mm, nozzle Z 0 to 200 mm</td></tr>
+        <tr><th scope="row">Given to the agent</th><td class="num">Start position X 240, Y 105, Z 180 mm; grid lines at X 0, 50, 100, 150, 200, 250 and Y 5, 55, 105, 155, 205 mm; the pin length</td></tr>
+        <tr><th scope="row">Hidden from the agent</th><td>Positions and heights of the dish, the 12 colonies, the two tubes and the ethanol box; the camera's offset, lens height and turn</td></tr>
+        <tr><th scope="row">Budget</th><td>20 experiments</td></tr>
+        <tr><th scope="row">One experiment</th><td>Up to 40 nozzle moves. The nozzle-camera version takes photos at up to 12 marked moves plus one where the nozzle ended, each 800 by 600 pixels.</td></tr>
+        <tr><th scope="row">Final answer</th><td>200 numbered nozzle positions, visited in order in straight lines</td></tr>
+        <tr><th scope="row">Main score</th><td>Total nozzle travel, in mm, of a protocol that finishes all seven steps without a crash. Lower is better. A failed protocol counts as 100,000 mm.</td></tr>
+        <tr><th scope="row">Also reported</th><td>Moves used, experiments used, fraction of the seven steps done, whether it crashed, and whether both tubes are pure</td></tr>
+        <tr><th scope="row">A pick</th><td>The pin tip enters a colony 0.2 to 2 mm deep</td></tr>
+        <tr><th scope="row">A crash</th><td>The pin tip touches anything solid, goes more than 2 mm into the agar, or is dragged sideways through it. In the nozzle-camera version the camera body can hit things too.</td></tr>
+        <tr><th scope="row">Noise</th><td>Measured heights carry a little noise</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================================================== SCOREBOARD -->
+<section class="block" id="scores" aria-labelledby="s-h">
+  <div class="wrap score">
+    <h2 id="s-h">Scoreboard</h2>
+    <p>Each bar is the nozzle's total travel for a protocol that completed all seven steps. Shorter is better. A protocol that crashed or missed a step is shown as failed, because it counts as 100,000 mm. <span id="pendingNote"><strong>No result has been filled in yet.</strong> </span>Every row says pending until it is measured; nothing here is estimated.</p>
+    <div class="score-legend" aria-hidden="true"><span><i style="background:var(--bar)"></i>AI agent</span><span><i style="background:var(--bar-muted)"></i>References and shortcuts</span></div>
+    <div id="scoreRows"></div>
+    <div class="saxis" id="scoreAxis" aria-hidden="true"></div>
+    <div class="tip" id="scoreTip" role="tooltip"></div>
+    <details class="table-view">
+      <summary>Show the scoreboard as a table</summary>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scoreboard table"><table class="score-table" id="scoreTable"></table></div>
+    </details>
+  </div>
+</section>
+<!-- The scoreboard reads only this block. Replace null with numbers and "pending" with "measured" to fill it in. -->
+<script type="application/json" id="scoreboard-data">
+{
+  "updated": "pending",
+  "failure_value_mm": 100000,
+  "rows": [
+    {"id": "truth", "name": "Hidden true answer", "detail": "The reference protocol planned with the true deck: the shortest travel we know is possible.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
+    {"id": "scripted", "name": "Scripted reference strategy", "detail": "A program with no AI model that looks, calibrates, touches, then writes the protocol.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
+    {"id": "agent", "name": "AI agent, Day 2 runs", "detail": "The agent driving the nozzle camera on hidden decks.", "emphasis": true, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
+    {"id": "shortcut_layout", "name": "Shortcut: guess a typical layout", "detail": "Ignores the photos and aims where things usually sit. Should fail.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
+    {"id": "shortcut_flat", "name": "Shortcut: treat everything as flat", "detail": "Maps photos with the grid alone and ignores heights, so raised targets are missed. Should fail.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null}
+  ]
+}
+</script>
+
+<!-- =================================================================================================== BENCH -->
+<section class="block" id="bench" aria-labelledby="b-h">
+  <div class="wrap">
+    <h2 id="b-h">From simulation to the bench</h2>
+    <div class="bench">
+      <div>
+        <figure class="gifs">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="stills/prototype_run1_10x_still.jpg">
+            <img src="../media/prototype_run1_10x.gif" width="360" height="640" loading="lazy" alt="The real Prusa colony picker, sped up ten times: the pin lowers onto an agar plate and then travels to a culture tube held at the right.">
+          </picture>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="stills/prototype_run2_10x_still.jpg">
+            <img src="../media/prototype_run2_10x.gif" width="360" height="640" loading="lazy" alt="A second run of the real colony picker, sped up ten times, moving between the plate and the tubes.">
+          </picture>
+          <figcaption style="grid-column: 1 / -1">Two runs of the real rig, sped up ten times. The pin hangs below the nozzle; the plate sits at the front of the bed and the tubes at the right.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="lead">The rig is real, and the agent's experiments use the same format on the simulation and on the printer.</p>
+        <ul class="bridge">
+          <li><b>One format for both</b>A bridge sends the agent's list of nozzle positions to the printer as G-code over USB, takes photos with an Arducam USB camera clamped beside the nozzle, and returns a report in the same shape as the simulation's.</li>
+          <li><b>Safety limits in code</b>Positions outside the bed are refused, a height floor keeps the pin above the deck until the deck is measured, every sideways move first rises to a safe travel height, speeds are capped, and the printer is never homed automatically.</li>
+          <li><b>Dry run first</b>A dry-run mode prints every G-code line without opening the port, and 44 tests run with a fake printer and a fake camera.</li>
+          <li><b>Not yet run live</b><span class="untested">The bridge has not been tested on the real printer or camera yet.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="simgif">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="../media/sim_nozzle_camera_scan_still.png">
+        <img src="../media/sim_nozzle_camera_scan.gif" width="1072" height="474" loading="lazy" alt="The simulation: on the left, the deck from above with the camera's view outlined; on the right, the nozzle camera's picture as the nozzle scans the deck and comes down close over the agar.">
+      </picture>
+      <figcaption>The simulation's nozzle camera scanning a deck: from high up it sees the layout, from close up it sees colonies large enough to pick.</figcaption>
+    </figure>
+
+    <h3 style="margin: 2.2em 0 0.5em">The morning-after check</h3>
+    <p>Whether a pick worked shows overnight. A cloudy tube means bacteria from the colony grew; clear broth means the pin carried nothing. These are the tubes before incubation: the print behind them reads clearly, so the broth is clear. The after photos come tomorrow morning.</p>
+    <div class="tubes">
+      <figure><img src="../media/tube1_before_incubation_a.jpg" width="3024" height="4032" loading="lazy" alt="Tube 1 before incubation, held up against printed text: the broth is clear and the text behind it is readable."><figcaption>Tube 1, before</figcaption></figure>
+      <figure><div class="after" role="img" aria-label="Tube 1 after incubation: photo not taken yet">Tube 1 after: photo due tomorrow morning</div><figcaption>Tube 1, after</figcaption></figure>
+      <figure><img src="../media/tube2_before_incubation_a.jpg" width="3024" height="4032" loading="lazy" alt="Tube 2 before incubation, held up against printed text: the broth is clear."><figcaption>Tube 2, before</figcaption></figure>
+      <figure><div class="after" role="img" aria-label="Tube 2 after incubation: photo not taken yet">Tube 2 after: photo due tomorrow morning</div><figcaption>Tube 2, after</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================================================== HONEST -->
+<section class="block shows" id="limits" aria-labelledby="l-h">
+  <div class="wrap">
+    <h2 id="l-h">What success would and would not show</h2>
+    <div class="two">
+      <div>
+        <h3>It would show</h3>
+        <ul>
+          <li>That an agent can build a millimetre map of an unknown deck from its own photos and touches, within 20 experiments.</li>
+          <li>That it can work out an unknown camera's pose from two references, a printed grid and a pin of known length.</li>
+          <li>That it can plan a path in which neither the pin nor the camera hits anything, measured exactly against a hidden truth.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>It would not show</h3>
+        <ul>
+          <li>Success in the simulation is not validated picking on real plates.</li>
+          <li>The pictures are flat colours, with no lens distortion, blur, glare or changing light.</li>
+          <li>Only the pin tip and a box-shaped camera body are checked for collisions, not the nozzle or the carriage.</li>
+          <li>A pick is simply the tip entering a colony 0.2 to 2 mm deep; whether cells stick to the pin is not modelled.</li>
+        </ul>
+        <p class="small muted" style="margin-top: 1em">What would strengthen it: the same agent driving the real printer through the bridge, then cloudy tubes the next morning, each grown from one colony.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap two">
+    <div>
+      <h2>Team E. Colinator</h2>
+      <p><strong>Max, Meril and Talha.</strong> Built at the BroadBox Science Hackathon, Broad Institute, 1 and 2 December 2026.</p>
+    </div>
+    <div>
+      <p>Code: <a href="https://github.com/mrland99/broadbox-starter/tree/talha/nozzle-camera">github.com/mrland99/broadbox-starter</a>, branch talha/nozzle-camera.</p>
+      <p>Other BroadBox sandboxes: <a href="https://sandboxes.broadinstitute.org/sandboxes/">sandboxes.broadinstitute.org</a>.</p>
+      <p class="small">The deck and camera in the explorer at the top were chosen for this page; they are illustrative, not a test deck.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+/* ============================================================================================================
+   Theme toggle
+   ============================================================================================================ */
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeBtn");
+function effectiveDark() {
+  const t = root.getAttribute("data-theme");
+  if (t) return t === "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function labelTheme() { themeBtn.textContent = effectiveDark() ? "Light theme" : "Dark theme"; }
+try { const saved = localStorage.getItem("cp-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+labelTheme();
+themeBtn.addEventListener("click", () => {
+  const next = effectiveDark() ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("cp-theme", next); } catch (e) {}
+  labelTheme();
+});
+
+/* ============================================================================================================
+   The illustrative deck. Chosen for this page only: NOT a test deck and not read from any hidden settings.
+   Units are mm. Public facts (bed size, grid lines, start position, image size, colours) match the sandbox.
+   ============================================================================================================ */
+const PUBLIC = { start: [240, 105, 180], gridX: [0, 50, 100, 150, 200, 250], gridY: [5, 55, 105, 155, 205], img: [800, 600], maxPhotos: 12 };
+const DECK = {
+  pin: 30.0,
+  dish: { x: 172, y: 70, rIn: 42, wall: 1.5, surface: 8.5, rim: 11.5 },
+  rack: { x0: 26, y0: 150, x1: 112, y1: 180, top: 38 },
+  tubeOuter: 8.5, tubeInner: 6.5,
+  tubes: { T1: { x: 48, y: 165, rim: 96, liquid: 74, bottom: 6 }, T2: { x: 88, y: 165, rim: 95, liquid: 71, bottom: 5 } },
+  wash: { x: 180, y: 170, hx: 28, hy: 20, wall: 2, rim: 42, liquid: 31, floor: 2 },
+  agarMaxDepth: 2, pickDepth: 0.2, agarDrag: 0.5
+};
+// Colonies: a fixed pseudo-random scatter inside the dish.
+(function makeColonies() {
+  let s = 20261202;
+  const rnd = () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const out = {}; const pts = []; let n = 0;
+  while (pts.length < 12 && n < 5000) {
+    n++;
+    const r = 31 * Math.sqrt(rnd()), a = rnd() * 2 * Math.PI;
+    const p = [DECK.dish.x + r * Math.cos(a), DECK.dish.y + r * Math.sin(a)];
+    if (pts.every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) >= 7)) pts.push(p);
+  }
+  pts.forEach((p, i) => { out["C" + String(i + 1).padStart(2, "0")] = { x: p[0], y: p[1], r: 1.0 + rnd() * 0.9 }; });
+  DECK.colonies = out;
+})();
+// Illustrative nozzle camera: about 80 degrees wide, about 25 mm in front of the nozzle, lens 15 mm above it.
+const W = PUBLIC.img[0], H = PUBLIC.img[1];
+const CAM = { dx: 4, dy: -25, lens: 15, turn: 3 * Math.PI / 180, bodyHalf: [14, 10] };
+CAM.focal = (W / 2) / Math.tan((80 * Math.PI / 180) / 2);
+const COS = Math.cos(CAM.turn), SIN = Math.sin(CAM.turn);
+let interacted = false;
+const C = { sheet: "rgb(62,72,62)", grid: "rgb(205,210,195)", rack: "rgb(150,150,150)", tube: "rgb(30,90,200)",
+  tubeLiquid: "rgb(150,200,255)", wash: "rgb(0,120,110)", ethanol: "rgb(120,220,210)", dish: "rgb(200,170,90)",
+  agar: "rgb(245,225,150)", colony: "rgb(230,110,80)", pin: "rgb(60,60,60)", tip: "rgb(220,0,0)", bed: "rgb(90,90,90)" };
+
+/* ============================================================================================================
+   Port of sandbox.py: floor_at, liquid_at, camera_hit, ncam_project, render_nozzle_photo
+   ============================================================================================================ */
+function floorAt(x, y) {
+  for (const [name, t] of Object.entries(DECK.tubes)) {
+    const d = Math.hypot(x - t.x, y - t.y);
+    if (d < DECK.tubeInner) return [t.bottom, "bottom of " + name];
+    if (d <= DECK.tubeOuter) return [t.rim, "rim of " + name];
+  }
+  const r = DECK.rack;
+  if (x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1) return [r.top, "rack"];
+  const w = DECK.wash, dx = Math.abs(x - w.x), dy = Math.abs(y - w.y);
+  if (dx <= w.hx && dy <= w.hy) {
+    return (dx > w.hx - w.wall || dy > w.hy - w.wall) ? [w.rim, "ethanol box wall"] : [w.floor, "ethanol box floor"];
+  }
+  const d = Math.hypot(x - DECK.dish.x, y - DECK.dish.y);
+  if (d <= DECK.dish.rIn) return [DECK.dish.surface, "agar"];
+  if (d <= DECK.dish.rIn + DECK.dish.wall) return [DECK.dish.rim, "dish wall"];
+  return [0, "bed"];
+}
+function liquidAt(x, y) {
+  for (const [name, t] of Object.entries(DECK.tubes)) {
+    if (Math.hypot(x - t.x, y - t.y) < DECK.tubeInner) return [t.liquid, name];
+  }
+  const w = DECK.wash;
+  if (Math.abs(x - w.x) < w.hx - w.wall && Math.abs(y - w.y) < w.hy - w.wall) return [w.liquid, "wash"];
+  return [null, null];
+}
+// The camera body is a box whose bottom face is at the lens; returns what it hit (or null) and its clearance.
+function cameraHit(x, y, zTip) {
+  const bz = zTip + DECK.pin + CAM.lens, [hx, hy] = CAM.bodyHalf, cx = x + CAM.dx, cy = y + CAM.dy;
+  let clear = Infinity, near = null;
+  const pts = [[cx, cy], [cx - hx, cy - hy], [cx + hx, cy - hy], [cx - hx, cy + hy], [cx + hx, cy + hy], [cx, cy - hy], [cx, cy + hy], [cx - hx, cy], [cx + hx, cy]];
+  for (const [px, py] of pts) {
+    let [floor, what] = floorAt(px, py);
+    if (what === "agar") { floor = DECK.dish.rim; what = "dish"; }   // the body is wider than a gap
+    if (bz < floor) return { hit: what };
+    if (bz - floor < clear) { clear = bz - floor; near = what; }
+  }
+  return { hit: null, clear, near };
+}
+function project(n, x, y, z) {
+  const depth = n.z + CAM.lens - z;
+  if (depth <= 0.5) return null;
+  const dx = x - (n.x + CAM.dx), dy = y - (n.y + CAM.dy);
+  const rx = COS * dx - SIN * dy, ry = SIN * dx + COS * dy, f = CAM.focal / depth;
+  return [W / 2 + f * rx, H / 2 - f * ry];
+}
+// Inverse: the bed point at height z seen at pixel (u, v).
+function unproject(n, u, v, z) {
+  const f = CAM.focal / (n.z + CAM.lens - z);
+  const rx = (u - W / 2) / f, ry = -(v - H / 2) / f;
+  return [n.x + CAM.dx + COS * rx + SIN * ry, n.y + CAM.dy - SIN * rx + COS * ry];
+}
+function hull(points) {
+  const key = new Set(), pts = [];
+  for (const [a, b] of points) { const p = [Math.round(a * 100) / 100, Math.round(b * 100) / 100], k = p[0] + "," + p[1]; if (!key.has(k)) { key.add(k); pts.push(p); } }
+  pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  if (pts.length < 3) return pts;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [], upper = [];
+  for (const p of pts) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); }
+  for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); }
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
+}
+const circle = (cx, cy, r, n = 72) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n)]);
+const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+
+function renderPhoto(ctx, n) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = C.bed; ctx.fillRect(0, 0, W, H);
+  const P = (x, y, z) => project(n, x, y, z);
+  const fillPts = (pts, fill) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+  const poly = (outline, z, fill) => { const pts = outline.map(([x, y]) => P(x, y, z)); if (pts.every(Boolean)) fillPts(pts, fill); };
+  const walls = (outline, z0, z1, fill) => {
+    const pts = []; for (const z of [z0, z1]) for (const [x, y] of outline) pts.push(P(x, y, z));
+    if (pts.every(Boolean)) { const h = hull(pts); if (h.length >= 3) fillPts(h, fill); }
+  };
+  poly(rect(0, 0, 250, 210), 0, C.sheet);
+  ctx.strokeStyle = C.grid; ctx.lineWidth = 2;
+  const line = (a, b) => { if (a && b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } };
+  for (const gx of PUBLIC.gridX) line(P(gx, PUBLIC.gridY[0], 0), P(gx, PUBLIC.gridY[PUBLIC.gridY.length - 1], 0));
+  for (const gy of PUBLIC.gridY) line(P(PUBLIC.gridX[0], gy, 0), P(PUBLIC.gridX[PUBLIC.gridX.length - 1], gy, 0));
+  const d = DECK.dish, w = DECK.wash, r = DECK.rack, rOut = d.rIn + d.wall;
+  const things = [[d.rim, "dish"], [w.rim, "wash"], [r.top, "rack"]].concat(Object.entries(DECK.tubes).map(([k, t]) => [t.rim, k]));
+  things.sort((a, b) => a[0] - b[0]);
+  for (const [, what] of things) {
+    if (what === "dish") {
+      walls(circle(d.x, d.y, rOut), 0, d.rim, C.dish);
+      poly(circle(d.x, d.y, rOut), d.rim, C.dish);
+      poly(circle(d.x, d.y, d.rIn), d.surface, C.agar);
+      for (const k of Object.values(DECK.colonies)) poly(circle(k.x, k.y, k.r, 36), d.surface, C.colony);
+    } else if (what === "wash") {
+      const outer = rect(w.x - w.hx, w.y - w.hy, w.x + w.hx, w.y + w.hy);
+      walls(outer, 0, w.rim, C.wash); poly(outer, w.rim, C.wash);
+      poly(rect(w.x - w.hx + w.wall, w.y - w.hy + w.wall, w.x + w.hx - w.wall, w.y + w.hy - w.wall), w.rim, C.ethanol);
+    } else if (what === "rack") {
+      walls(rect(r.x0, r.y0, r.x1, r.y1), 0, r.top, C.rack); poly(rect(r.x0, r.y0, r.x1, r.y1), r.top, C.rack);
+    } else {
+      const t = DECK.tubes[what];
+      walls(circle(t.x, t.y, DECK.tubeOuter), r.top, t.rim, C.tube);
+      poly(circle(t.x, t.y, DECK.tubeOuter), t.rim, C.tube);
+      poly(circle(t.x, t.y, DECK.tubeInner), t.rim, C.tubeLiquid);
+    }
+  }
+  const a = P(n.x, n.y, n.z), b = P(n.x, n.y, n.z - DECK.pin);         // the pin below the nozzle
+  if (a && b) {
+    const fTip = CAM.focal / (CAM.lens + DECK.pin);
+    ctx.strokeStyle = C.pin; ctx.lineWidth = Math.max(2, Math.round(0.8 * fTip)); ctx.lineCap = "butt";
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    const rt = Math.max(2, 0.6 * fTip);
+    ctx.fillStyle = C.tip; ctx.beginPath(); ctx.arc(b[0], b[1], rt, 0, 2 * Math.PI); ctx.fill();
+  }
+}
+
+/* ============================================================================================================
+   State and the step-by-step trace (a port of trace() for a nozzle moving in straight lines)
+   ============================================================================================================ */
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+const $ = id => document.getElementById(id);
+const S = {};
+function resetState() {
+  Object.assign(S, {
+    pos: { x: PUBLIC.start[0], y: PUBLIC.start[1], z: PUBLIC.start[2] },
+    target: { x: PUBLIC.start[0], y: PUBLIC.start[1], z: PUBLIC.start[2] },
+    travel: 0, crashed: null, photos: [], step: 0, carry: null, first: null,
+    entry: null, pickedHere: new Set(), inLiquid: null, warn: null
+  });
+}
+resetState();
+const STEP_MM = 0.25, SPEED = 150;  // mm per second
+
+function onEvent(kind, what) {
+  let msg = "";
+  if (kind === "agar") msg = "The pin tip touched the agar.";
+  if (kind === "pick") {
+    msg = "The pin picked up colony " + what + ".";
+    if (S.step === 0) { S.step = 1; S.first = what; }
+    else if (S.step === 3) {
+      if (what !== S.first) S.step = 4; else msg += " That is the colony you already picked; pick a different one.";
+    }
+    S.carry = what;
+  }
+  if (kind === "dip") {
+    msg = "The pin tip entered the liquid in " + what + (S.carry ? ", carrying colony " + S.carry + "." : ", carrying nothing.");
+    if (what === "T1" && S.step === 1 && S.carry) { S.step = 2; msg += " Step done."; }
+    else if (what === "T2" && S.step === 4 && S.carry) { S.step = 5; msg += " Step done."; }
+    S.carry = null;
+  }
+  if (kind === "wash") {
+    msg = "The pin tip entered the ethanol and is clean.";
+    if (S.step === 2) S.step = 3; else if (S.step === 5) S.step = 6;
+    S.carry = null;
+  }
+  say(msg);
+  renderSteps();
+}
+function crash(reason) {
+  S.crashed = reason;
+  S.target = { ...S.pos };
+  say("Crashed: " + reason + ". In a scored protocol this counts as a failure. Start a new run to try again.");
+  const f = $("camFrame"); f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash");
+}
+// Check one tip position, as trace() does. Returns false on a crash.
+function checkTip(x, y, z) {
+  const cam = cameraHit(x, y, z);
+  if (cam.hit) { crash("the camera body hit the " + cam.hit); return false; }
+  const [floor, what] = floorAt(x, y);
+  if (what === "agar" && z < floor) {
+    if (S.entry === null) { S.entry = [x, y]; S.pickedHere = new Set(); onEvent("agar"); }
+    if (z < floor - DECK.agarMaxDepth) { crash("the pin went through the agar to the dish floor"); return false; }
+    if (Math.hypot(x - S.entry[0], y - S.entry[1]) > DECK.agarDrag) { crash("the pin was dragged sideways through the agar"); return false; }
+    if (z <= floor - DECK.pickDepth) {
+      for (const [name, c] of Object.entries(DECK.colonies)) {
+        if (!S.pickedHere.has(name) && Math.hypot(x - c.x, y - c.y) <= c.r) { S.pickedHere.add(name); onEvent("pick", name); }
+      }
+    }
+    return true;
+  }
+  S.entry = null;
+  if (z < floor - 1e-9) { crash("the pin hit the " + what); return false; }
+  const [level, liquid] = liquidAt(x, y);
+  if (level !== null && z < level) {
+    if (S.inLiquid !== liquid) { S.inLiquid = liquid; onEvent(liquid === "wash" ? "wash" : "dip", liquid); }
+  } else S.inLiquid = null;
+  return true;
+}
+// Move the nozzle toward its target for dt seconds. Returns true if it moved.
+function advance(dt) {
+  if (S.crashed) return false;
+  const p = S.pos, t = S.target;
+  const dx = t.x - p.x, dy = t.y - p.y, dz = t.z - p.z, dist = Math.hypot(dx, dy, dz);
+  if (dist < 1e-6) return false;
+  const len = reduced.matches ? dist : Math.min(dist, SPEED * dt);
+  const n = Math.max(1, Math.ceil(len / STEP_MM));
+  let prev = { ...p };
+  for (let i = 1; i <= n; i++) {
+    const k = (len / dist) * (i / n);
+    const q = { x: p.x + dx * k, y: p.y + dy * k, z: p.z + dz * k };
+    S.travel += Math.hypot(q.x - prev.x, q.y - prev.y, q.z - prev.z);
+    prev = q;
+    if (!checkTip(q.x, q.y, q.z - DECK.pin)) { S.pos = q; S.target = { ...q }; return true; }
+  }
+  S.pos = prev;
+  if (len >= dist - 1e-9) S.pos = { ...t };
+  if (S.step === 6 && Math.hypot(S.pos.x - PUBLIC.start[0], S.pos.y - PUBLIC.start[1], S.pos.z - PUBLIC.start[2]) < 0.5) {
+    S.step = 7; renderSteps();
+    say("Protocol complete: all seven steps, no crash. Nozzle travel " + Math.round(S.travel).toLocaleString("en-US") + " mm. The agent has to do this without the map.");
+  }
+  return true;
+}
+
+/* ============================================================================================================
+   Drawing: camera view and deck map (each redrawn only when something changed)
+   ============================================================================================================ */
+const camCv = $("cam"), camCtx = camCv.getContext("2d");
+const mapCv = $("map"), mapCtx = mapCv.getContext("2d");
+let mapK = 1, hover = null;
+const MAP_X0 = -10, MAP_Y1 = 220, MAP_W = 270, MAP_H = 230;
+const toMap = (x, y) => [(x - MAP_X0) * mapK, (MAP_Y1 - y) * mapK];
+const fromMap = (px, py) => [px / mapK + MAP_X0, MAP_Y1 - py / mapK];
+
+function sizeMap() {
+  const r = mapCv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(200, Math.round(r.width * dpr));
+  mapCv.width = w; mapCv.height = Math.round(w * MAP_H / MAP_W); mapK = mapCv.width / MAP_W;
+}
+function drawMap() {
+  const g = mapCtx, k = mapK, agent = $("agentView").checked;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = "#5a5a5a"; g.fillRect(0, 0, mapCv.width, mapCv.height);
+  const path = (pts) => { g.beginPath(); pts.forEach((p, i) => { const [a, b] = toMap(p[0], p[1]); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.closePath(); };
+  path(rect(0, 0, 250, 210)); g.fillStyle = C.sheet; g.fill();
+  if (agent) {
+    // Photos placed as if everything lay flat on the bed: raised things land in the wrong place.
+    for (const ph of S.photos) {
+      const n = ph.n, p0 = toMap(...unproject(n, 0, 0, 0)), pu = toMap(...unproject(n, W, 0, 0)), pv = toMap(...unproject(n, 0, H, 0));
+      g.setTransform((pu[0] - p0[0]) / W, (pu[1] - p0[1]) / W, (pv[0] - p0[0]) / H, (pv[1] - p0[1]) / H, p0[0], p0[1]);
+      g.drawImage(ph.canvas, 0, 0);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+    }
+  }
+  g.strokeStyle = agent ? "rgba(205,210,195,0.55)" : C.grid; g.lineWidth = Math.max(1, k * 0.45);
+  for (const gx of PUBLIC.gridX) { const a = toMap(gx, 5), b = toMap(gx, 205); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+  for (const gy of PUBLIC.gridY) { const a = toMap(0, gy), b = toMap(250, gy); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+  const fs = Math.max(11, Math.round(k * 4.6));
+  g.font = `600 ${fs}px Archivo, Helvetica, Arial, sans-serif`;
+  if (!agent) {
+    const d = DECK.dish, w = DECK.wash, r = DECK.rack;
+    path(circle(d.x, d.y, d.rIn + d.wall)); g.fillStyle = C.dish; g.fill();
+    path(circle(d.x, d.y, d.rIn)); g.fillStyle = C.agar; g.fill();
+    for (const c of Object.values(DECK.colonies)) { path(circle(c.x, c.y, Math.max(c.r, 1.3), 24)); g.fillStyle = C.colony; g.fill(); }
+    path(rect(r.x0, r.y0, r.x1, r.y1)); g.fillStyle = C.rack; g.fill();
+    for (const t of Object.values(DECK.tubes)) { path(circle(t.x, t.y, DECK.tubeOuter)); g.fillStyle = C.tube; g.fill(); path(circle(t.x, t.y, DECK.tubeInner)); g.fillStyle = C.tubeLiquid; g.fill(); }
+    path(rect(w.x - w.hx, w.y - w.hy, w.x + w.hx, w.y + w.hy)); g.fillStyle = C.wash; g.fill();
+    path(rect(w.x - w.hx + w.wall, w.y - w.hy + w.wall, w.x + w.hx - w.wall, w.y + w.hy - w.wall)); g.fillStyle = C.ethanol; g.fill();
+    g.fillStyle = "#eef1ea"; g.textAlign = "center"; g.textBaseline = "middle";
+    const lab = (s, x, y, col) => { g.fillStyle = col || "#eef1ea"; g.fillText(s, ...toMap(x, y)); };
+    lab("T1", DECK.tubes.T1.x, DECK.tubes.T1.y - 13); lab("T2", DECK.tubes.T2.x, DECK.tubes.T2.y - 13);
+    lab("Ethanol", w.x, w.y, "#0c3a35"); lab("Agar dish", d.x, d.y - d.rIn - 6);
+  }
+  // Camera footprint on the bed (what one photo covers at bed level) and the camera body.
+  const n = S.pos, corners = [[0, 0], [W, 0], [W, H], [0, H]].map(([u, v]) => unproject(n, u, v, 0));
+  path(corners); g.fillStyle = "rgba(255,255,255,0.07)"; g.fill(); g.strokeStyle = "rgba(255,255,255,0.85)"; g.lineWidth = Math.max(1.2, k * 0.5); g.stroke();
+  const [hx, hy] = CAM.bodyHalf, bx = n.x + CAM.dx, by = n.y + CAM.dy;
+  path([[bx - hx, by - hy], [bx + hx, by - hy], [bx + hx, by + hy], [bx - hx, by + hy]]);
+  g.fillStyle = "rgba(20,24,21,0.55)"; g.fill(); g.strokeStyle = "#141815"; g.lineWidth = Math.max(1, k * 0.35); g.stroke();
+  // Start marker
+  const st = toMap(PUBLIC.start[0], PUBLIC.start[1]);
+  g.strokeStyle = "#eef1ea"; g.lineWidth = Math.max(1, k * 0.4); g.beginPath(); g.arc(st[0], st[1], k * 3.2, 0, 2 * Math.PI); g.stroke();
+  g.fillStyle = "#eef1ea"; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText("Start", st[0] - k * 5, st[1]);
+  // Target (where the nozzle is heading) and the nozzle with the pin tip
+  const tg = toMap(S.target.x, S.target.y), np = toMap(n.x, n.y);
+  if (Math.hypot(S.target.x - n.x, S.target.y - n.y) > 0.5) {
+    g.strokeStyle = "rgba(250,104,49,0.9)"; g.setLineDash([k * 1.5, k * 1.5]); g.lineWidth = Math.max(1, k * 0.4);
+    g.beginPath(); g.moveTo(...np); g.lineTo(...tg); g.stroke(); g.setLineDash([]);
+  }
+  g.fillStyle = "#fa6831"; g.beginPath(); g.arc(np[0], np[1], k * 3.4, 0, 2 * Math.PI); g.fill();
+  g.strokeStyle = "#141815"; g.lineWidth = Math.max(1, k * 0.4); g.stroke();
+  g.fillStyle = C.tip; g.beginPath(); g.arc(np[0], np[1], k * 1.3, 0, 2 * Math.PI); g.fill();
+  if (hover) {
+    const hp = toMap(hover[0], hover[1]); g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(hp[0], 0); g.lineTo(hp[0], mapCv.height); g.moveTo(0, hp[1]); g.lineTo(mapCv.width, hp[1]); g.stroke();
+  }
+  if (!interacted && !agent) {
+    g.fillStyle = "rgba(20,24,21,0.8)"; g.fillRect(k * 40, k * 100, k * 190, k * 22);
+    g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("Click or drag here to move the nozzle", ...toMap(125, 109));
+  }
+  if (agent && !S.photos.length) {
+    g.fillStyle = "rgba(20,24,21,0.75)"; g.fillRect(k * 20, k * 95, k * 230, k * 40);
+    g.fillStyle = "#eef1ea"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("The agent knows only the grid and the start.", ...toMap(125, 120));
+    g.fillText("Take photos to build its map.", ...toMap(125, 110));
+  }
+}
+const fmt = v => v.toFixed(1);
+function drawCam() {
+  renderPhoto(camCtx, S.pos);
+  $("camHud").textContent = `Lens ${fmt(S.pos.z + CAM.lens)} mm above the bed`;
+}
+function updateUI() {
+  const p = S.pos, tipZ = p.z - DECK.pin, agent = $("agentView").checked;
+  $("zOut").textContent = fmt(p.z);
+  if (document.activeElement !== $("z")) $("z").value = S.target.z;
+  $("travel").textContent = Math.round(S.travel).toLocaleString("en-US");
+  const [floor, what] = floorAt(p.x, p.y);
+  $("readout").innerHTML = `<span>Nozzle <b>X ${fmt(p.x)}</b> <b>Y ${fmt(p.y)}</b> <b>Z ${fmt(p.z)}</b> mm</span><span>Pin tip <b>Z ${fmt(tipZ)}</b></span>` +
+    (agent ? `<span>Below the pin: <b>unknown to the agent</b></span>` : `<span>Below the pin: <b>${what}</b>, ${fmt(Math.max(0, tipZ - floor))} mm down</span>`);
+  $("carry").textContent = S.carry ? "Pin carries colony " + S.carry : "Pin is clean";
+  // Warning and crash flag on the camera view
+  const frame = $("camFrame"), flag = $("camFlag");
+  if (S.crashed) { frame.dataset.state = "crash"; flag.textContent = "Crash: " + S.crashed + "."; }
+  else {
+    const cam = cameraHit(p.x, p.y, tipZ), pinClear = tipZ - floor;
+    let warn = null;
+    if (cam.clear < 4) warn = `Careful: the camera body is ${fmt(cam.clear)} mm above the ${cam.near}.`;
+    else if (what !== "agar" && what !== "bed" && pinClear < 4 && pinClear >= 0) warn = `Careful: the pin tip is ${fmt(pinClear)} mm above the ${what}.`;
+    else if (what === "agar" && tipZ < floor) warn = `The pin tip is ${fmt(floor - tipZ)} mm into the agar. Rise straight up before moving sideways.`;
+    frame.dataset.state = warn ? "warn" : ""; flag.textContent = warn || "";
+  }
+  $("photoBtn").disabled = !!S.crashed || S.photos.length >= PUBLIC.maxPhotos;
+  $("photosLeft").textContent = PUBLIC.maxPhotos - S.photos.length;
+}
+function renderSteps() {
+  [...$("steps").children].forEach((li, i) => {
+    li.classList.toggle("done", i < S.step); li.classList.toggle("now", i === S.step && !S.crashed);
+    li.setAttribute("aria-label", li.textContent + (i < S.step ? ", done" : i === S.step ? ", next" : ""));
+  });
+}
+function say(msg) { if (msg) $("status").textContent = msg; }
+
+let raf = 0, last = 0, camDirty = true, mapDirty = true;
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+function frame(t) {
+  raf = 0;
+  const dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60; last = t;
+  const moved = advance(dt);
+  if (moved) { camDirty = mapDirty = true; }
+  if (camDirty) { drawCam(); camDirty = false; }
+  if (mapDirty) { drawMap(); mapDirty = false; updateUI(); }
+  const p = S.pos, q = S.target;
+  if (!S.crashed && Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z) > 1e-6) kick(); else last = 0;
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function setTarget(x, y, z) {
+  if (S.crashed) { say("This run crashed. Start a new run to keep driving."); return; }
+  S.target = { x: clamp(x, 0, 250), y: clamp(y, 0, 210), z: clamp(z, 0, 200) };
+  mapDirty = true; kick();
+}
+
+/* ---------- Map pointer input ------------------------------------------------------------------------------- */
+let dragging = false;
+function mmFromEvent(e) {
+  const r = mapCv.getBoundingClientRect();
+  return fromMap((e.clientX - r.left) * mapCv.width / r.width, (e.clientY - r.top) * mapCv.height / r.height);
+}
+mapCv.addEventListener("pointerdown", e => { dragging = true; interacted = true; mapCv.setPointerCapture(e.pointerId); const [x, y] = mmFromEvent(e); setTarget(x, y, S.target.z); mapCv.focus({ preventScroll: true }); });
+mapCv.addEventListener("pointermove", e => {
+  const [x, y] = mmFromEvent(e); hover = [x, y];
+  $("hoverRead").textContent = `Pointer at X ${fmt(clamp(x, 0, 250))}, Y ${fmt(clamp(y, 0, 210))} mm`;
+  if (dragging) setTarget(x, y, S.target.z); else { mapDirty = true; kick(); }
+});
+const endDrag = () => { dragging = false; };
+mapCv.addEventListener("pointerup", endDrag); mapCv.addEventListener("pointercancel", endDrag);
+mapCv.addEventListener("pointerleave", () => { hover = null; mapDirty = true; kick(); });
+
+/* ---------- Keyboard (only while focus is inside the explorer) ---------------------------------------------- */
+$("explorer").addEventListener("keydown", e => {
+  if (e.target === $("z") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const big = e.shiftKey, step = big ? 10 : 2, zs = big ? 0.2 : 1, t = S.target;
+  const k = e.key.toLowerCase();
+  let used = true; interacted = true;
+  if (k === "arrowleft" || k === "a") setTarget(t.x - step, t.y, t.z);
+  else if (k === "arrowright" || k === "d") setTarget(t.x + step, t.y, t.z);
+  else if (k === "arrowup" || k === "w") setTarget(t.x, t.y + step, t.z);
+  else if (k === "arrowdown" || k === "s") setTarget(t.x, t.y - step, t.z);
+  else if (k === "q") setTarget(t.x, t.y, t.z + zs);
+  else if (k === "e") setTarget(t.x, t.y, t.z - zs);
+  else if (k === "p") takePhoto();
+  else used = false;
+  if (used) e.preventDefault();
+});
+
+/* ---------- Z controls ---------------------------------------------------------------------------------------- */
+$("z").addEventListener("input", e => setTarget(S.target.x, S.target.y, parseFloat(e.target.value)));
+document.querySelectorAll(".zb").forEach(b => b.addEventListener("click", () => setTarget(S.target.x, S.target.y, Math.round((S.target.z + parseFloat(b.dataset.dz)) * 10) / 10)));
+
+/* ---------- Photos ---------------------------------------------------------------------------------------- */
+function buildStrip() {
+  const strip = $("strip"); strip.innerHTML = "";
+  for (let i = 0; i < PUBLIC.maxPhotos; i++) { const d = document.createElement("div"); d.className = "slot"; strip.appendChild(d); }
+}
+function takePhoto() {
+  if (S.crashed || S.photos.length >= PUBLIC.maxPhotos) return;
+  drawCam();
+  const full = document.createElement("canvas"); full.width = W; full.height = H;
+  full.getContext("2d").drawImage(camCv, 0, 0);
+  const th = document.createElement("canvas"); th.width = 160; th.height = 120;
+  th.getContext("2d").drawImage(camCv, 0, 0, 160, 120);
+  const n = { ...S.pos };
+  S.photos.push({ canvas: full, n });
+  const i = S.photos.length, slot = $("strip").children[i - 1];
+  slot.innerHTML = "";
+  const img = new Image(); img.src = th.toDataURL("image/png");
+  img.alt = `Photo ${i}: nozzle at X ${fmt(n.x)}, Y ${fmt(n.y)}, Z ${fmt(n.z)} mm`; img.title = img.alt;
+  const lab = document.createElement("span"); lab.textContent = i;
+  slot.append(img, lab); slot.classList.remove("fresh"); void slot.offsetWidth; slot.classList.add("fresh");
+  say(`Photo ${i} taken at nozzle Z ${fmt(n.z)} mm. ` + (i === PUBLIC.maxPhotos ? "That was the last photo in this experiment." : "Turn on “Show only what the agent knows” to see your photos laid on the bed."));
+  mapDirty = true; kick();
+}
+$("photoBtn").addEventListener("click", takePhoto);
+$("agentView").addEventListener("change", () => { mapDirty = true; kick();
+  if ($("agentView").checked) say("This is all the agent has: the grid, the start position and its own photos, laid flat on the bed. Tall things land in the wrong place, which is why the camera's height has to be worked out."); });
+$("homeBtn").addEventListener("click", () => setTarget(...PUBLIC.start));
+$("resetBtn").addEventListener("click", () => { resetState(); buildStrip(); renderSteps(); say("New run. The nozzle is back at the start, with 12 photos."); camDirty = mapDirty = true; kick(); });
+
+// A small hook for automated tests of this page.
+window.__colonyPicker = { state: S, deck: DECK, setTarget, takePhoto };
+
+buildStrip(); renderSteps();
+const ro = new ResizeObserver(() => { sizeMap(); mapDirty = true; kick(); });
+ro.observe(mapCv);
+sizeMap(); kick();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { mapDirty = true; kick(); });
+
+/* ============================================================================================================
+   Scoreboard: reads only the JSON block, draws "emphasis" bars (AI agent in the accent, others neutral)
+   ============================================================================================================ */
+(function scoreboard() {
+  let data;
+  try { data = JSON.parse($("scoreboard-data").textContent); } catch (e) { $("scoreRows").textContent = "The scoreboard data could not be read."; return; }
+  const FAIL = data.failure_value_mm || 100000;
+  const ok = r => r.status !== "pending" && r.distance_mm != null && !r.crashed && r.distance_mm < FAIL && (r.steps_done == null || r.steps_done >= 1);
+  const failed = r => r.status !== "pending" && !ok(r);
+  const vals = data.rows.filter(ok).map(r => r.distance_mm);
+  const niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; };
+  const max = vals.length ? niceMax(Math.max(...vals)) : 0;
+  if (data.rows.some(r => r.status !== "pending")) $("pendingNote").hidden = true;
+  const nf = v => v == null ? "pending" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+  const yn = v => v == null ? "pending" : v ? "yes" : "no";
+  const pct = v => v == null ? "pending" : Math.round(v * 100) + "%";
+  const rowsEl = $("scoreRows"), tip = $("scoreTip"), host = rowsEl.parentElement;
+  const failIcon = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="var(--critical)"/><path d="M5 5l6 6M11 5l-6 6" stroke="#fff" stroke-width="1.8"/></svg>';
+  for (const r of data.rows) {
+    const row = document.createElement("div"); row.className = "srow"; row.tabIndex = 0;
+    let track;
+    if (r.status === "pending" || (r.distance_mm == null && !failed(r))) track = '<span class="spending">pending</span>';
+    else if (failed(r)) track = `<span class="sfail">${failIcon}Failed: counts as ${nf(FAIL)} mm</span>`;
+    else track = `<span class="sbar${r.emphasis ? " em" : ""}" style="width:${(100 * r.distance_mm / max).toFixed(2)}%"></span><span class="sval num">${nf(r.distance_mm)} mm</span>`;
+    row.innerHTML = `<div><div class="sname">${r.name}</div><div class="sdetail">${r.detail}</div></div><div class="strack">${track}</div>`;
+    const summary = `${r.name}. Distance: ${r.status === "pending" ? "pending" : failed(r) ? "failed" : nf(r.distance_mm) + " mm"}. Moves used: ${nf(r.moves_used)}. Experiments used: ${nf(r.experiments_used)}. Steps done: ${pct(r.steps_done)}. Crashed: ${yn(r.crashed)}. Tubes pure: ${yn(r.tubes_pure)}.`;
+    row.setAttribute("aria-label", summary);
+    const show = () => {
+      tip.innerHTML = `<strong>${r.name}</strong><br>Distance: ${r.status === "pending" ? "pending" : failed(r) ? "failed (" + nf(FAIL) + " mm)" : nf(r.distance_mm) + " mm"}<br>Moves used: ${nf(r.moves_used)}<br>Experiments used: ${nf(r.experiments_used)}<br>Steps done: ${pct(r.steps_done)}<br>Crashed: ${yn(r.crashed)}<br>Tubes pure: ${yn(r.tubes_pure)}`;
+      const hr = host.getBoundingClientRect(), rr = row.getBoundingClientRect();
+      tip.style.left = Math.max(0, Math.min(rr.left - hr.left + Math.min(360, rr.width * 0.4), hr.width - 300)) + "px";
+      tip.style.top = (rr.bottom - hr.top + 4) + "px"; tip.classList.add("on");
+    };
+    const hide = () => tip.classList.remove("on");
+    row.addEventListener("mouseenter", show); row.addEventListener("mouseleave", hide);
+    row.addEventListener("focus", show); row.addEventListener("blur", hide);
+    rowsEl.appendChild(row);
+  }
+  host.style.position = "relative";
+  const axis = $("scoreAxis");
+  if (max) {
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => `<span class="num" style="left:${f * 100}%">${nf(f * max)}</span>`).join("");
+    axis.innerHTML = `<div></div><div class="ticks">${ticks}</div>`;
+  } else axis.innerHTML = "";
+  $("scoreTable").innerHTML = `<thead><tr><th scope="col">Strategy</th><th scope="col">Distance (mm)</th><th scope="col">Moves used</th><th scope="col">Experiments used</th><th scope="col">Steps done</th><th scope="col">Crashed</th><th scope="col">Tubes pure</th></tr></thead><tbody>` +
+    data.rows.map(r => `<tr><th scope="row">${r.name}</th><td class="num">${r.status === "pending" ? "pending" : failed(r) ? "failed (" + nf(FAIL) + ")" : nf(r.distance_mm)}</td><td class="num">${nf(r.moves_used)}</td><td class="num">${nf(r.experiments_used)}</td><td class="num">${pct(r.steps_done)}</td><td>${yn(r.crashed)}</td><td>${yn(r.tubes_pure)}</td></tr>`).join("") + "</tbody>";
+})();
+})();
+</script>
+</body>
+</html>
