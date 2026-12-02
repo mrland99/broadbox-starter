@@ -69,7 +69,7 @@ text(5.25, 2.15, 4.45, 0.4, "Day 2: the only camera rides on the nozzle", size=1
 text(5.25, 2.55, 4.45, 0.85,
      "No fixed camera: the agent moves the nozzle to look, each photo costs credits, and its protocol must still "
      "work on 16 hidden copies of the deck with real-rig errors.", size=11, color=MUTED, name="Day 2 summary")
-stat(5.25, 3.45, 1.45, "2 / 2", "Claude Sonnet 5.5 runs: working, robust protocol", GREEN, "Day 2 agent")
+stat(5.25, 3.45, 1.45, "6 / 6", "Claude Sonnet 5.5 runs: working, robust protocol", GREEN, "Day 2 agent")
 stat(6.8, 3.45, 1.45, "0 / 20", "decks solved by shortcuts that skip calibration", ORANGE, "Day 2 shortcuts")
 stat(8.35, 3.45, 1.4, "0 / 30", "faulty steps passed by our vision Step Verifier", BLUE, "Day 2 verifier")
 text(5.25, 4.65, 4.45, 0.45,
@@ -84,7 +84,7 @@ s.notes_slide.notes_text_frame.text = (
     "(Gemini 4 Neon, max effort, image_only); median about 980 mm. Our version-1 reference route was 1,475 mm, so "
     "agents found shorter routes; version 2 now plans the reference with the route planner. Low effort hurt Claude "
     "most (Sonnet 5.5 low: 1,362 mm on image_only).\n"
-    "Day 2 (our own trials, rough look): nozzle_camera version; Claude Sonnet 5.5 handed in working protocols twice "
+    "Day 2 (our own trials, rough look): nozzle_camera version; Claude Sonnet 5.5 handed in working protocols in 6 of 6 runs "
     "(1,270 mm, robust on 16 of 16 hidden copies; 1,090 mm, 14 of 16), 7 experiments each. Shortcuts fail on 20 of "
     "20 decks; the Step Verifier's vision judge passed 0 of 30 faulty steps.")
 prs.save(OUT)
