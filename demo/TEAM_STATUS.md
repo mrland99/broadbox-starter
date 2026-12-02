@@ -2,6 +2,33 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, about 3:30 AM
+
+**Done and pushed**
+- The `nozzle_camera` version of the sandbox works in the simulation (`sandboxes/colony-picker/`): the camera is
+  clamped beside the nozzle and looks straight down; any move can carry `"photo": true`; photos are perspective
+  pictures (nearer things look bigger, tall things lean outward); the camera body can hit tall things just like
+  the pin. The agent's text is `instructions-nozzle-camera.md`. The hidden true-answer protocol succeeds on all 30
+  test decks, so every deck is solvable.
+- Note: the hidden settings file `private/variants.json` on Talha's laptop is a STAND-IN estimated from the videos.
+  Before packing, use Max's real file and add the `nozzle_camera` entry (camera offset, lens height, turn and field
+  of view ranges) from the stand-in.
+
+**Running now (each writes a progress file)**
+- Two rival builders write the scripted reference strategy for the nozzle camera: A looks from high up first, B
+  sweeps close up and touches. The one that succeeds on more decks with fewer experiments is shipped.
+- A red team tries to break the sandbox: leaks of hidden values, cheap shortcuts, rendering and collision bugs.
+- `mission-control/`: a live dashboard (7-step traffic light, camera photos, deck map), spoken and Slack
+  notifications, a morning-after check of whether the tubes went cloudy, and GIF export for the slides.
+- `hardware/`: a bridge from the same experiment format to the real Prusa (G-code over USB) and the Arducam,
+  with safety limits and a dry-run mode. Nothing has been tested on the real printer yet.
+
+**What the published example sandboxes do well** (from sandboxes.broadinstitute.org; full notes in
+`demo/RESEARCH_EXAMPLES.md`): several hidden worlds scored as a mean, a budget that forces trade-offs, held-out or
+staged answers, named shortcut strategies that score clearly worse, a reference strategy with a stated score, a
+lab notebook with predictions, and a polished page (picture of the setup, a "how it works" list, a key-facts
+table). Day 2 runs 8:30 AM to 1:30 PM.
+
 ## 2026-12-02, early morning
 
 **Done**
