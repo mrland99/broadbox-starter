@@ -15,13 +15,14 @@ across the dish, tubes 0.3 mm), within 10 credits (1 per experiment plus 0.25 pe
 |---|---|---|---|---|---|
 | Scored trial 1 | yes | 16 of 16 | 1,270 mm | 7 | 8.5 |
 | Scored trial 2 | yes | 14 of 16 | 1,090 mm | 7 | 9.25 |
+| Four A/B runs (section 3) | 4 of 4 | 16 of 16 each | 1,204 to 1,455 mm | 6 to 8 | 8 to 9.75 |
 | First trial (Claude Sonnet 5, older rules) | ran a full protocol, could not hand in (our tool bug) | not scored | 1,184 mm | 11 | old rules |
 | Scripted reference strategy (no AI), 20 decks | 20 of 20 | 16 of 16 on every deck | 1,111 mm mean | 2 | 5 |
 | Reference route planned on the true deck, 20 decks | 20 of 20 | at least 12 | 1,097 mm mean | 0 | 0 |
 | Razor-thin route (true deck, no margin), 20 decks | 1 of 20 | about 8 of 16 | | | |
 | Shortcuts (guess the layout; treat everything as flat), 20 decks | 0 of 20 | | | | |
 
-So yes, by our bar: both scored agent runs succeed, and every shortcut and the razor-thin route fail.
+So yes, by our bar: all six scored agent runs succeed, and every shortcut and the razor-thin route fail.
 
 ## 2. What goes wrong, and how often (from reading the reasoning traces)
 
@@ -55,7 +56,33 @@ the agent makes from information it already has. We considered a hand-in check i
 per deck per arm, decided in advance: we look for higher hidden-copy pass rates and fewer crash-recovery
 experiments, without more travel.
 
-RESULTS_PLACEHOLDER
+**Results** (all four runs Claude Sonnet 5.5, nozzle-camera version, same sandbox commit):
+
+| Deck | Arm | Finished | Hidden copies passed | Travel | Experiments | Crashed experiments | Credits |
+|---|---|---|---|---|---|---|---|
+| seed 101 | baseline | yes | 16 of 16 | 1,333 mm | 6 | 2 | 8.0 |
+| seed 101 | added rule | yes | 16 of 16 | 1,204 mm | 7 | 2 | 9.0 |
+| seed 102 | baseline | yes | 16 of 16 | 1,229 mm | 8 | 2 | 9.75 |
+| seed 102 | added rule | yes | 16 of 16 | 1,455 mm | 7 | 4 | 9.25 |
+
+**What we conclude:** the change did not measurably help. Every run, with or without the rule, handed in a
+protocol that finished and passed all 16 hidden copies, so on these two decks the baseline was already at the
+ceiling of what the rule aims at. The rule did make the agents talk about margins more (4 notebook mentions per
+rule run against 2 to 3 for the baseline), but that did not turn into fewer crash-recovery experiments (2 and 4
+against 2 and 2) or shorter routes (mean 1,330 mm against 1,281 mm). With one run per deck per arm, none of these
+differences is meaningful. The honest reading is that the earlier thin margin (trial 2, 14 of 16) is not a
+systematic failure that a sentence fixes; to test a fix properly we would need decks where the baseline fails
+more often, and at least three runs per arm.
+
+**Across all our scored trials so far:** 6 of 6 Claude Sonnet 5.5 runs on the nozzle-camera version handed in a
+protocol that finished, with no crash, pure tubes and at least 14 of 16 hidden copies passed (5 of them 16 of 16),
+in 6 to 8 experiments and 8 to 9.75 of 10 credits. Every run stopped with credits left, after replaying its exact
+final protocol once; given that replay, stopping was reasonable here.
+
+**What we would change next, in code rather than wording:** report, after each experiment, how close the pin came to
+each rim and wall it passed (the workshop's "what comes back after each action"). Trial 2's two failing copies
+were both a descent that skimmed the ethanol box wall by about 0.1 mm, something the agent cannot see from its
+events today.
 
 ## 4. What this does and does not show
 
