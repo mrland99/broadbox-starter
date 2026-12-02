@@ -2,6 +2,16 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, about 9 AM: a real AI agent handed in a successful protocol
+
+- Claude Sonnet 5.5, on the current sandbox (photo costs and the robustness rule), handed in a protocol BroadBox
+  scored as a success: all seven steps, no crash, pure tubes, robust success 1 (works on all 16 hidden copies);
+  1,270 mm, 21 moves, 7 experiments, 8.5 of 10 credits. Evidence: `demo/trials/sonnet55_scored/`. Rerun any time
+  with `demo/trials/run_trial.sh sonnet` (uses the Claude login when no API key is set).
+- VerifyBench with a vision judge (Claude Sonnet through the Claude login): 79% right on 48 frames and no faulty step
+  passed as done (0 of 30); the colour-rule judge is 85% right and passed 2.
+- The Mac is kept awake until 5 PM.
+
 ## 2026-12-02, mid-morning: robustness, photo costs, Step Verifier (all pushed, check passes)
 
 - Photo costs (nozzle_camera): 10 credits, 1 per experiment plus 0.25 per photo. The shipped strategy spends 5.
