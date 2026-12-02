@@ -22,7 +22,7 @@ for _ in $(seq 1 60); do grep -q "Opening message:" "$LOG" 2>/dev/null && break;
 RUN_DIR=$(grep -o "Agent's folder: .*" "$LOG" | cut -d' ' -f3)
 OPENING=$(grep -o "Opening message: .*" "$LOG" | cut -d' ' -f3)
 URL=$(grep -o 'http://127.0.0.1:[0-9]*/mcp' "$LOG" | head -1)
-CRED=$(grep -o 'Bearer bbx_[A-Za-z0-9]*' "$LOG" | head -1 | cut -d' ' -f2)
+CRED=$(grep -o 'Bearer bbx_[A-Za-z0-9_-]*' "$LOG" | head -1 | cut -d' ' -f2)
 MCP="$BOX/local/mcp_lab_$$.json"
 umask 077
 printf '{"mcpServers":{"lab":{"type":"http","url":"%s","headers":{"Authorization":"Bearer %s"}}}}' "$URL" "$CRED" > "$MCP"
