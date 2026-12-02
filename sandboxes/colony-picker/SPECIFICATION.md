@@ -36,7 +36,7 @@ Hidden information
   pin length, plus the names of the colonies, that the tubes are
   15 mL tubes with an opening about 13 mm across, the heights of the agar surface and of each liquid
   surface, the bounding box (lowest and highest X, Y and Z) of
-  each tube, of the dish and of the ethanol box.
+  each tube, of the dish, of the rack and of the ethanol box.
 - The agent knows from the start (nozzle_camera): the same as image_only, plus the camera's image size, the most
   photos one experiment may take, and the size of the camera body; not where the camera sits beside the nozzle. (drafted by the assistant, confirmed)
 - It learns only by experiment (image_only): two square-on pictures, from above and from the front, sharing one
@@ -70,8 +70,9 @@ its apparent diameter) and of the pin tip where it ended. A position outside the
 charge. (drafted by the assistant, confirmed)
 One experiment (nozzle_camera): the same list of moves, each of which may be marked to take a photo when it ends
 (up to 12), and the same events, stop and end position, plus a perspective photo from the camera beside the nozzle
-for each marked move completed and one where the nozzle ended, each with the nozzle position it was taken from. A
-position outside the robot's range is refused at no charge. (drafted by the assistant, confirmed)
+for each marked move completed and one where the nozzle ended, each with the nozzle position it was taken from;
+marks after the twelfth are ignored, and the photo mark is ignored in the other versions. A position outside the
+robot's range is refused at no charge. (drafted by the assistant, confirmed)
 Example (invented numbers; only the form matters) (image_only): | nozzle to (120, 80, 180), then down to Z 0 | move 2: the pin tip touched the agar at Z 41.8; crashed in move 2; top picture top.png; front picture side.png |
 Example (invented numbers; only the form matters) (heights_given): | nozzle to (120, 80, 180), then down to Z 0 | move 2: the pin tip touched the agar at Z 41.8; crashed in move 2; grid crossing (50, 5) at pixel (312, 1204), ...; colony C01 at pixel (871, 640), diameter 21 px, ...; pin tip at pixel (902, 655) |
 Example (invented numbers; only the form matters) (nozzle_camera): | nozzle to (120, 80, 180) with a photo, then down to Z 0 | move 2: the pin tip touched the agar at Z 41.8; crashed in move 2; photo after move 1 from (120, 80, 180): photo_move01.png; end photo photo_end.png |
@@ -92,7 +93,8 @@ Held-out cases: none (default)
 Evaluation: every protocol is replayed on the deck and on 16 hidden copies of it, each off by stated real-rig
 errors (printer position up to 0.1 mm per axis, pin length up to 0.2 mm, agar tilt up to 0.5 mm across the dish,
 each tube up to 0.3 mm); it counts as finishing only if it finishes on the deck and on at least 12 copies, and
-(7) robust success, the fraction of copies it finishes on, is reported (higher is better). (drafted by the
+(7) robust success, the fraction of copies it finishes on (0 when it fails on the deck itself), is reported
+(higher is better). (drafted by the
 assistant, confirmed) (1) distance travelled: the total distance in mm the nozzle moves over a protocol that finishes all
 seven steps without a crash; a failed protocol counts as 100000; lower is better; the main result. (2) moves used:
 how many moves the protocol needs, counting only moves that change the pin's position; a failed protocol counts as

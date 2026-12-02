@@ -228,7 +228,7 @@
           "additionalProperties": false
         },
         "description": "The protocol: {{final_submission.fields.moves.count}} printer positions {step, x, y, z} in mm, z being the nozzle height, visited in order of step, each reached in a straight line from the one before, starting from the start position. Repeat the last position to fill unused steps.",
-        "used_for": "Replayed on the hidden deck in order of step: the evaluation follows the pin tip, records what it touches, checks that the last position is back at the start, counts the moves that change position and adds up the nozzle's travel distance."
+        "used_for": "Replayed on the hidden deck in order of step: the evaluation follows the pin tip, records what it touches, checks that the last position is back at the start, counts the moves that change position and adds up the nozzle's travel distance. It is also replayed on {{settings.robust_copies}} hidden copies of the deck with real-rig errors, and counts as finished only if it finishes on the deck and on at least {{settings.robust_min_ok}} of them."
       }
     }
   },
@@ -258,7 +258,7 @@
         0,
         21
       ],
-      "meaning": "How many experiments the agent ran before handing in a protocol that finishes all seven steps without a crash; a protocol that fails counts as 21, one more than the budget."
+      "meaning": "How many experiments the agent ran before handing in a protocol that finishes all seven steps without a crash; a protocol that fails counts as 21 experiments, more than any finished run uses."
     },
     {
       "name": "protocol_steps",
@@ -645,6 +645,24 @@
           }
         ]
       }
+    },
+    {
+      "test": "V10",
+      "variant": "nozzle_camera",
+      "by": "assistant",
+      "note": "The nozzle-camera reference strategy reads only public inputs, reports and photos, but it was developed on a local bench of decks drawn from the hidden ranges, so its fixed constants (survey positions, first-try dip depths) may reflect those ranges. It measures every height it uses for the protocol it hands in from its own touch experiment."
+    },
+    {
+      "test": "V11",
+      "variant": null,
+      "by": "assistant",
+      "note": "Intended. The three versions share one request and report format, so each version's text also describes the photo field, the report fields and the price rule of the others; each such description says which version it belongs to."
+    },
+    {
+      "test": "V1",
+      "variant": null,
+      "by": "assistant",
+      "note": "Changed after the last review: the specification now says photo marks after the twelfth are ignored and that the photo mark is ignored in the other versions (V1); robust success is 0 when the protocol fails on the deck itself, and the agar tilt is drawn so the whole tilt across the dish stays within the stated amount (V2); the final submission's text states the replay on hidden copies (V3); the heights-given line lists the rack (V4); the experiments_used meaning no longer says one more than the budget (V7). The saved answers predate these changes."
     }
   ]
 }

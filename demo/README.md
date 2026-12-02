@@ -34,7 +34,9 @@ camera beside the nozzle sees. Bottom: the seven protocol steps.
 
 **Scored trial:** Claude Sonnet 5.5, on a hidden deck, handed in a protocol that BroadBox scored as a success: all
 seven steps, no crash, pure tubes, and robust on all 16 hidden copies of the deck (7 experiments, 8.5 of 10 credits,
-21 moves, 1,270 mm). Its notebook and answer are in `trials/sonnet55_scored/`. A rough look, not an official score.
+21 moves, 1,270 mm). Its notebook and answer are in `trials/sonnet55_scored/`. A second run on another hidden deck
+also succeeded (1,090 mm, 7 experiments, robust on 14 of 16 copies; `trials/sonnet55_scored_trial2/`). Rough looks, not
+official scores.
 
 ![Every photo the agent took in its scored trial](trials/sonnet55_scored/agent_camera_photos.gif)
 

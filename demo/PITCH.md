@@ -48,6 +48,7 @@ before you start, and have `demo/README.md` open on GitHub as the fallback (its 
 - Reference answer planned on the true deck: mean 1,125 mm over the same 20 decks.
 - Shortcuts (guess the layout; treat everything as flat): 0 of 20.
 - Claude Sonnet 5.5 (scored trial): handed in, all seven steps, no crash, pure tubes, works on all 16 hidden deck
-  copies; 7 experiments, 8.5 of 10 credits, 21 moves, 1,270 mm.
+  copies; 7 experiments, 8.5 of 10 credits, 21 moves, 1,270 mm. A second run on another deck: 1,090 mm, 7
+  experiments, robust on 14 of 16 copies.
 - Claude Sonnet 5 (first trial): a crash-free full protocol in experiment 11 (17 moves, about 1,184 mm), not handed in.
 - The simulation numbers use a stand-in for the hidden settings, estimated from our videos.

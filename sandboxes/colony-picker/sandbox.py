@@ -26,6 +26,11 @@ def project(cam, x, y, z):
     return IMAGE_W / 2 + scale * rx, IMAGE_H / 2 - scale * ry
 
 
+def _tilt(angle, slope):
+    """A plane tilt as a slope per mm in X and in Y, with its steepest slope `slope` in direction `angle`."""
+    return [float(slope * np.cos(angle)), float(slope * np.sin(angle))]
+
+
 def instances(seed, variant):
     # A variant with its own hidden salt draws different decks from the same seed, so one variant's published
     # numbers never describe another variant's deck.
@@ -96,7 +101,7 @@ def instances(seed, variant):
         r_dish = variant["dish_radius_mm"]
         hidden["copies"] = [{"d": (rng.uniform(-1, 1, 3) * variant["rig_position_error_mm"]).tolist(),
                              "dpin": float(rng.uniform(-1, 1) * variant["rig_pin_error_mm"]),
-                             "tilt": (rng.uniform(-1, 1, 2) * variant["rig_agar_tilt_mm"] / (2 * r_dish)).tolist(),
+                             "tilt": _tilt(rng.uniform(0, 2 * np.pi), rng.uniform(0, 1) * variant["rig_agar_tilt_mm"] / (2 * r_dish)),
                              "tubes": {n: (rng.uniform(-1, 1, 2) * variant["rig_tube_error_mm"]).tolist()
                                        for n in sorted(tubes)}}
                             for _ in range(int(variant["robust_copies"]))]

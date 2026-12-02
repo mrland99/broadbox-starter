@@ -574,7 +574,7 @@ footer p strong { color: var(--sheet-ink); }
 <!-- The scoreboard reads only this block. Replace null with numbers and "pending" with "measured" to fill it in. -->
 <script type="application/json" id="scoreboard-data">
 {
- "updated": "2 December 2026: 20 simulated decks (stand-in hidden settings) and two real AI-agent trials",
+ "updated": "2 December 2026: 20 simulated decks (stand-in hidden settings) and three real AI-agent trials",
  "failure_value_mm": 100000,
  "rows": [
   {
@@ -611,6 +611,19 @@ footer p strong { color: var(--sheet-ink); }
    "detail": "A real AI agent on its own hidden deck, handed in and scored by BroadBox: all seven steps, no crash, pure tubes, and it works on all 16 hidden copies of the deck. 7 experiments, 8.5 of 10 credits. One trial; a rough look, not an official score.",
    "distance_mm": 1270,
    "moves_used": 21,
+   "experiments_used": 7,
+   "steps_done": 1,
+   "crashed": 0,
+   "tubes_pure": 1
+  },
+  {
+   "id": "agent2",
+   "name": "AI agent: Claude Sonnet 5.5 (second scored trial)",
+   "emphasis": true,
+   "status": "measured",
+   "detail": "A second run on a different hidden deck: all seven steps, no crash, pure tubes, works on 14 of 16 hidden copies (12 needed). 7 experiments. A rough look, not an official score.",
+   "distance_mm": 1090,
+   "moves_used": 23,
    "experiments_used": 7,
    "steps_done": 1,
    "crashed": 0,
@@ -684,7 +697,7 @@ footer p strong { color: var(--sheet-ink); }
         </figure>
       </div>
       <div>
-        <p class="lead">Scored result: Claude Sonnet 5.5, on a hidden deck it had never seen and with only the sandbox's own tools, handed in a protocol that BroadBox scored as a success: all seven steps, no crash, pure tubes, and it still works on all 16 hidden copies of the deck with real-rig errors. It used 7 experiments, 8.5 of its 10 credits, 21 moves and 1,270 mm of travel.</p>
+        <p class="lead">Scored result: Claude Sonnet 5.5, on a hidden deck it had never seen and with only the sandbox's own tools, handed in a protocol that BroadBox scored as a success: all seven steps, no crash, pure tubes, and it still works on all 16 hidden copies of the deck with real-rig errors. It used 7 experiments, 8.5 of its 10 credits, 21 moves and 1,270 mm of travel. A second run on a different hidden deck also succeeded: 1,090 mm, 7 experiments, robust on 14 of 16 copies.</p>
         <p>Below is the story of our first trial, with Claude Sonnet 5, which found a working protocol but could not hand it in:</p>
         <ul class="bridge">
           <li><b>It calibrated the camera itself</b>From its first photos it worked out that the picture is turned 90 degrees, that the camera sits about 27 mm in front of the nozzle and that its lens is about 7 mm above it, using the printed grid lines.</li>
