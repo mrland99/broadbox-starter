@@ -24,6 +24,17 @@ across the dish, tubes 0.3 mm), within 10 credits (1 per experiment plus 0.25 pe
 
 So yes, by our bar: all six scored agent runs succeed, and every shortcut and the razor-thin route fail.
 
+## 1b. The overnight BroadBox runs (version 1), experiment by experiment
+
+![Overnight runs](media/overnight_runs_steps_map.png)
+
+25 of 31 overnight runs handed in a scored protocol; all 25 finished and beat random answers (967 to 1,362 mm). Across
+256 experiments, 116 crashed (45%): agents learn this sandbox by crashing early and then switching to full protocols
+(73 full-protocol experiments in all). One run, Claude Opus 5.5 at maximum effort on heights given, never ran a full
+protocol (at most 6 of 7 steps, 5 of 7 experiments crashed) and still handed in a protocol that scored 975 mm: the
+workshop's "never running the deciding experiment", rewarded by luck. More experiments did not buy shorter routes:
+Gemini 4 Neon (max) used all 20, crashing in 15, for 967 mm; GPT-6.2 Sol and Astra reached 969 to 970 mm in 5 to 7.
+
 ## 2. What goes wrong, and how often (from reading the reasoning traces)
 
 We read all three agent notebooks and reasoning records (`demo/trials/*/notebook.md`, `reasoning.md`) against the

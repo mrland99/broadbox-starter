@@ -2,6 +2,14 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, about 10:45 AM: overnight runs analysed, report and slide ready
+
+- `demo/DAY2_REPORT.md`: the Day 2 report for 11:30 (is it good enough, what goes wrong, one change tested on fixed decks).
+- `demo/media/overnight_runs_steps_map.png` and `agent_runs_distance_experiments.png`: plots of all overnight runs;
+  each run's notebook and experiment log in `demo/overnight_runs/`.
+- `demo/pitch_slide/`: the filled pitch slide (overnight results plus the nozzle-camera work); also in Talha's Downloads.
+- Six of six Claude Sonnet 5.5 trials on the nozzle-camera version handed in a working, robust protocol.
+
 ## 2026-12-02, about 9 AM: a real AI agent handed in a successful protocol
 
 - Claude Sonnet 5.5, on the current sandbox (photo costs and the robustness rule), handed in a protocol BroadBox

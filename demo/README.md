@@ -68,6 +68,22 @@ truth: the simulation replays the move and reports whether the pick, the dip or 
 Both are careful: when unsure they say amber rather than green. Neither can see from above whether a tip inside a
 tube reached the liquid; that needs a touch sensor or the morning-after tube check.
 
+## Overnight BroadBox runs (version 1 of our sandbox)
+
+All 31 overnight runs, experiment by experiment: shade = how many of the seven protocol steps that experiment reached,
+cross = crashed, number = the distance of the protocol handed in. 116 of 256 experiments crashed (45%); one run
+(Claude Opus 5.5, max effort, heights given) handed in a protocol it never ran in full.
+
+![Overnight runs, experiment by experiment](media/overnight_runs_steps_map.png)
+
+Handed-in distance against experiments used, for every scored run, beside our own nozzle-camera trials:
+
+![Distance and experiments for all runs](media/agent_runs_distance_experiments.png)
+
+Each run's notebook and experiment log are in `overnight_runs/` (the 360 MB transcripts stay with the organizers and on
+Talha's laptop). Rebuild the figures with `uv run --with pillow python demo/overnight_runs.py` then
+`uv run --with matplotlib python demo/plot_overnight_runs.py` and `demo/plot_runs.py`.
+
 ## The HTML pages
 
 - **Showcase page**, `demo/site/index.html`: drive the nozzle yourself and see what the agent sees; the question,

@@ -1,0 +1,15 @@
+# Notebook
+
+A read-only copy, kept by BroadBox. Add entries with write_notebook; an entry cannot be changed later. One entry holds at most 20000 characters.
+
+## Entry 1 (before any experiment, 2026-12-02T13:35:32Z)
+
+Initial hypothesis and plan: The deck layout (dish, tubes, ethanol box positions and all heights) is unknown but must be read from the two pictures returned by each experiment. Plan: (1) run a trivial experiment (single move to the start position) to obtain top and side images; (2) calibrate pixels-per-mm from the pin (37.5 mm) in the side image and cross-check with grid lines in the top image; (3) locate dish, colonies, tubes, ethanol box in bed coordinates from the top image, and read agar surface, tube liquid levels, ethanol level and all object heights from the side image; (4) design a minimum-travel protocol: descend onto a colony (tip touches agar surface), dip tip into T1 liquid, wash in ethanol, pick second colony, dip into T2, wash again, return to start; (5) test the full protocol in one experiment and refine. I expect the pin can enter liquids but crashes into walls/floors of objects, so all descents need clearance margins; picking requires the tip to touch the agar surface right at a colony. The first experiment is only to capture pictures; I expect no events and no crash.
+
+## Entry 2 (after experiment 2, 2026-12-02T13:43:55Z)
+
+Experiment 1 (no-op) gave both pictures. Measured: scale 3.97 px/mm; agar surface Z=7.62 (pixel), T1/T2 liquid tops 78.07/78.57, ethanol surface 23.96, box wall 38.05, tube rim 105.5, rack 60. Experiment 2 (full protocol) ran without crash but produced only two "touched the agar" events at the picks and NO pick-up or liquid-entry events. Diagnosis: the top image Y axis is mirrored (rows grow toward the front of the bed): my Y mapping was backwards; "touched the agar" fired because the tip landed on agar next to the true colony position, and the tube/ethanol dips landed on empty floor (mirrored Y). True Y = 210 - measured Y. The event also confirmed the height calibration: agar touch fired at nozzle Z 44.85 (tip 7.35). Hypothesis updated: with mirrored Y, the same route should fire pick/dip events. Next: rerun the corrected protocol.
+
+## Entry 3 (after experiment 4, 2026-12-02T13:59:35Z)
+
+Experiment 3 (corrected Y-mirror protocol) completed all seven steps: picked C04, dipped T1, ethanol, picked the second colony, dipped T2, ethanol, returned to start; no crash. Events calibrated the true surfaces: agar ~7.44, T1 liquid entry at tip 77.92, ethanol entry at tip 23.85. Experiment 4 ran the trimmed v5 route (tighter transit heights, shallower dips: tube dip tip 76.8, ethanol dip tip 22.6, pick tip 7.0, ethanol dip point (174,177.5), 25 waypoints, ~1065mm): all seven steps fired (pick C04, T1 entry, ethanol, pick C10, T2 entry, ethanol, return), no crash. Remaining margins are ~1mm for the dips and 0.4mm for the pick; further trimming risks a crash for a few mm of travel. Submitting the v5 protocol as validated.
