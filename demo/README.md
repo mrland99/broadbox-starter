@@ -59,4 +59,4 @@ account hit a spending cap.
 
 ## Status
 
-See [TEAM_STATUS.md](TEAM_STATUS.md) for what is done, what is running and what to do next.
+The 3-minute pitch, with the GIFs in order and answers to hard questions: [PITCH.md](PITCH.md). See [TEAM_STATUS.md](TEAM_STATUS.md) for what is done, what is running and what to do next.
