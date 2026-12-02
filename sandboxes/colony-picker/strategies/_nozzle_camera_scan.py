@@ -22,6 +22,11 @@ COL = {"sheet": (62, 72, 62), "grid": (205, 210, 195), "colony": (230, 110, 80),
 
 # ----------------------------------------------------------------------------------------------- image helpers
 
+def _settings(d):
+    """The variant's public settings: under "settings" on the local bench, under "public" in BroadBox's describe()."""
+    return d["settings"] if "settings" in d else d["public"]
+
+
 def load(box, path):
     return np.asarray(Image.open(io.BytesIO(box.read_file(path))).convert("RGB")).astype(np.int16)
 
@@ -1050,13 +1055,13 @@ def play(box, rng):
         pin = float(box.describe()["public"]["pin_length_mm"])
         if good:
             return {"moves": to_moves(good[-1]["pts"], pin)}
-        x, y, z = box.describe()["settings"]["start_mm"]
+        x, y, z = _settings(box.describe())["start_mm"]
         return {"moves": [{"step": k + 1, "x": float(x), "y": float(y), "z": float(z)} for k in range(200)]}
 
 
 def _play(box):
     d = box.describe()
-    s, pin = d["settings"], float(d["public"]["pin_length_mm"])
+    s, pin = _settings(d), float(d["public"]["pin_length_mm"])
     W, H = s["ncam_image_px"]
     start = tuple(float(v) for v in s["start_mm"])
     start_tip = (start[0], start[1], start[2] - pin)

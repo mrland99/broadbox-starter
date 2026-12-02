@@ -90,6 +90,10 @@ def instances(seed, variant):
                           "turn": float(np.radians(variant["ncam_base_turn_deg"]
                                                    + rng.uniform(-1, 1) * variant["ncam_turn_deg"])),
                           "focal": float((w_px / 2) / np.tan(hfov / 2)), "size": [int(w_px), int(h_px)]}
+    if variant.get("nozzle_camera"):
+        planned = planned_reference(hidden, variant)      # needs the camera mount drawn above
+        if planned is not None:
+            hidden["reference"] = {"moves": planned}
     public = {"colonies": names, "pin_length_mm": pin}
     if variant.get("heights_given"):
         public["heights_mm"] = {"agar_surface": round(surface, 1),
@@ -141,6 +145,64 @@ def reference_protocol(hidden, v):
     # Moves are printer (nozzle) heights: the pin tip hangs `pin` mm below the nozzle.
     return [{"step": k + 1, "x": float(x), "y": float(y), "z": float(z + hidden["pin"])}
             for k, (x, y, z) in enumerate(points)]
+
+
+def planned_reference(hidden, v):
+    """The nozzle-camera version's reference: the route planner of the shipped reference strategy
+    (strategies/_nozzle_camera_scan.py), given the true deck, the true camera mount and tight margins, so it plans
+    the shortest safe route that strategy can find (straight diagonal legs lifted only over what is in the way, the
+    camera body included). It is kept only if it finishes all seven steps without a crash and is shorter than the
+    simple vertical-dip reference; otherwise that one is used. Returns the moves, or None."""
+    import importlib.util
+    import types
+    from pathlib import Path
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "_ncam_planner", Path(__file__).resolve().parent / "strategies" / "_nozzle_camera_scan.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.MARGIN_H = 0.5                                    # true geometry: a small margin is enough
+        tubes, w, k = hidden["tubes"], hidden["wash"], hidden["ncam"]
+        hx, hy = v["wash_half_size_mm"]
+        wall = v["wash_wall_mm"]
+        rx0, ry0, rx1, ry1 = v["rack"]
+        deck = {"rack_box": [rx0, rx1, ry0, ry1], "rack_top": v["rack_top_mm"],
+                "wash_box": [w["xy"][0] - hx, w["xy"][0] + hx, w["xy"][1] - hy, w["xy"][1] + hy],
+                "wash": {"h": w["rim"], "x0": w["xy"][0] - hx + wall, "x1": w["xy"][0] + hx - wall,
+                         "y0": w["xy"][1] - hy + wall, "y1": w["xy"][1] + hy - wall},
+                "dish": {"X": hidden["dish"][0], "Y": hidden["dish"][1], "r": v["dish_radius_mm"] + v["dish_wall_mm"]},
+                "dish_rim": hidden["dish_rim"],
+                "agar": {"X": hidden["dish"][0], "Y": hidden["dish"][1], "r": v["dish_radius_mm"]},
+                "tubes": [{"X": tubes[n]["xy"][0], "Y": tubes[n]["xy"][1], "h": tubes[n]["rim"],
+                           "r": v["tube_inner_radius_mm"]} for n in sorted(tubes)],
+                "tube_rout": v["tube_outer_radius_mm"],
+                "colonies": {"list": [{"X": c["x"], "Y": c["y"], "r": c["r"], "n": 99, "res": 0.0,
+                                       "area_spread": 0.0, "name": n} for n, c in hidden["colonies"].items()]}}
+        cam = types.SimpleNamespace(p=[k["dx"], k["dy"], k["lens"]])
+        surface = hidden["surface"]
+        pl = mod.Planner(deck, cam, hidden["pin"], surface, body_half=tuple(v["ncam_body_half_mm"]),
+                         clear_tip=0.3, clear_body=0.5, clear_agar=0.3)
+        start_tip = (v["start_mm"][0], v["start_mm"][1], v["start_mm"][2] - hidden["pin"])
+        route = mod.Route(pl, deck, start_tip)
+        dips = [tubes[n]["liquid"] - 1.0 for n in sorted(tubes)]
+        plan = route.plan(mod.choose_colonies(deck), surface - 0.6, surface + 0.4, dips, w["liquid"] - 1.0)
+        pts = list(plan["pts"])
+        pts[-1] = start_tip                                   # park exactly at the start
+        moves = mod.to_moves(pts, hidden["pin"], count=v["moves_count"])
+        events, crash = run_protocol(hidden, v, moves)
+        done, pure = milestones(events, sorted(tubes))
+        if crash or done < 6 or not pure:
+            return None
+        def length(ms):
+            pos, total = np.array(v["start_mm"], float), 0.0
+            for m in ms:
+                q = np.array([m["x"], m["y"], m["z"]], float)
+                total += float(np.linalg.norm(q - pos))
+                pos = q
+            return total
+        return moves if length(moves) < length(hidden["reference"]["moves"]) else None
+    except Exception:                                         # the simple reference stays
+        return None
 
 
 # --- The deck as solids and liquids -------------------------------------------------------------------------------
