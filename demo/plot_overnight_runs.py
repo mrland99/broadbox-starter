@@ -74,10 +74,6 @@ handles = [plt.Rectangle((0, 0), 1, 1, color=RAMP[k], label=f"{k}") for k in ran
 handles.append(plt.Line2D([], [], marker="x", ls="", color=INK, mew=1.4, ms=6, label="crashed"))
 fig.legend(handles=handles, loc="outside upper center", ncol=9, frameon=False, fontsize=9,
            title="Protocol steps reached in that experiment (of 7)", title_fontsize=9)
-fig.text(0.0, -0.06, "Each cell is one experiment an agent ran overnight on BroadBox (version 1 of our sandbox). Steps are counted by "
-         "the sandbox's own rule from the experiment's events: pick, tube T1, ethanol, a different colony, tube T2, ethanol, back "
-         "at the start. Rows are sorted by the handed-in distance. 'No score' runs handed in no scored answer.",
-         fontsize=8.5, color=MUTED, wrap=True)
 out = HERE / "media" / "overnight_runs_steps_map"
 fig.savefig(out.with_suffix(".png"), dpi=300, bbox_inches="tight")
 fig.savefig(out.with_suffix(".pdf"), bbox_inches="tight")
