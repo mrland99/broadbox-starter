@@ -40,6 +40,10 @@
                 "minimum": 0,
                 "maximum": 200,
                 "description": "Printer Z, the nozzle height, in mm."
+              },
+              "photo": {
+                "type": "boolean",
+                "description": "Nozzle-camera version only: take a photo with the camera beside the nozzle when this move ends. Ignored in the other versions."
               }
             },
             "required": [
@@ -150,6 +154,31 @@
         "side_image": {
           "type": "string",
           "description": "Image-only version: the path of a PNG taken square-on from the front at the end, sharing the top image's horizontal scale and offset."
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "move": {
+                "type": "integer"
+              },
+              "nozzle": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "image": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Nozzle-camera version: one photo for each completed move marked photo (at most 12), with the move number, the nozzle position [x, y, printer Z] in mm where it was taken, and the path of the PNG file."
+        },
+        "end_photo": {
+          "type": "string",
+          "description": "Nozzle-camera version: the path of a PNG photo taken where the nozzle ended."
         }
       },
       "required": [
@@ -299,7 +328,8 @@
           "C12"
         ],
         "heights_given": false,
-        "image_only": true
+        "image_only": true,
+        "nozzle_camera": false
       },
       "instructions": "instructions-image-only.md"
     },
@@ -342,9 +372,59 @@
           "C12"
         ],
         "heights_given": true,
-        "image_only": false
+        "image_only": false,
+        "nozzle_camera": false
       },
       "instructions": "instructions-heights-given.md"
+    },
+    {
+      "name": "nozzle_camera",
+      "budget": 20,
+      "settings": {
+        "start_mm": [
+          240,
+          105,
+          180
+        ],
+        "grid_x_mm": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ],
+        "grid_y_mm": [
+          5,
+          55,
+          105,
+          155,
+          205
+        ],
+        "colonies": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C12"
+        ],
+        "heights_given": false,
+        "image_only": false,
+        "nozzle_camera": true,
+        "ncam_max_photos": 12,
+        "ncam_image_px": [
+          800,
+          600
+        ]
+      },
+      "instructions": "instructions-nozzle-camera.md"
     }
   ],
   "check_notes": [

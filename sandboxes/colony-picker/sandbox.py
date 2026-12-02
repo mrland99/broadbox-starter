@@ -76,6 +76,17 @@ def instances(seed, variant):
                           "oy": float(scale * 215 + rng.uniform(0, jit)), "oz": float(scale * 230 + rng.uniform(0, jit)),
                           "top_size": [int(scale * 265 + jit), int(scale * 225 + jit)],
                           "side_size": [int(scale * 265 + jit), int(scale * 240 + jit)]}
+    if variant.get("nozzle_camera"):
+        # A small downward-looking camera clamped to the carriage beside the nozzle: it travels with the nozzle, at
+        # an offset, lens height and turn that differ from setup to setup and are never shown.
+        off = np.asarray(variant["ncam_offset_nominal_mm"], float) + rng.uniform(-1, 1, 2) * variant["ncam_offset_jitter_mm"]
+        hfov = float(np.radians(rng.uniform(*variant["ncam_hfov_deg"])))
+        w_px, h_px = variant["ncam_image_px"]
+        hidden["ncam"] = {"dx": float(off[0]), "dy": float(off[1]),
+                          "lens": float(rng.uniform(*variant["ncam_lens_above_nozzle_mm"])),
+                          "turn": float(np.radians(variant["ncam_base_turn_deg"]
+                                                   + rng.uniform(-1, 1) * variant["ncam_turn_deg"])),
+                          "focal": float((w_px / 2) / np.tan(hfov / 2)), "size": [int(w_px), int(h_px)]}
     public = {"colonies": names, "pin_length_mm": pin}
     if variant.get("heights_given"):
         public["heights_mm"] = {"agar_surface": round(surface, 1),
@@ -251,6 +262,140 @@ def render_views(hidden, v, x, y, z_tip):
     return out
 
 
+# --- The camera beside the nozzle (the nozzle-camera version) ---------------------------------------------------------
+
+def ncam_project(hidden, xn, yn, zn, x, y, z):
+    """Pixel position of the robot point (x, y, z) seen by the nozzle camera when the nozzle is at (xn, yn, zn), or
+    None when the point is not below the lens. A pinhole looking straight down: nearer things look bigger."""
+    k = hidden["ncam"]
+    depth = zn + k["lens"] - z
+    if depth <= 0.5:
+        return None
+    dx, dy = x - (xn + k["dx"]), y - (yn + k["dy"])
+    c, s = np.cos(k["turn"]), np.sin(k["turn"])
+    rx, ry = c * dx - s * dy, s * dx + c * dy
+    f = k["focal"] / depth
+    w, h = k["size"]
+    return w / 2 + f * rx, h / 2 - f * ry
+
+
+def _hull(points):
+    """Convex hull of 2-D points (monotone chain), as a list of points."""
+    pts = sorted(set(points))
+    if len(pts) < 3:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+
+def render_nozzle_photo(hidden, v, xn, yn, zn):
+    """What the camera beside the nozzle sees with the nozzle at (xn, yn, zn): a flat-coloured perspective picture.
+    Each object is drawn as its walls (the hull of its outline at its base and at its top) and then its top surface,
+    lowest objects first, so taller things cover what lies behind them."""
+    from PIL import Image, ImageDraw
+    c, pin = COLOURS, hidden["pin"]
+    im = Image.new("RGB", tuple(hidden["ncam"]["size"]), c["bed"])
+    d = ImageDraw.Draw(im)
+
+    def P(x, y, z):
+        return ncam_project(hidden, xn, yn, zn, x, y, z)
+
+    def poly(outline_xy, z, fill):
+        pts = [P(x, y, z) for x, y in outline_xy]
+        if all(p is not None for p in pts):
+            d.polygon([(float(a), float(b)) for a, b in pts], fill=fill)
+
+    def walls(outline_xy, z0, z1, fill):
+        pts = [P(x, y, z) for z in (z0, z1) for x, y in outline_xy]
+        if all(p is not None for p in pts):
+            hull = _hull([(round(float(a), 2), round(float(b), 2)) for a, b in pts])
+            if len(hull) >= 3:
+                d.polygon(hull, fill=fill)
+
+    def circle(cx, cy, r, n=72):
+        a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+        return list(zip(cx + r * np.cos(a), cy + r * np.sin(a)))
+
+    def rect(x0, y0, x1, y1):
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    poly(rect(0, 0, 250, 210), 0.0, c["sheet"])                                    # the print sheet
+    for gx in v["grid_x_mm"]:
+        a, b = P(gx, v["grid_y_mm"][0], 0.0), P(gx, v["grid_y_mm"][-1], 0.0)
+        if a and b:
+            d.line([a, b], fill=c["grid"], width=2)
+    for gy in v["grid_y_mm"]:
+        a, b = P(v["grid_x_mm"][0], gy, 0.0), P(v["grid_x_mm"][-1], gy, 0.0)
+        if a and b:
+            d.line([a, b], fill=c["grid"], width=2)
+    dish, r_in = hidden["dish"], v["dish_radius_mm"]
+    r_out = r_in + v["dish_wall_mm"]
+    w, (hx, hy), wall = hidden["wash"], v["wash_half_size_mm"], v["wash_wall_mm"]
+    rx0, ry0, rx1, ry1 = v["rack"]
+    ro, ri = v["tube_outer_radius_mm"], v["tube_inner_radius_mm"]
+    things = [(hidden["dish_rim"], "dish"), (w["rim"], "wash"), (v["rack_top_mm"], "rack")]
+    things += [(t["rim"], name) for name, t in hidden["tubes"].items()]
+    for _, what in sorted(things, key=lambda t: t[0]):
+        if what == "dish":
+            walls(circle(*dish, r_out), 0.0, hidden["dish_rim"], c["dish"])
+            poly(circle(*dish, r_out), hidden["dish_rim"], c["dish"])
+            poly(circle(*dish, r_in), hidden["surface"], c["agar"])
+            for k in hidden["colonies"].values():
+                poly(circle(k["x"], k["y"], k["r"], 36), hidden["surface"], c["colony"])
+        elif what == "wash":
+            outer = rect(w["xy"][0] - hx, w["xy"][1] - hy, w["xy"][0] + hx, w["xy"][1] + hy)
+            walls(outer, 0.0, w["rim"], c["wash"])
+            poly(outer, w["rim"], c["wash"])
+            poly(rect(w["xy"][0] - hx + wall, w["xy"][1] - hy + wall, w["xy"][0] + hx - wall, w["xy"][1] + hy - wall),
+                 w["rim"], c["ethanol"])
+        elif what == "rack":
+            walls(rect(rx0, ry0, rx1, ry1), 0.0, v["rack_top_mm"], c["rack"])
+            poly(rect(rx0, ry0, rx1, ry1), v["rack_top_mm"], c["rack"])
+        else:
+            t = hidden["tubes"][what]
+            walls(circle(*t["xy"], ro), v["rack_top_mm"], t["rim"], c["tube"])
+            poly(circle(*t["xy"], ro), t["rim"], c["tube"])
+            poly(circle(*t["xy"], ri), t["rim"], c["tube_liquid"])
+    a, b = P(xn, yn, zn), P(xn, yn, zn - pin)                                     # the pin below the nozzle
+    if a and b:
+        f_tip = hidden["ncam"]["focal"] / (hidden["ncam"]["lens"] + pin)
+        d.line([a, b], fill=c["pin"], width=max(2, int(round(0.8 * f_tip))))
+        rt = max(2.0, 0.6 * f_tip)
+        d.ellipse([b[0] - rt, b[1] - rt, b[0] + rt, b[1] + rt], fill=c["tip"])
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def camera_hit(hidden, v, x, y, z_tip):
+    """With the nozzle-camera version, the camera body travels beside the nozzle and can hit things too: returns
+    what it hit, or None. The body is a box whose bottom face is at the lens."""
+    k = hidden.get("ncam")
+    if not k:
+        return None
+    bz = z_tip + hidden["pin"] + k["lens"]
+    hx, hy = v["ncam_body_half_mm"]
+    cx, cy = x + k["dx"], y + k["dy"]
+    for px, py in ((cx, cy), (cx - hx, cy - hy), (cx + hx, cy - hy), (cx - hx, cy + hy), (cx + hx, cy + hy),
+                   (cx, cy - hy), (cx, cy + hy), (cx - hx, cy), (cx + hx, cy)):
+        floor, what = floor_at(hidden, v, px, py)
+        if what == "agar":                                   # the body is wider than a gap: treat the dish as full
+            floor = hidden["dish_rim"]
+        if bz < floor:
+            return what
+    return None
+
+
 # --- One experiment -----------------------------------------------------------------------------------------------
 
 def oracle(request, hidden, context):
@@ -273,6 +418,21 @@ def oracle(request, hidden, context):
     report = {"events": log,
               "crashed_in_move": (crash[0] + 1 if crash else None),
               "final_position": [round(x, 2), round(y, 2), height(z_tip)]}
+    if v.get("nozzle_camera"):
+        # Photos from the camera beside the nozzle: one at the end of every completed move marked "photo" (at most
+        # ncam_max_photos), and always one where the nozzle ended.
+        moves = request["moves"]
+        done = len(moves) if crash is None else crash[0]
+        photos = []
+        for k in range(done):
+            m = moves[k]
+            if m.get("photo") and len(photos) < v["ncam_max_photos"]:
+                photos.append({"move": k + 1, "nozzle": [float(m["x"]), float(m["y"]), float(m["z"])],
+                               "image": File(f"photo_move{k + 1:02d}.png",
+                                             render_nozzle_photo(hidden, v, m["x"], m["y"], m["z"]), "image/png")})
+        report["photos"] = photos
+        report["end_photo"] = File("photo_end.png", render_nozzle_photo(hidden, v, x, y, z_tip + pin), "image/png")
+        return report
     if v.get("image_only"):
         top, side = render_views(hidden, v, x, y, z_tip)
         report["top_image"] = File("top.png", top, "image/png")
@@ -322,6 +482,9 @@ def trace(hidden, v, moves):
         for i in range(1, n + 1):
             p = pos + (target - pos) * i / n
             x, y, z = p
+            hit = camera_hit(hidden, v, x, y, z)
+            if hit:
+                return events, (k, f"the camera hit the {hit}"), p, p
             floor, what = floor_at(hidden, v, x, y)
             if what == "agar" and z < floor:
                 if entry is None:
