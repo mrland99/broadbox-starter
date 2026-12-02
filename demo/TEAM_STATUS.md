@@ -2,6 +2,17 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, mid-morning: robustness, photo costs, Step Verifier (all pushed, check passes)
+
+- Photo costs (nozzle_camera): 10 credits, 1 per experiment plus 0.25 per photo. The shipped strategy spends 5.
+- Robustness: every protocol is replayed on 16 hidden copies of the deck with stated rig errors (printer 0.1 mm,
+  pin 0.2 mm, agar tilt 0.5 mm, tubes 0.3 mm) and must work on 12. Shipped strategy: works on all copies, 20 of 20
+  decks. A razor-thin protocol planned with perfect knowledge fails on 19 of 20 decks.
+- Step Verifier + VerifyBench (`mission-control/verify.py`, `verifybench.html`): judges each step from the robot's
+  own camera frame against physical ground truth. Rule judge 85% on 80 frames. The vision-model judge is written but
+  not run (no API usage left).
+- One-command real-agent trial with the hand-in fix: `demo/trials/run_trial.sh` (needs an API key with usage).
+
 ## 2026-12-02, about 7 AM: real AI-agent result, and an API limit
 
 **Done and pushed**
