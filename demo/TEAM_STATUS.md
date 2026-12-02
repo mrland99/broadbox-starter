@@ -2,6 +2,16 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, real-rig checks (reported by Talha)
+
+- PASSED: the printer's position matches where the nozzle really is (bench check 1 in `hardware/README.md`).
+- PASSED: travel height minus pin length clears the tube tops by at least 10 mm, and the camera clamp clears the
+  frame at the start position (bench check 2).
+- NEXT: bench check 3, the first motion test with a hand on the power switch:
+  `python hardware/bridge.py --config hardware/rig.json hardware/examples/first_motion_test.json`
+  (all moves at Z 170 or higher, 10 mm steps). Confirm X, Y and Z move the right way by the right distances; on the
+  MK3S the bed itself moves for Y. Only after that, try `hardware/examples/look_around.json` for the first photos.
+
 ## 2026-12-02, about 3:30 AM
 
 **Done and pushed**
