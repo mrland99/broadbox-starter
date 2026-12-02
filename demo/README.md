@@ -32,6 +32,14 @@ camera beside the nozzle sees. Bottom: the seven protocol steps.
 
 ## A real AI agent playing the nozzle-camera sandbox (Day 2)
 
+**Scored trial:** Claude Sonnet 5.5, on a hidden deck, handed in a protocol that BroadBox scored as a success: all
+seven steps, no crash, pure tubes, and robust on all 16 hidden copies of the deck (7 experiments, 8.5 of 10 credits,
+21 moves, 1,270 mm). Its notebook and answer are in `trials/sonnet55_scored/`. A rough look, not an official score.
+
+![Every photo the agent took in its scored trial](trials/sonnet55_scored/agent_camera_photos.gif)
+
+**First trial** (Claude Sonnet 5, before photo costs and the robustness rule):
+
 Claude Sonnet 5 on a hidden deck it had never seen, using only the sandbox's tools. Every photo it chose to take:
 
 ![Every photo the agent took](trials/sonnet5_nozzle_camera/agent_camera_photos.gif)

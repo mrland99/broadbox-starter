@@ -574,7 +574,7 @@ footer p strong { color: var(--sheet-ink); }
 <!-- The scoreboard reads only this block. Replace null with numbers and "pending" with "measured" to fill it in. -->
 <script type="application/json" id="scoreboard-data">
 {
- "updated": "2 December 2026, local bench on 20 simulated decks (nozzle-camera version, stand-in hidden settings) and one real AI-agent trial",
+ "updated": "2 December 2026: 20 simulated decks (stand-in hidden settings) and two real AI-agent trials",
  "failure_value_mm": 100000,
  "rows": [
   {
@@ -605,9 +605,22 @@ footer p strong { color: var(--sheet-ink); }
   },
   {
    "id": "agent",
-   "name": "AI agent: Claude Sonnet 5 (one trial)",
-   "detail": "A real AI agent on its own hidden deck. In experiment 11 it replayed a full protocol: all seven steps, no crash, colony C01 into T1 and C02 into T2. Our trial setup gave it no way to write the answer file, so it was never formally handed in. Rough look only.",
+   "name": "AI agent: Claude Sonnet 5.5 (scored trial)",
    "emphasis": true,
+   "status": "measured",
+   "detail": "A real AI agent on its own hidden deck, handed in and scored by BroadBox: all seven steps, no crash, pure tubes, and it works on all 16 hidden copies of the deck. 7 experiments, 8.5 of 10 credits. One trial; a rough look, not an official score.",
+   "distance_mm": 1270,
+   "moves_used": 21,
+   "experiments_used": 7,
+   "steps_done": 1,
+   "crashed": 0,
+   "tubes_pure": 1
+  },
+  {
+   "id": "agent_first",
+   "name": "AI agent: Claude Sonnet 5 (first trial, not handed in)",
+   "detail": "Ran a full crash-free protocol in experiment 11 but our first trial setup gave it no way to write the answer file. Before photo costs and the robustness rule.",
+   "emphasis": false,
    "status": "measured",
    "distance_mm": 1184,
    "moves_used": 17,
@@ -666,12 +679,13 @@ footer p strong { color: var(--sheet-ink); }
     <div class="bench">
       <div>
         <figure class="gifs synced">
-          <img src="../trials/sonnet5_nozzle_camera/agent_camera_photos.gif" width="560" height="490" loading="lazy" alt="Every photo Claude Sonnet 5 took with the camera beside the nozzle, in order, across its experiments: first wide views of the bed, then close looks at the dish, the tubes and the ethanol box.">
-          <figcaption>Every photo the agent chose to take, in order. Nobody told it where to look.</figcaption>
+          <img src="../trials/sonnet55_scored/agent_camera_photos.gif" width="560" height="490" loading="lazy" alt="Every photo Claude Sonnet 5.5 took with the camera beside the nozzle, in order, across its experiments: first wide views of the bed, then close looks at the dish, the tubes and the ethanol box.">
+          <figcaption>Every photo Claude Sonnet 5.5 chose to take in its scored trial, in order. Photos cost credits, so it took only what it needed.</figcaption>
         </figure>
       </div>
       <div>
-        <p class="lead">On Day 2 we gave Claude Sonnet 5 the nozzle-camera version of the sandbox on a hidden deck it had never seen, with only the sandbox's own tools.</p>
+        <p class="lead">Scored result: Claude Sonnet 5.5, on a hidden deck it had never seen and with only the sandbox's own tools, handed in a protocol that BroadBox scored as a success: all seven steps, no crash, pure tubes, and it still works on all 16 hidden copies of the deck with real-rig errors. It used 7 experiments, 8.5 of its 10 credits, 21 moves and 1,270 mm of travel.</p>
+        <p>Below is the story of our first trial, with Claude Sonnet 5, which found a working protocol but could not hand it in:</p>
         <ul class="bridge">
           <li><b>It calibrated the camera itself</b>From its first photos it worked out that the picture is turned 90 degrees, that the camera sits about 27 mm in front of the nozzle and that its lens is about 7 mm above it, using the printed grid lines.</li>
           <li><b>It learned from its crashes</b>Its second experiment crashed into the tube rack; it raised its travel height and, over the next experiments, measured the agar, the tube liquids and the ethanol by touch.</li>
