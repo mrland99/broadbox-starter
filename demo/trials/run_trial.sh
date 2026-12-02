@@ -6,7 +6,7 @@
 # Run it from the repository root. It starts `broadbox serve` for the nozzle_camera variant, then a fresh Claude
 # Code agent in the run's own folder with only the sandbox's tools, Read, and Edit limited to submission/ (the first
 # trial could not write submission/moves.jsonl because `--bare` mode turns a Write permission into nothing; Edit
-# rules cover writing files there). Needs ANTHROPIC_API_KEY with usage left. Results print when the agent hands in
+# rules cover writing files there). Uses ANTHROPIC_API_KEY if set, otherwise your Claude login. Results print when the agent hands in
 # or the run's time runs out; the run folder holds the notebook and every experiment.
 # This is our own rough look: the agent could read files on this laptop, so it is never an official score.
 set -euo pipefail
@@ -33,7 +33,10 @@ Read tool to look at the photos. Write your answer file under submission/ in you
 (an empty old_string creates a new file). Open no other file on this computer and do not use the web."
 echo "Run folder: $RUN_DIR   (server log: $LOG)"
 cd "$RUN_DIR"
-MCP_TOOL_TIMEOUT=300000 claude -p "$PROMPT" --bare --model "$MODEL" --strict-mcp-config --mcp-config "$MCP" \
+# With an API key, --bare keeps the agent free of your settings and memory; without one, it signs in with your
+# own Claude login (the trial folder is a new project, so no project memory loads).
+BARE=""; [ -n "${ANTHROPIC_API_KEY:-}" ] && BARE="--bare"
+MCP_TOOL_TIMEOUT=300000 claude -p "$PROMPT" $BARE --model "$MODEL" --strict-mcp-config --mcp-config "$MCP" \
   --tools "Read,Edit,Write" \
   --allowedTools "mcp__lab__describe" "mcp__lab__run_experiment" "mcp__lab__status" "mcp__lab__write_notebook" \
                  "mcp__lab__check_submission" "mcp__lab__submit" "Read" "Edit(submission/**)" \
