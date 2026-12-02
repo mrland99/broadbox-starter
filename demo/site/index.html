@@ -580,10 +580,10 @@ footer p strong { color: var(--sheet-ink); }
   {
    "id": "truth",
    "name": "Reference answer (true deck)",
-   "detail": "Planned on the true deck by the same route planner the scripted strategy uses. Mean of 20 decks.",
+   "detail": "Planned on the true deck by the same route planner the scripted strategy uses, keeping the shortest route that also survives the stated rig errors. Mean of 20 decks.",
    "emphasis": false,
    "status": "measured",
-   "distance_mm": 1125,
+   "distance_mm": 1097,
    "moves_used": null,
    "experiments_used": 0,
    "steps_done": 1,
@@ -593,7 +593,7 @@ footer p strong { color: var(--sheet-ink); }
   {
    "id": "scripted",
    "name": "Scripted reference strategy",
-   "detail": "A program with no AI model: one photo sweep, calibrates the camera from the grid and the pin, maps the deck, tests the protocol once. Succeeded on 20 of 20 decks; mean shown.",
+   "detail": "A program with no AI model: one photo sweep, calibrates the camera from the grid and the pin, maps the deck, tests the protocol once. 20 of 20 decks, works on every hidden copy of each deck, 5 of 10 credits; mean shown.",
    "emphasis": false,
    "status": "measured",
    "distance_mm": 1111,
@@ -612,6 +612,19 @@ footer p strong { color: var(--sheet-ink); }
    "distance_mm": 1184,
    "moves_used": 17,
    "experiments_used": 11,
+   "steps_done": 1,
+   "crashed": 0,
+   "tubes_pure": 1
+  },
+  {
+   "id": "razor",
+   "name": "Razor-thin protocol (perfect knowledge, no margin)",
+   "emphasis": false,
+   "status": "measured",
+   "detail": "Planned with the true deck but with no safety margin. It completes every step on the deck itself, yet only on about half of the hidden copies with real-rig errors, so it counts as failed on 19 of 20 decks.",
+   "distance_mm": 100000,
+   "moves_used": 200,
+   "experiments_used": 0,
    "steps_done": 1,
    "crashed": 0,
    "tubes_pure": 1

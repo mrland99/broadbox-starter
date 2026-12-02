@@ -90,6 +90,16 @@ def instances(seed, variant):
                           "turn": float(np.radians(variant["ncam_base_turn_deg"]
                                                    + rng.uniform(-1, 1) * variant["ncam_turn_deg"])),
                           "focal": float((w_px / 2) / np.tan(hfov / 2)), "size": [int(w_px), int(h_px)]}
+    if variant.get("robust_copies"):
+        # Hidden copies of this deck, each off by the stated real-rig errors: the printer's position, the pin's
+        # length, a tilt of the agar surface and each tube's position. A protocol must also work on most of them.
+        r_dish = variant["dish_radius_mm"]
+        hidden["copies"] = [{"d": (rng.uniform(-1, 1, 3) * variant["rig_position_error_mm"]).tolist(),
+                             "dpin": float(rng.uniform(-1, 1) * variant["rig_pin_error_mm"]),
+                             "tilt": (rng.uniform(-1, 1, 2) * variant["rig_agar_tilt_mm"] / (2 * r_dish)).tolist(),
+                             "tubes": {n: (rng.uniform(-1, 1, 2) * variant["rig_tube_error_mm"]).tolist()
+                                       for n in sorted(tubes)}}
+                            for _ in range(int(variant["robust_copies"]))]
     if variant.get("nozzle_camera"):
         planned = planned_reference(hidden, variant)      # needs the camera mount drawn above
         if planned is not None:
@@ -121,7 +131,7 @@ def reference_protocol(hidden, v):
     route."""
     tubes, w, cols = hidden["tubes"], hidden["wash"], hidden["colonies"]
     travel = max([t["rim"] for t in tubes.values()] + [w["rim"], hidden["dish_rim"], v["rack_top_mm"]]) + 1.5
-    pick_z = hidden["surface"] - 0.6
+    pick_z = hidden["surface"] - 1.1
     wash = (w["xy"][0], w["xy"][1], w["liquid"] - 1.0)
     start = np.array(v["start_mm"], float) - [0.2, 0.2, hidden["pin"] + 0.2]
     t1, t2 = (tubes[n] for n in sorted(tubes))
@@ -161,7 +171,7 @@ def planned_reference(hidden, v):
             "_ncam_planner", Path(__file__).resolve().parent / "strategies" / "_nozzle_camera_scan.py")
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        mod.MARGIN_H = 0.5                                    # true geometry: a small margin is enough
+        mod.MARGIN_H = 1.0                                    # true geometry, plus the stated rig errors
         tubes, w, k = hidden["tubes"], hidden["wash"], hidden["ncam"]
         hx, hy = v["wash_half_size_mm"]
         wall = v["wash_wall_mm"]
@@ -180,19 +190,9 @@ def planned_reference(hidden, v):
                                        "area_spread": 0.0, "name": n} for n, c in hidden["colonies"].items()]}}
         cam = types.SimpleNamespace(p=[k["dx"], k["dy"], k["lens"]])
         surface = hidden["surface"]
-        pl = mod.Planner(deck, cam, hidden["pin"], surface, body_half=tuple(v["ncam_body_half_mm"]),
-                         clear_tip=0.3, clear_body=0.5, clear_agar=0.3)
         start_tip = (v["start_mm"][0], v["start_mm"][1], v["start_mm"][2] - hidden["pin"])
-        route = mod.Route(pl, deck, start_tip)
         dips = [tubes[n]["liquid"] - 1.0 for n in sorted(tubes)]
-        plan = route.plan(mod.choose_colonies(deck), surface - 0.6, surface + 0.4, dips, w["liquid"] - 1.0)
-        pts = list(plan["pts"])
-        pts[-1] = start_tip                                   # park exactly at the start
-        moves = mod.to_moves(pts, hidden["pin"], count=v["moves_count"])
-        events, crash = run_protocol(hidden, v, moves)
-        done, pure = milestones(events, sorted(tubes))
-        if crash or done < 6 or not pure:
-            return None
+
         def length(ms):
             pos, total = np.array(v["start_mm"], float), 0.0
             for m in ms:
@@ -200,7 +200,30 @@ def planned_reference(hidden, v):
                 total += float(np.linalg.norm(q - pos))
                 pos = q
             return total
-        return moves if length(moves) < length(hidden["reference"]["moves"]) else None
+        need = (v["robust_min_ok"] / max(1, len(hidden.get("copies") or [1]))) if hidden.get("copies") else 0.0
+        best = None
+        # Margins from tight to safe: keep the shortest route that works on the deck and on enough hidden copies.
+        for margin_h, clear_tip, clear_body, exit_up, depth in ((0.5, 0.4, 0.6, 0.3, 0.9), (0.7, 0.6, 0.8, 0.4, 1.0),
+                                                                (1.0, 0.8, 1.0, 0.6, 1.1)):
+            mod.MARGIN_H = margin_h
+            pl = mod.Planner(deck, cam, hidden["pin"], surface, body_half=tuple(v["ncam_body_half_mm"]),
+                             clear_tip=clear_tip, clear_body=clear_body, clear_agar=0.6)
+            plan = mod.Route(pl, deck, start_tip).plan(mod.choose_colonies(deck), surface - depth, surface + exit_up,
+                                                       dips, w["liquid"] - 1.0)
+            pts = list(plan["pts"])
+            pts[-1] = start_tip                               # park exactly at the start
+            moves = mod.to_moves(pts, hidden["pin"], count=v["moves_count"])
+            events, crash = run_protocol(hidden, v, moves)
+            done, pure = milestones(events, sorted(tubes))
+            if crash or done < 6 or not pure:
+                continue
+            if need and robust_fraction(hidden, v, moves) < need - 1e-9:
+                continue
+            if best is None or length(moves) < length(best):
+                best = moves
+        if best is None:
+            return None
+        return best if length(best) < length(hidden["reference"]["moves"]) else None
     except Exception:                                         # the simple reference stays
         return None
 
@@ -226,6 +249,9 @@ def floor_at(hidden, v, x, y):
         return (w["rim"], "wash box wall") if (dx > hx - wall or dy > hy - wall) else (v["wash_floor_mm"], "wash box")
     d = np.hypot(x - hidden["dish"][0], y - hidden["dish"][1])
     if d <= v["dish_radius_mm"]:
+        tilt = hidden.get("tilt")
+        if tilt:
+            return hidden["surface"] + tilt[0] * (x - hidden["dish"][0]) + tilt[1] * (y - hidden["dish"][1]), "agar"
         return hidden["surface"], "agar"
     if d <= v["dish_radius_mm"] + v["dish_wall_mm"]:
         return hidden["dish_rim"], "dish wall"
@@ -688,6 +714,31 @@ def milestones(events, tube_names):
     return done, pure
 
 
+def perturbed(hidden, copy):
+    """The deck as one hidden copy has it: another pin length, tubes moved, the agar tilted."""
+    out = dict(hidden)
+    out["pin"] = hidden["pin"] + copy["dpin"]
+    out["tubes"] = {n: dict(t, xy=[t["xy"][0] + copy["tubes"][n][0], t["xy"][1] + copy["tubes"][n][1]])
+                    for n, t in hidden["tubes"].items()}
+    out["tilt"] = copy["tilt"]
+    return out
+
+
+def robust_fraction(hidden, v, moves):
+    """The fraction of the hidden copies of the deck on which the protocol, with the printer off by that copy's
+    position error, still does the six steps in order with no crash."""
+    copies = hidden.get("copies") or []
+    if not copies:
+        return 1.0
+    ok = 0
+    for c in copies:
+        shifted = [dict(m, x=m["x"] + c["d"][0], y=m["y"] + c["d"][1], z=m["z"] + c["d"][2]) for m in moves]
+        events, crash = run_protocol(perturbed(hidden, c), v, shifted)
+        done, pure = milestones(events, sorted(hidden["tubes"]))
+        ok += int(done >= 6 and pure and not crash)
+    return ok / len(copies)
+
+
 def evaluate(hidden, submission, context):
     v = context.variant
     events, crash = run_protocol(hidden, v, submission["moves"])
@@ -705,7 +756,11 @@ def evaluate(hidden, submission, context):
     if done == 6 and parked and not crash:
         done = 7
     finished = done == 7
-    return {"moves_used": float(used if finished else len(submission["moves"])),
+    robust = robust_fraction(hidden, v, submission["moves"]) if finished else 0.0
+    if finished and hidden.get("copies") and robust * len(hidden["copies"]) < v["robust_min_ok"] - 1e-9:
+        finished = False                                      # works on this deck only by luck
+    return {"robust_success": robust,
+            "moves_used": float(used if finished else len(submission["moves"])),
             "distance_mm": distance if finished else float(v["failed_distance_mm"]),   # a failure counts as a huge distance
             # A protocol that fails counts as one more experiment than the budget allows.
             "experiments_used": float(len(getattr(context, "log", None) or [])) if finished

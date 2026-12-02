@@ -286,6 +286,15 @@
         1
       ],
       "meaning": "One if each tube received exactly one colony and the two colonies differ, otherwise zero."
+    },
+    {
+      "name": "robust_success",
+      "direction": "higher",
+      "range": [
+        0,
+        1
+      ],
+      "meaning": "The fraction of {{settings.robust_copies}} hidden copies of the deck, each off by the stated real-rig errors, on which the protocol still does every step without a crash; a protocol counts as finished only if it works on the deck itself and on at least {{settings.robust_min_ok}} copies."
     }
   ],
   "variants": [
@@ -329,7 +338,13 @@
         ],
         "heights_given": false,
         "image_only": true,
-        "nozzle_camera": false
+        "nozzle_camera": false,
+        "robust_copies": 16,
+        "robust_min_ok": 12,
+        "rig_position_error_mm": 0.1,
+        "rig_pin_error_mm": 0.2,
+        "rig_agar_tilt_mm": 0.5,
+        "rig_tube_error_mm": 0.3
       },
       "instructions": "instructions-image-only.md"
     },
@@ -373,7 +388,13 @@
         ],
         "heights_given": true,
         "image_only": false,
-        "nozzle_camera": false
+        "nozzle_camera": false,
+        "robust_copies": 16,
+        "robust_min_ok": 12,
+        "rig_position_error_mm": 0.1,
+        "rig_pin_error_mm": 0.2,
+        "rig_agar_tilt_mm": 0.5,
+        "rig_tube_error_mm": 0.3
       },
       "instructions": "instructions-heights-given.md"
     },
@@ -426,7 +447,13 @@
         "ncam_body_half_mm": [
           12,
           12
-        ]
+        ],
+        "robust_copies": 16,
+        "robust_min_ok": 12,
+        "rig_position_error_mm": 0.1,
+        "rig_pin_error_mm": 0.2,
+        "rig_agar_tilt_mm": 0.5,
+        "rig_tube_error_mm": 0.3
       },
       "instructions": "instructions-nozzle-camera.md"
     }

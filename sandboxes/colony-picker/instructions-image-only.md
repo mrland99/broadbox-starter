@@ -42,6 +42,12 @@ the order of the list, set the order. They are visited in order of step, each
 reached in a straight line from the one before, starting from the start position. It is replayed on the deck.
 T1 is the tube on the left (smaller X), T2 the one on the right. Dipping the tip into a tube's
 liquid passes whatever the pin carries into that tube; dipping it into the ethanol cleans the pin.
+A real robot is never exactly where it thinks it is, so your protocol is also replayed on
+{{settings.robust_copies}} hidden copies of the deck, each slightly off: the printer's position by up to
+{{settings.rig_position_error_mm}} mm in each direction, the pin's length by up to {{settings.rig_pin_error_mm}} mm,
+the agar surface tilted by up to {{settings.rig_agar_tilt_mm}} mm across the dish, and each tube moved by up to
+{{settings.rig_tube_error_mm}} mm. It counts as working only if it does every step without a crash on the deck itself and
+on at least {{settings.robust_min_ok}} of those copies, so leave a safety margin.
 Your result is scored by how little the nozzle travels in a protocol that works; the number of moves it needs
 and the number of experiments you used are reported beside it: only moves that change the pin's position count, and a
 protocol that does not finish all seven steps without a crash counts as the full {{final_submission.fields.moves.count}} moves.

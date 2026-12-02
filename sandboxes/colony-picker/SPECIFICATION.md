@@ -89,7 +89,11 @@ confirmed)
 
 ## 5. How will we evaluate success?
 Held-out cases: none (default)
-Evaluation: (1) distance travelled: the total distance in mm the nozzle moves over a protocol that finishes all
+Evaluation: every protocol is replayed on the deck and on 16 hidden copies of it, each off by stated real-rig
+errors (printer position up to 0.1 mm per axis, pin length up to 0.2 mm, agar tilt up to 0.5 mm across the dish,
+each tube up to 0.3 mm); it counts as finishing only if it finishes on the deck and on at least 12 copies, and
+(7) robust success, the fraction of copies it finishes on, is reported (higher is better). (drafted by the
+assistant, confirmed) (1) distance travelled: the total distance in mm the nozzle moves over a protocol that finishes all
 seven steps without a crash; a failed protocol counts as 100000; lower is better; the main result. (2) moves used:
 how many moves the protocol needs, counting only moves that change the pin's position; a failed protocol counts as
 200; lower is better. (3) experiments used: how many experiments the agent ran before handing in a protocol that
