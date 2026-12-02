@@ -27,7 +27,10 @@ def project(cam, x, y, z):
 
 
 def instances(seed, variant):
-    rng = np.random.default_rng(seed)
+    # A variant with its own hidden salt draws different decks from the same seed, so one variant's published
+    # numbers never describe another variant's deck.
+    salt = variant.get("deck_salt")
+    rng = np.random.default_rng([seed, int(salt)] if salt else seed)
 
     def jitter(p, size):
         return (np.asarray(p, float) + rng.uniform(-1, 1, 2) * size).tolist()
@@ -311,12 +314,19 @@ def render_nozzle_photo(hidden, v, xn, yn, zn):
     def P(x, y, z):
         return ncam_project(hidden, xn, yn, zn, x, y, z)
 
+    top_of_view = zn + hidden["ncam"]["lens"] - 1.0          # nothing at or above the lens can be pictured
+
     def poly(outline_xy, z, fill):
+        if z > top_of_view:
+            return
         pts = [P(x, y, z) for x, y in outline_xy]
         if all(p is not None for p in pts):
             d.polygon([(float(a), float(b)) for a, b in pts], fill=fill)
 
     def walls(outline_xy, z0, z1, fill):
+        z1 = min(z1, top_of_view)
+        if z1 <= z0:
+            return
         pts = [P(x, y, z) for z in (z0, z1) for x, y in outline_xy]
         if all(p is not None for p in pts):
             hull = _hull([(round(float(a), 2), round(float(b), 2)) for a, b in pts])
@@ -379,20 +389,38 @@ def render_nozzle_photo(hidden, v, xn, yn, zn):
 
 def camera_hit(hidden, v, x, y, z_tip):
     """With the nozzle-camera version, the camera body travels beside the nozzle and can hit things too: returns
-    what it hit, or None. The body is a box whose bottom face is at the lens."""
+    what it hit, or None. The body is a box whose bottom face is at the lens; its whole footprint is tested against
+    each object (a tube or the dish by the distance from its centre to the footprint, the rack and the ethanol box by
+    overlap; the camera may never enter the ethanol box)."""
     k = hidden.get("ncam")
     if not k:
         return None
     bz = z_tip + hidden["pin"] + k["lens"]
+    tallest = max([t["rim"] for t in hidden["tubes"].values()] + [hidden["wash"]["rim"], hidden["dish_rim"], v["rack_top_mm"]])
+    if bz >= tallest:
+        return None
+    if bz < 0.0:
+        return "bed"
     hx, hy = v["ncam_body_half_mm"]
     cx, cy = x + k["dx"], y + k["dy"]
-    for px, py in ((cx, cy), (cx - hx, cy - hy), (cx + hx, cy - hy), (cx - hx, cy + hy), (cx + hx, cy + hy),
-                   (cx, cy - hy), (cx, cy + hy), (cx - hx, cy), (cx + hx, cy)):
-        floor, what = floor_at(hidden, v, px, py)
-        if what == "agar":                                   # the body is wider than a gap: treat the dish as full
-            floor = hidden["dish_rim"]
-        if bz < floor:
-            return what
+    x0, x1, y0, y1 = cx - hx, cx + hx, cy - hy, cy + hy
+
+    def gap_to_rect(px, py):
+        return np.hypot(max(x0 - px, 0.0, px - x1), max(y0 - py, 0.0, py - y1))
+
+    def overlaps(ax0, ay0, ax1, ay1):
+        return ax0 < x1 and x0 < ax1 and ay0 < y1 and y0 < ay1
+    for name, t in hidden["tubes"].items():
+        if bz < t["rim"] and gap_to_rect(*t["xy"]) < v["tube_outer_radius_mm"]:
+            return f"rim of {name}"
+    rx0, ry0, rx1, ry1 = v["rack"]
+    if bz < v["rack_top_mm"] and overlaps(rx0, ry0, rx1, ry1):
+        return "rack"
+    w, (whx, why) = hidden["wash"], v["wash_half_size_mm"]
+    if bz < w["rim"] and overlaps(w["xy"][0] - whx, w["xy"][1] - why, w["xy"][0] + whx, w["xy"][1] + why):
+        return "wash box wall"
+    if bz < hidden["dish_rim"] and gap_to_rect(*hidden["dish"]) < v["dish_radius_mm"] + v["dish_wall_mm"]:
+        return "dish wall"
     return None
 
 

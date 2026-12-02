@@ -18,8 +18,9 @@ every height, you find out yourself.
 There is no fixed camera above the deck. Your only eye is a small camera clamped to the printer's carriage beside
 the nozzle, looking straight down. It travels with the nozzle, so to see a part of the deck you must move the
 nozzle there; from higher up it sees more of the deck, from lower down it sees things larger. Where exactly it sits
-beside the nozzle, how high its lens is and how it is turned are not given. Like the pin, the camera is a physical
-part of the carriage that travels beside the nozzle.
+beside the nozzle, how high its lens is and how it is turned are not given. The camera body is a box
+`ncam_body_half_mm` (half its width in X, half its depth in Y) around the lens, with its bottom face at the lens.
+Only two things can touch the deck: the pin and the camera body. The nozzle itself never does.
 
 The pin is attached below the nozzle: its tip hangs `pin_length_mm` below the nozzle. Every Z you send and every Z
 the robot reports is printer Z, the height of the nozzle; the pin tip is lower by the pin length.
@@ -38,9 +39,11 @@ you its height. Measurements carry a little noise. You have {{budget}} experimen
 The photos are `ncam_image_px` pixels (width, height), taken with a pinhole lens looking straight down: things
 closer to the lens look bigger, and tall things lean outward from the picture's centre. They are flat-coloured.
 Colours (red, green, blue): print sheet (62, 72, 62) with grid lines (205, 210, 195); colonies (230, 110, 80);
-agar (245, 225, 150); dish wall (200, 170, 90); tube wall (30, 90, 200); tube liquid (150, 200, 255); rack
-(150, 150, 150); ethanol box wall (0, 120, 110); ethanol (120, 220, 210); pin (60, 60, 60); pin tip (220, 0, 0);
-anything off the print sheet (90, 90, 90).
+agar (245, 225, 150); dish wall (200, 170, 90); tube wall (30, 90, 200); tube opening (150, 200, 255); rack
+(150, 150, 150); ethanol box wall (0, 120, 110); ethanol box opening (120, 220, 210); pin (60, 60, 60); pin tip
+(220, 0, 0); anything off the print sheet (90, 90, 90). Each opening is drawn at the height of its rim: the liquid
+inside a tube or the box lies somewhere below its rim and cannot be seen from above. Depending on how the camera
+sits, the pin may be outside the picture altogether.
 
 Your final answer is the protocol: a list of nozzle positions, each with a step number; the step numbers, not
 the order of the list, set the order. They are visited in order of step, each

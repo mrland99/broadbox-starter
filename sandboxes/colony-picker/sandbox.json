@@ -422,6 +422,10 @@
         "ncam_image_px": [
           800,
           600
+        ],
+        "ncam_body_half_mm": [
+          12,
+          12
         ]
       },
       "instructions": "instructions-nozzle-camera.md"
