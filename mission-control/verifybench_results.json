@@ -1,0 +1,1479 @@
+{
+ "summary": {
+  "rule": {
+   "frames": 80,
+   "accuracy": 0.85,
+   "faults_passed_as_green": 4,
+   "faults": 50,
+   "mean_seconds": 0.08670646822511116,
+   "confusion": {
+    "done -> green": 22,
+    "done -> amber": 8,
+    "done -> red": 0,
+    "not done -> green": 4,
+    "not done -> amber": 26,
+    "not done -> red": 20
+   },
+   "by_case": {
+    "pick_ok": "10/10",
+    "pick_missed": "10/10",
+    "dip_ok": "2/10",
+    "dip_hover": "10/10",
+    "dip_short": "6/10",
+    "dip_beside": "10/10",
+    "rinse_ok": "10/10",
+    "rinse_skipped": "10/10"
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed01_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.12501195899676532
+    },
+    "claude-opus-5-5": {
+     "step": "pick",
+     "judge": "claude-opus-5-5",
+     "verdict": null,
+     "reason": "not run: TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omit",
+     "confidence": null,
+     "seconds": 0.004898334002064075
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed01_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.10548937499697786
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed01_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02143429099669447
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed01_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.11590891700325301
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed01_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.020102292000956368
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed01_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02285358299559448
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed01_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11450891599815805
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed01_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11335625000356231
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed02_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11430500000278698
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed02_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.10074066699598916
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed02_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.021497667003131937
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed02_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.10674487500364194
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed02_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02152429200214101
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed02_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.020704083995951805
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed02_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.10089554199657869
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed02_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.1144060000005993
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed03_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.111298292002175
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed03_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.1155575839948142
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed03_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02271304200257873
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed03_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.1122759580030106
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed03_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02245895899977768
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed03_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02177158300037263
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed03_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.1112784159995499
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed03_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over colony, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11151312500442145
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed04_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11512091699842131
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed04_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.10558320800191723
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed04_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.11927379199914867
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed04_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.11750787500204751
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed04_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.11831291599810356
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed04_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02166058299917495
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed04_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11565304100076901
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed04_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11640016700403066
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed05_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11906945800001267
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed05_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.11962350000248989
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed05_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.0227635410046787
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed05_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.11981354199815542
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed05_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.022527624998474494
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed05_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02192741699400358
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed05_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.10631724999984726
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed05_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11680912500014529
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed06_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11903383299795678
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed06_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.12014391599950613
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed06_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.022980875000939704
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed06_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.12096595899492968
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed06_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.11968125000566943
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed06_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02221458299754886
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed06_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11534075000236044
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed06_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.10715170799812768
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed07_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11955366600159323
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed07_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.11724454200157197
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed07_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.022757457998523023
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed07_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.11749087500356836
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed07_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.022235582997382153
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed07_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.021309957999619655
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed07_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11326287500560284
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed07_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11523466600192478
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed08_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11800270800449653
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed08_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.11188104200118687
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed08_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.1146898750012042
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed08_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.11467537499993341
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed08_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.10391712500131689
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed08_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.022656082997855265
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed08_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.12208475000079488
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed08_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.1166354169981787
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed09_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11776770899450639
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed09_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.11861933299951488
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed09_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.022659499998553656
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed09_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.10771683400525944
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed09_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.11819191699760268
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed09_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.021583916997769848
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed09_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11779483300051652
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed09_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11814687500009313
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed10_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11718762500095181
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed10_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.10608191700157477
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed10_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.023177874994871672
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed10_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.11695350000081817
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed10_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.022278208001807798
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed10_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02066516700142529
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed10_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11646991699672071
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed10_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.103362833004212
+    }
+   }
+  }
+ ]
+}
