@@ -470,7 +470,13 @@ When the scientist wants something these rule out, or that this version does not
     pasting them lets BroadBox check the files, and a submission without them is still accepted. When the status says "Waiting for the
     core team", they go as usual; the core team decides on each exception request before it reviews the
     sandbox. The form's link is in `SETUP.md`. Instead of the public archive, the team may give a link to its
-    GitHub repository, with the commit to run; a private repository needs kev489 and sdufays as collaborators.
+    GitHub repository, with the commit to run. For a private repository, ask the scientist to invite all five
+     BroadBox organizers as collaborators: `asr2210`, `yashaektefaie`, `kev489`, `sdufays`, and
+     `logan-blaine`. Use the minimum access needed to read and clone the repository. Before submission,
+     ask the scientist to confirm the invitations are listed in GitHub Settings → Collaborators (or
+     Collaborators and teams); an invitation is not proof that it has been accepted. A public repository
+     needs no collaborator invitations for read access. Never place hidden evaluation files in a public
+     repository.
     The private archive is uploaded either way. If it cannot be uploaded, the private folder may go into the
     team's private repository instead: git ignores `private/`, so add it with `git add -f` only when the
     scientist asks, and only in a private repository. That must be a new repository created as private, never a

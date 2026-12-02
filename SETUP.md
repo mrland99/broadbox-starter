@@ -128,8 +128,12 @@ You will need:
 
 - your team's Google Doc: a Google Doc your team makes for its notes, where we add your overnight results.
   Share it with kchafloq@broadinstitute.org and sdufays@broadinstitute.org as **editors**, so we can write in it;
-- the public archive, or a link to your GitHub repository instead. If the repository is private, add kev489
-  and sdufays as collaborators;
+- the public archive, or a link to your GitHub repository instead, with the commit to run. If the repository
+  is private, invite **all five** BroadBox organizers as collaborators: `asr2210` (Arya),
+  `yashaektefaie` (Yasha), `kev489` (Kevin), `sdufays` (Sarah), and `logan-blaine` (Logan).
+  Use the minimum repository access needed to read and clone it. In GitHub, go to Settings → Collaborators
+  (or Collaborators and teams) and check that every invitation is listed. Public repositories do not need
+  collaborator invitations for read access; keep hidden evaluation files out of public repositories;
 - the private archive;
 - the lines your coding assistant gave you after packing, if you have them. They let us check that the files
   arrived unchanged, and a submission without them is still accepted.
