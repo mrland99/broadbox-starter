@@ -20,7 +20,9 @@ clear; a cloudy tube tomorrow means the pick worked.
 
 ## The nozzle-camera version in the simulation
 
-Left: the deck from above with the camera's view (cyan). Right: what the camera beside the nozzle sees.
+First the camera explores the deck, then the protocol runs in its real order (pick, tube T1, ethanol rinse,
+pick another, tube T2, rinse, home). Left: the deck from above with the camera's view (cyan). Right: what the
+camera beside the nozzle sees. Bottom: the seven protocol steps.
 
 ![The nozzle camera discovering the deck](media/sim_nozzle_camera_scan.gif)
 
