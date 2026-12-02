@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colony Picker Mission Control</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Colony Picker <span class="thin">Mission Control</span></h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-live" aria-selected="true" data-view="live">Live run</button>
+    <button role="tab" id="tab-morning" aria-selected="false" data-view="morning">Morning check</button>
+  </nav>
+  <div class="voice">
+    <button id="mute" class="pill" aria-pressed="false" title="Silence every voice and alert">Mute</button>
+    <label class="switch"><input type="checkbox" id="laptop-voice"> Laptop voice</label>
+    <label class="switch"><input type="checkbox" id="browser-voice"> Browser voice</label>
+  </div>
+</header>
+
+<main>
+<section id="view-live" class="view">
+  <p id="headline" class="headline" aria-live="polite">Waiting for the first experiment.</p>
+  <p id="intent" class="intent"></p>
+
+  <ol id="rail" class="rail" aria-label="The seven protocol steps"></ol>
+
+  <div class="stage">
+    <figure class="deck">
+      <canvas id="deck" width="1000" height="840" aria-label="Deck map with camera photos placed where they were taken"></canvas>
+      <figcaption>The deck as the camera saw it. Each photo sits roughly where it was taken; the orange line is the
+        current experiment's path, the square is the start.</figcaption>
+    </figure>
+    <div class="side">
+      <figure class="camera">
+        <div class="frame"><img id="photo" alt="Newest nozzle camera photo"><span id="nophoto">No photo yet</span></div>
+        <figcaption id="photo-caption">The camera beside the nozzle.</figcaption>
+      </figure>
+      <dl class="numbers">
+        <div><dt>Distance travelled</dt><dd id="distance">0 mm</dd></div>
+        <div><dt>Photos</dt><dd id="photos">0</dd></div>
+        <div><dt>Crashes</dt><dd id="crashes">0</dd></div>
+        <div><dt>Best so far</dt><dd id="best">none</dd></div>
+      </dl>
+      <h2><span id="used">0</span> of <span id="budget">20</span> experiments</h2>
+      <ol id="budget-strip" class="budget-strip" aria-label="Experiments used out of the budget"></ol>
+      <ol id="moves" class="moves" aria-label="Moves of the current experiment"></ol>
+      <h2>What happened</h2>
+      <ol id="feed" class="feed"></ol>
+    </div>
+  </div>
+
+  <footer class="controls">
+    <span id="source" class="source"></span>
+    <button id="restart" class="pill">Replay from the start</button>
+    <button id="pause" class="pill" aria-pressed="false">Pause</button>
+    <label>Speed <select id="pace">
+      <option value="0.9">Slow</option><option value="0.45" selected>Normal</option>
+      <option value="0.2">Fast</option><option value="0.08">Very fast</option></select></label>
+    <label>Speak <select id="level"><option value="key">first time only</option><option value="all">every step</option></select></label>
+    <button id="voice-test" class="pill">Voice check</button>
+    <button id="export" class="pill strong">Make GIF for slides</button>
+    <span id="export-status" class="source"></span>
+  </footer>
+</section>
+
+<section id="view-morning" class="view" hidden>
+  <p class="headline">Did the colonies grow overnight?</p>
+  <p class="intent">Photograph each tube against printed text, before and after incubation. Clear broth stays deep
+    amber and lets the print through; once bacteria grow, the broth turns pale and milky. The check compares the
+    broth's colour depth before and after, using the white page beside the tube to correct for the light. Drag on a
+    photo to draw the tube by hand if the automatic box is wrong.</p>
+  <div class="tubes">
+    <article class="tube" data-tube="T1"></article>
+    <article class="tube" data-tube="T2"></article>
+  </div>
+  <p class="note">No after-incubation photos exist yet (2 December 2026). The thresholds (growth below 75 % of the
+    colour depth kept, clear above 90 %) are a first guess until real cloudy tubes are photographed. "Test with a
+    simulated cloudy photo" fakes a milky tube from the before photo to show what a positive result looks like;
+    its result is never sent to Slack.</p>
+</section>
+</main>
+
+<div id="log" class="log" aria-live="off"></div>
+<template id="tube-template">
+  <h2 class="tube-name"></h2>
+  <div class="pair">
+    <div class="slot" data-slot="before">
+      <h3>Before</h3>
+      <div class="pick"><select class="sample"><option value="">Sample photo</option></select>
+        <label class="file">Choose photo<input type="file" accept="image/*"></label></div>
+      <div class="shot"><img alt=""><div class="box" hidden></div></div>
+    </div>
+    <div class="slot" data-slot="after">
+      <h3>After</h3>
+      <div class="pick"><select class="sample"><option value="">Sample photo</option></select>
+        <label class="file">Choose photo<input type="file" accept="image/*"></label></div>
+      <div class="shot"><img alt=""><div class="box" hidden></div></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="pill strong run">Check growth</button>
+    <button class="pill simulate">Test with a simulated cloudy photo</button>
+  </div>
+  <div class="verdict" aria-live="polite"></div>
+</template>
+<script src="/static/app.js"></script>
+</body>
+</html>
