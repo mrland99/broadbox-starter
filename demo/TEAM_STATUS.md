@@ -2,6 +2,35 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, about 6 AM: sandbox passes check; real AI agents are playing it
+
+**Talha, when you wake up (8:30)**
+1. Morning-after tubes: photograph both tubes against the same printed page, lamp and angle as the before photos
+   (`demo/media/tube*_before_incubation_*.jpg`), plus an uninoculated broth tube from the same batch that sat
+   overnight as the negative control. Mission Control's "Morning check" tab (or
+   `python3 mission-control/turbidity.py BEFORE.jpg AFTER.jpg`) gives growth yes/no. If a tube is cloudy, streak it
+   for purity (read tomorrow).
+2. Bench check 3 (first motion test), then `hardware/examples/look_around.json` for six real nozzle-camera photos and
+   one grid photo from a known height to measure the Arducam's field of view.
+3. Read `demo/NEXT_LEVEL_PLAN.md` (the plan to beat ProtoCopilot and the example sandboxes). Its bold decisions were
+   taken under your "auto-approve" message; veto anything you disagree with.
+
+**Done and pushed**
+- `broadbox check` passes for all three versions: "nothing found blocks submission". The nozzle-camera lines are in
+  SPECIFICATION.md (written under Talha's blanket approval; review the wording). The reference answer is now planned
+  with the true deck by the shipped strategy's route planner, so it is the best route `check` sees.
+- Builder A's strategy is shipped (60 of 60 decks, 2 experiments). Builder B also solved 60 of 60, but its one-shot
+  mode relies on liquid depths learned on other decks, so A stays.
+
+**Running now**
+- Real AI agents playing a frozen copy of the sandbox (commit 810e5fb, folder `~/broadbox/trial-freeze`, runs in
+  `~/broadbox-trials/`): Claude Sonnet 5 and OpenAI Codex, each on its own nozzle-camera deck. (Claude Opus 5.5 was
+  stopped by its safety filter on the opening message, a false positive on the biology wording.)
+- P3 + P4: a robustness score (each protocol replayed on 16 hidden perturbed copies of the deck; finished only if it
+  completes on at least 12) and photo costs (10 credits: 1 per experiment, 0.25 per photo).
+- P5: the Step Verifier in Mission Control (vision-model verdict per step from the robot's own camera frames, voice
+  and Slack on red), benchmarked against planted faults with physical ground truth.
+
 ## 2026-12-02, morning: where everything stands
 
 **Done and pushed**
