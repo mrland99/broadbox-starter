@@ -22,6 +22,15 @@ COL = {"sheet": (62, 72, 62), "grid": (205, 210, 195), "colony": (230, 110, 80),
 
 # ----------------------------------------------------------------------------------------------- image helpers
 
+def _left(b):
+    """Experiments still affordable: experiments_left when BroadBox gives it, else from the credits left (a
+    plain experiment costs 1 credit)."""
+    v = b.get("experiments_left")
+    if v is None:
+        v = float(b.get("left", b.get("credits_left", 0)) or 0)
+    return float(v)
+
+
 def _settings(d):
     """The variant's public settings: under "settings" on the local bench, under "public" in BroadBox's describe()."""
     return d["settings"] if "settings" in d else d["public"]
@@ -1065,7 +1074,7 @@ def _play(box):
     W, H = s["ncam_image_px"]
     start = tuple(float(v) for v in s["start_mm"])
     start_tip = (start[0], start[1], start[2] - pin)
-    budget = int(d["budget"]["experiments_left"])
+    budget = int(_left(d["budget"]))
     rep, photos = run_survey(box)
     cam = calibrate(photos, s, pin, W, H)
     deck = map_deck(cam, photos, W, H)
@@ -1105,7 +1114,7 @@ def _play(box):
         if all_known and last_ok:
             final = plan_                     # the run before went through every step; only the depths change
             break
-        if box.describe()["budget"]["experiments_left"] <= 0:
+        if _left(box.describe()["budget"]) <= 0:
             break
         pts = plan_["pts"][:40]
         rep2 = box.run_experiment({"moves": [{"x": float(x), "y": float(y), "z": float(z + pin)} for x, y, z in pts]})["report"]

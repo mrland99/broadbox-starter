@@ -77,6 +77,9 @@ Example (invented numbers; only the form matters) (heights_given): | nozzle to (
 Example (invented numbers; only the form matters) (nozzle_camera): | nozzle to (120, 80, 180) with a photo, then down to Z 0 | move 2: the pin tip touched the agar at Z 41.8; crashed in move 2; photo after move 1 from (120, 80, 180): photo_move01.png; end photo photo_end.png |
 Results before the final answer: yes, after each experiment (default)
 Budget: 20
+Budget (nozzle_camera): 10 credits: each experiment costs 1 credit, and each move marked to take a photo adds
+0.25 credit (up to 12 per experiment; the photo where the nozzle ends is free), so where to look is a choice the
+agent has to make. (drafted by the assistant, confirmed)
 
 ## 4. What should it submit?
 Final submission: the protocol, a list of 200 numbered nozzle positions (X 0 to 250, Y 0 to 210, Z 0 to 200 mm)

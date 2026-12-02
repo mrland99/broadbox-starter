@@ -379,7 +379,7 @@
     },
     {
       "name": "nozzle_camera",
-      "budget": 20,
+      "budget": 10,
       "settings": {
         "start_mm": [
           240,
@@ -448,14 +448,176 @@
       "variant": "image_only",
       "by": "assistant",
       "note": "Intended. The numbers 200 and 210 in the image-only instructions are parts of red-green-blue colour codes (for example (150, 200, 255) and (205, 210, 195)), not settings.",
-      "measured": {"numbers": [{"where": "instructions-image-only.md", "number": "210", "equals": ["experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)", "final_submission.fields.moves.item.properties.y.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)", "final_submission.fields.moves.item.properties.y.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"]}, {"where": "instructions-image-only.md", "number": "200", "equals": ["experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)", "final_submission.fields.moves.count (image_only)", "final_submission.fields.moves.item.properties.step.maximum (image_only)", "final_submission.fields.moves.item.properties.z.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)", "final_submission.fields.moves.count (heights_given)", "final_submission.fields.moves.item.properties.step.maximum (heights_given)", "final_submission.fields.moves.item.properties.z.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)", "final_submission.fields.moves.count (nozzle_camera)", "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"]}, {"where": "instructions-image-only.md", "number": "200", "equals": ["experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)", "final_submission.fields.moves.count (image_only)", "final_submission.fields.moves.item.properties.step.maximum (image_only)", "final_submission.fields.moves.item.properties.z.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)", "final_submission.fields.moves.count (heights_given)", "final_submission.fields.moves.item.properties.step.maximum (heights_given)", "final_submission.fields.moves.item.properties.z.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)", "final_submission.fields.moves.count (nozzle_camera)", "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"]}, {"where": "instructions-image-only.md", "number": "200", "equals": ["experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)", "final_submission.fields.moves.count (image_only)", "final_submission.fields.moves.item.properties.step.maximum (image_only)", "final_submission.fields.moves.item.properties.z.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)", "final_submission.fields.moves.count (heights_given)", "final_submission.fields.moves.item.properties.step.maximum (heights_given)", "final_submission.fields.moves.item.properties.z.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)", "final_submission.fields.moves.count (nozzle_camera)", "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"]}, {"where": "instructions-image-only.md", "number": "210", "equals": ["experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)", "final_submission.fields.moves.item.properties.y.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)", "final_submission.fields.moves.item.properties.y.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"]}]}
+      "measured": {
+        "numbers": [
+          {
+            "where": "instructions-image-only.md",
+            "number": "210",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.y.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.y.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-image-only.md",
+            "number": "200",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)",
+              "final_submission.fields.moves.count (image_only)",
+              "final_submission.fields.moves.item.properties.step.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.z.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)",
+              "final_submission.fields.moves.count (heights_given)",
+              "final_submission.fields.moves.item.properties.step.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.z.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)",
+              "final_submission.fields.moves.count (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-image-only.md",
+            "number": "200",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)",
+              "final_submission.fields.moves.count (image_only)",
+              "final_submission.fields.moves.item.properties.step.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.z.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)",
+              "final_submission.fields.moves.count (heights_given)",
+              "final_submission.fields.moves.item.properties.step.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.z.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)",
+              "final_submission.fields.moves.count (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-image-only.md",
+            "number": "200",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)",
+              "final_submission.fields.moves.count (image_only)",
+              "final_submission.fields.moves.item.properties.step.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.z.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)",
+              "final_submission.fields.moves.count (heights_given)",
+              "final_submission.fields.moves.item.properties.step.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.z.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)",
+              "final_submission.fields.moves.count (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-image-only.md",
+            "number": "210",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.y.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.y.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"
+            ]
+          }
+        ]
+      }
     },
     {
       "test": "F2",
       "variant": "nozzle_camera",
       "by": "assistant",
       "note": "Intended. The numbers 200 and 210 in the nozzle-camera instructions are parts of red-green-blue colour codes (for example (150, 200, 255) and (205, 210, 195)), not settings.",
-      "measured": {"numbers": [{"where": "instructions-nozzle-camera.md", "number": "210", "equals": ["experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)", "final_submission.fields.moves.item.properties.y.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)", "final_submission.fields.moves.item.properties.y.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"]}, {"where": "instructions-nozzle-camera.md", "number": "200", "equals": ["experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)", "final_submission.fields.moves.count (image_only)", "final_submission.fields.moves.item.properties.step.maximum (image_only)", "final_submission.fields.moves.item.properties.z.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)", "final_submission.fields.moves.count (heights_given)", "final_submission.fields.moves.item.properties.step.maximum (heights_given)", "final_submission.fields.moves.item.properties.z.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)", "final_submission.fields.moves.count (nozzle_camera)", "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"]}, {"where": "instructions-nozzle-camera.md", "number": "200", "equals": ["experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)", "final_submission.fields.moves.count (image_only)", "final_submission.fields.moves.item.properties.step.maximum (image_only)", "final_submission.fields.moves.item.properties.z.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)", "final_submission.fields.moves.count (heights_given)", "final_submission.fields.moves.item.properties.step.maximum (heights_given)", "final_submission.fields.moves.item.properties.z.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)", "final_submission.fields.moves.count (nozzle_camera)", "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"]}, {"where": "instructions-nozzle-camera.md", "number": "200", "equals": ["experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)", "final_submission.fields.moves.count (image_only)", "final_submission.fields.moves.item.properties.step.maximum (image_only)", "final_submission.fields.moves.item.properties.z.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)", "final_submission.fields.moves.count (heights_given)", "final_submission.fields.moves.item.properties.step.maximum (heights_given)", "final_submission.fields.moves.item.properties.z.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)", "final_submission.fields.moves.count (nozzle_camera)", "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"]}, {"where": "instructions-nozzle-camera.md", "number": "210", "equals": ["experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)", "final_submission.fields.moves.item.properties.y.maximum (image_only)", "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)", "final_submission.fields.moves.item.properties.y.maximum (heights_given)", "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)", "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"]}]}
+      "measured": {
+        "numbers": [
+          {
+            "where": "instructions-nozzle-camera.md",
+            "number": "210",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.y.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.y.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-nozzle-camera.md",
+            "number": "200",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)",
+              "final_submission.fields.moves.count (image_only)",
+              "final_submission.fields.moves.item.properties.step.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.z.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)",
+              "final_submission.fields.moves.count (heights_given)",
+              "final_submission.fields.moves.item.properties.step.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.z.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)",
+              "final_submission.fields.moves.count (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-nozzle-camera.md",
+            "number": "200",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)",
+              "final_submission.fields.moves.count (image_only)",
+              "final_submission.fields.moves.item.properties.step.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.z.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)",
+              "final_submission.fields.moves.count (heights_given)",
+              "final_submission.fields.moves.item.properties.step.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.z.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)",
+              "final_submission.fields.moves.count (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-nozzle-camera.md",
+            "number": "200",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (image_only)",
+              "final_submission.fields.moves.count (image_only)",
+              "final_submission.fields.moves.item.properties.step.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.z.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (heights_given)",
+              "final_submission.fields.moves.count (heights_given)",
+              "final_submission.fields.moves.item.properties.step.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.z.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.z.maximum (nozzle_camera)",
+              "final_submission.fields.moves.count (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.step.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.z.maximum (nozzle_camera)"
+            ]
+          },
+          {
+            "where": "instructions-nozzle-camera.md",
+            "number": "210",
+            "equals": [
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (image_only)",
+              "final_submission.fields.moves.item.properties.y.maximum (image_only)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (heights_given)",
+              "final_submission.fields.moves.item.properties.y.maximum (heights_given)",
+              "experiment.request_schema.properties.moves.items.properties.y.maximum (nozzle_camera)",
+              "final_submission.fields.moves.item.properties.y.maximum (nozzle_camera)"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

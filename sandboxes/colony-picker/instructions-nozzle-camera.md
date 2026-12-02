@@ -34,7 +34,9 @@ report lists what happened on the way, in order (the pin tip touched the agar, p
 liquid or the ethanol), each with the move it happened in and the printer Z of the nozzle at that moment; whether
 the run crashed, and in which move; where the nozzle ended; and the photos, each with the move it was taken after,
 the nozzle position at that moment, and the path of its PNG file. A single move straight down onto something tells
-you its height. Measurements carry a little noise. You have {{budget}} experiments.
+you its height. Measurements carry a little noise. You have {{budget}} credits. Each experiment costs 1 credit, and
+each move you mark to take a photo adds a quarter of a credit (the photo where the nozzle ends is free), so looking
+costs something: choose where to look.
 
 The photos are `ncam_image_px` pixels (width, height), taken with a pinhole lens looking straight down: things
 closer to the lens look bigger, and tall things lean outward from the picture's centre. They are flat-coloured.
