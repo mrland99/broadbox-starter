@@ -19,20 +19,23 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 runs = json.load(open(HERE / "overnight_runs.json"))
-SCORE = {  # handed-in distance from the organizers' results (only scored runs are listed there)
+SCORE = {  # handed-in distance from the organizers' results update of Dec 2, 10:38 AM (100,000 = failed protocol)
     ("image_only", "Claude Opus 5.5, maximum effort (Claude Code)"): 969, ("image_only", "GPT-6 Astra, maximum effort (Codex)"): 976,
     ("image_only", "Claude Opus 5.5, low effort (Claude Code)"): 1115, ("image_only", "GPT-6 Astra, low effort (Codex)"): 987,
     ("image_only", "DeepSeek V4.1 Flash (OpenCode)"): 1050, ("image_only", "Claude Sonnet 5.5, maximum effort (Claude Code)"): 980,
     ("image_only", "Claude Sonnet 5.5, low effort (Claude Code)"): 1362, ("image_only", "Gemini 4 Neon, low effort (Antigravity CLI)"): 1029,
     ("image_only", "Gemini 4 Neon, maximum effort (Antigravity CLI)"): 967, ("image_only", "GPT-6.2 Sol, maximum effort (Codex)"): 970,
     ("image_only", "GPT-6.2 Sol, low effort (Codex)"): 992, ("image_only", "GPT-6.2 Astra, maximum effort (Codex)"): 970,
-    ("image_only", "GPT-6.2 Astra, low effort (Codex)"): 976,
+    ("image_only", "GPT-6.2 Astra, low effort (Codex)"): 976, ("image_only", "GLM-5.3, maximum effort (OpenCode)"): 1065,
+    ("image_only", "Gemini 4 Carbon, low effort (Antigravity CLI)"): 1039, ("image_only", "gpt-oss-120b (OpenCode)"): 100000,
     ("heights_given", "Claude Opus 5.5, maximum effort (Claude Code)"): 975, ("heights_given", "GPT-6 Astra, maximum effort (Codex)"): 969,
     ("heights_given", "Claude Opus 5.5, low effort (Claude Code)"): 1213, ("heights_given", "GPT-6 Astra, low effort (Codex)"): 976,
     ("heights_given", "DeepSeek V4.1 Flash (OpenCode)"): 1021, ("heights_given", "Claude Sonnet 5.5, maximum effort (Claude Code)"): 976,
     ("heights_given", "Claude Sonnet 5.5, low effort (Claude Code)"): 1145, ("heights_given", "Gemini 4 Neon, low effort (Antigravity CLI)"): 997,
     ("heights_given", "Gemini 4 Neon, maximum effort (Antigravity CLI)"): 971, ("heights_given", "GPT-6.2 Sol, maximum effort (Codex)"): 970,
-    ("heights_given", "GPT-6.2 Astra, maximum effort (Codex)"): 969, ("heights_given", "GPT-6.2 Astra, low effort (Codex)"): 970}
+    ("heights_given", "GPT-6.2 Astra, maximum effort (Codex)"): 969, ("heights_given", "GPT-6.2 Astra, low effort (Codex)"): 970,
+    ("heights_given", "GLM-5.3, maximum effort (OpenCode)"): 1124, ("heights_given", "Gemini 4 Carbon, low effort (Antigravity CLI)"): 997,
+    ("heights_given", "gpt-oss-120b (OpenCode)"): 100000}
 # Sequential single hue (dataviz reference blue ramp), 0 steps lightest, 7 steps darkest; empty = surface.
 RAMP = ["#eef4fc", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 INK, MUTED = "#191919", "#666666"
@@ -61,8 +64,8 @@ for ax, variant, title in zip(axes, ("image_only", "heights_given"), ("Image onl
             if e["crashed"] and e["n"] <= 20:
                 ax.plot(e["n"] - 1, i, marker="x", ms=5.5 * M, mew=1.4 * M, color="white" if e["steps"] >= 4 else INK)
         sc = SCORE.get((variant, r["config"]))
-        ax.text(20.0, i, f"{sc:,} mm" if sc else "no score", va="center", ha="left", fontsize=8.5 * F,
-                color=INK if sc else MUTED)
+        ax.text(20.0, i, ("failed" if sc == 100000 else f"{sc:,} mm") if sc else "no score", va="center", ha="left", fontsize=8.5 * F,
+                color=INK if sc and sc < 100000 else MUTED)
     ax.set_yticks(range(len(rs)), [r["config"].replace(" (Claude Code)", "").replace(" (Codex)", "").replace(" (OpenCode)", "")
                                    .replace(" (Antigravity CLI)", "").replace("maximum effort", "max").replace("low effort", "low")
                                    for r in rs])

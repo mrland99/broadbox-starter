@@ -28,7 +28,7 @@ So yes, by our bar: all six scored agent runs succeed, and every shortcut and th
 
 ![Overnight runs](media/overnight_runs_steps_map.png)
 
-25 of 31 overnight runs handed in a scored protocol; all 25 finished and beat random answers (967 to 1,362 mm). Across
+By the organizers' 10:38 AM update, 31 of 33 overnight runs handed in a protocol that beat random answers (967 to 1,362 mm); the two failures were both gpt-oss-120b, and Qwen4-Max's two runs are not in the transcript folder, so they are not in the map. Across
 256 experiments, 116 crashed (45%): agents learn this sandbox by crashing early and then switching to full protocols
 (73 full-protocol experiments in all). One run, Claude Opus 5.5 at maximum effort on heights given, never ran a full
 protocol (at most 6 of 7 steps, 5 of 7 experiments crashed) and still handed in a protocol that scored 975 mm: the

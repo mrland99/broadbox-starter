@@ -100,3 +100,7 @@ Talha's laptop). Rebuild the figures with `uv run --with pillow python demo/over
 ## Status
 
 The 3-minute pitch, with the GIFs in order and answers to hard questions: [PITCH.md](PITCH.md). See [TEAM_STATUS.md](TEAM_STATUS.md) for what is done, what is running and what to do next.
+
+## Pitch deck
+
+Open `demo/pitch_deck/index.html` in a browser. Use the arrow keys or the space bar to move between slides, `f` for full screen, and print to PDF for a 16 by 9 inch copy of every slide.
