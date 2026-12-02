@@ -20,8 +20,8 @@ def play(box, rng):
     s = start["settings"] if "settings" in start else start["public"]
     colonies = start["public"]["colonies"]
     pin = start["public"]["pin_length_mm"]
-    if s.get("image_only"):
-        # Ignore the images: guess a typical layout (plate mid-front, tubes and box at the back) and typical heights.
+    if s.get("image_only") or s.get("nozzle_camera"):
+        # Ignore the pictures: guess a typical layout (plate mid-front, tubes and box at the back) and typical heights.
         sx, sy, sz = s["start_mm"]
         moves = []
         for tx in (95.0, 125.0):

@@ -125,6 +125,15 @@ def play(box, rng):
     s = start["settings"] if "settings" in start else start["public"]
     if s.get("image_only"):
         return play_images(box, start, s)
+    if s.get("nozzle_camera"):
+        # Survey with the camera beside the nozzle, calibrate it from the printed grid and the pin, map the deck,
+        # then test the protocol once and hand in the version corrected by that test's events.
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location("nozzle_camera_scan", Path(__file__).with_name("_nozzle_camera_scan.py"))
+        helper = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(helper)
+        return helper.play(box, rng)
     colonies = start["public"]["colonies"]
     boxes = start["public"]["boxes_mm"]
     cx, cy = centre(boxes["dish"])

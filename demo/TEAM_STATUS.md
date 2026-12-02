@@ -2,6 +2,31 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, morning: where everything stands
+
+**Done and pushed**
+- `nozzle_camera` sandbox version, fixed after a red-team review (honest colour key for tube and box openings,
+  objects cut at the lens instead of vanishing, full-footprint camera collisions, its own deck salt, the touch
+  rule and the camera's size in the agent's text, the pin drawn in depth order so it disappears into a tube).
+- Reference strategy for `nozzle_camera`: `strategies/probe_then_protocol.py` calls `strategies/_nozzle_camera_scan.py`
+  (the winning builder). Local bench: 60 of 60 decks, 2 experiments each, about 1,220 mm of travel. The shortcut
+  strategy (guess a typical layout) succeeds on 0 of 8 in a spot check. The red team's careful strategy also
+  succeeds on every deck; every shortcut it tried (no calibration, camera assumed on the nozzle, flat grid) scores 0.
+- Showcase page `demo/site/index.html` (open it in Chrome): drive the nozzle camera yourself; "Show only what the
+  agent knows"; the real runs side by side, synchronised step by step.
+- `mission-control/` (live dashboard, voice and Slack, morning-after tube check) and `hardware/` (real Prusa +
+  Arducam bridge with safety limits and dry run).
+
+**Still to do**
+1. Add the `nozzle_camera` lines to `SPECIFICATION.md` (five items) and an example report in
+   `examples/nozzle_camera/report.json`. The specification is the scientist's words, so Talha confirms the draft.
+   Until then `broadbox check` reports hard failures for this version.
+2. Swap in the team's real `private/variants.json` (Max) and keep the `nozzle_camera` entry from the stand-in.
+3. The hidden "true answer" protocol is not the shortest: the reference strategy beats it by about a third. Either
+   plan per-leg heights in `reference_protocol` or call it a simple reference.
+4. Bench check 3 on the real rig (first motion test), then the first real nozzle-camera photos, then measure the
+   Arducam's real field of view and set it in the simulation.
+
 ## 2026-12-02, real-rig checks (reported by Talha)
 
 - PASSED: the printer's position matches where the nozzle really is (bench check 1 in `hardware/README.md`).
