@@ -11,12 +11,15 @@
 # This is our own rough look: the agent could read files on this laptop, so it is never an official score.
 set -euo pipefail
 MODEL="${1:-sonnet}"
+SEED="${SEED:-}"            # fix the hidden deck: SEED=101 demo/trials/run_trial.sh sonnet
+TAG="${TAG:-$MODEL}"        # name for this run's agent log
+EXTRA="${EXTRA_PROMPT_FILE:-}"   # a file whose text is added to the opening message (an A/B change)
 ROOT="$(git rev-parse --show-toplevel)"
 BOX="$ROOT/sandboxes/colony-picker"
-LOG="$BOX/local/serve_$(date +%H%M%S).log"
+LOG="$BOX/local/serve_${TAG}_$(date +%H%M%S)_$$.log"
 mkdir -p "$BOX/local"
 cd "$BOX"
-nohup uv run --with-requirements requirements.txt broadbox serve --variant nozzle_camera > "$LOG" 2>&1 &
+nohup uv run --with-requirements requirements.txt broadbox serve --variant nozzle_camera ${SEED:+--seed "$SEED"} > "$LOG" 2>&1 &
 SERVE_PID=$!
 for _ in $(seq 1 60); do grep -q "Opening message:" "$LOG" 2>/dev/null && break; sleep 2; done
 RUN_DIR=$(grep -o "Agent's folder: .*" "$LOG" | cut -d' ' -f3)
@@ -31,6 +34,9 @@ PROMPT="$(cat "$OPENING")
 One note on files: the reports name PNG photo files saved under lab/ in your current folder; open them with your
 Read tool to look at the photos. Write your answer file under submission/ in your current folder with your Edit tool
 (an empty old_string creates a new file). Open no other file on this computer and do not use the web."
+[ -n "$EXTRA" ] && PROMPT="$PROMPT
+
+$(cat "$EXTRA")"
 echo "Run folder: $RUN_DIR   (server log: $LOG)"
 cd "$RUN_DIR"
 # With an API key, --bare keeps the agent free of your settings and memory; without one, it signs in with your
@@ -40,7 +46,7 @@ MCP_TOOL_TIMEOUT=300000 claude -p "$PROMPT" $BARE --model "$MODEL" --strict-mcp-
   --tools "Read,Edit,Write" \
   --allowedTools "mcp__lab__describe" "mcp__lab__run_experiment" "mcp__lab__status" "mcp__lab__write_notebook" \
                  "mcp__lab__check_submission" "mcp__lab__submit" "Read" "Edit(submission/**)" \
-  --disallowedTools WebSearch WebFetch Bash --output-format stream-json --verbose > "$BOX/local/agent_$MODEL.jsonl" || true
+  --disallowedTools WebSearch WebFetch Bash --output-format stream-json --verbose > "$BOX/local/agent_$TAG.jsonl" || true
 rm -f "$MCP"
 kill -INT "$SERVE_PID" 2>/dev/null || true
 sleep 5

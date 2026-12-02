@@ -1,0 +1,67 @@
+# Day 2 report: colony picker, nozzle-camera version (team E. Colinator)
+
+Branch `talha/nozzle-camera`, 2 December 2026. All runs below are our own trials on a laptop (the agent could in
+principle read local files), so they are a rough look, never official scores. Simulation numbers use a stand-in
+for the hidden settings, estimated from our videos.
+
+## 1. Is it good enough?
+
+Our bar: the agent must hand in a protocol that finishes all seven steps (pick, tube T1, ethanol, a different
+colony, tube T2, ethanol, home) with no crash and pure tubes, and that still finishes on at least 12 of 16 hidden
+copies of its deck, each off by the stated rig errors (printer 0.1 mm per axis, pin length 0.2 mm, agar tilt 0.5 mm
+across the dish, tubes 0.3 mm), within 10 credits (1 per experiment plus 0.25 per photo).
+
+| Run (Claude Sonnet 5.5 unless noted) | Finished? | Hidden copies passed | Travel | Experiments | Credits |
+|---|---|---|---|---|---|
+| Scored trial 1 | yes | 16 of 16 | 1,270 mm | 7 | 8.5 |
+| Scored trial 2 | yes | 14 of 16 | 1,090 mm | 7 | 9.25 |
+| First trial (Claude Sonnet 5, older rules) | ran a full protocol, could not hand in (our tool bug) | not scored | 1,184 mm | 11 | old rules |
+| Scripted reference strategy (no AI), 20 decks | 20 of 20 | 16 of 16 on every deck | 1,111 mm mean | 2 | 5 |
+| Reference route planned on the true deck, 20 decks | 20 of 20 | at least 12 | 1,097 mm mean | 0 | 0 |
+| Razor-thin route (true deck, no margin), 20 decks | 1 of 20 | about 8 of 16 | | | |
+| Shortcuts (guess the layout; treat everything as flat), 20 decks | 0 of 20 | | | | |
+
+So yes, by our bar: both scored agent runs succeed, and every shortcut and the razor-thin route fail.
+
+## 2. What goes wrong, and how often (from reading the reasoning traces)
+
+We read all three agent notebooks and reasoning records (`demo/trials/*/notebook.md`, `reasoning.md`) against the
+workshop's five failure types.
+
+| Failure type | Seen? | Evidence |
+|---|---|---|
+| Claims stronger than measured | yes, twice | Trial 1, entry 5: from one pick that landed 2.6 mm from where it thought the colony was, it concluded "pick radius is forgiving (>=1.3 mm beyond colony edge?)". Entry 6 retracts it: it had misread the photo's parallax. Trial 2, entry 2: rack top "~44" from photo parallax, stated as fact; the real top is about 60. |
+| Never running the deciding experiment | yes, once | Trial 2 used the photo-based rack height without one touch to confirm it, crashed into the rack in experiment 6, and had to spend an experiment to recover. By contrast, the first trial (Claude Sonnet 5) did run the deciding experiment: when slanted and vertical entries into the agar gave different crash heights, it tested a vertical stepped descent to separate the two explanations. |
+| Leaning on prior knowledge | not seen | Every height and position used came from its own photos and touches. |
+| Grading itself on its own training data | not applicable | |
+| Scoring well for the wrong reason | yes, at the margin | Trial 2 finished, but its descent into the ethanol skims the box wall: on 2 of 16 hidden copies a 0.1 mm printer shift makes the pin clip the wall in move 21 (designer-side replay, `local/copy_failures.py`). It passed the bar, with almost no safety margin on that leg. |
+
+Also worth noting: both scored runs stopped with credits left (1.5 and 0.75). Here that was reasonable: each replayed
+its exact final protocol as an experiment before handing it in. But neither checked its margins against the stated
+rig errors, even though the instructions state them.
+
+## 3. One change, tested on the same worlds
+
+**Where in the loop:** the instructions (the first of the workshop's four places). We added one paragraph, appended by
+the trial harness so the sandbox, its scoring and its budget are unchanged
+(`demo/trials/ab_margin_rule.txt`): confirm any photo-read position or height with one touch before relying on it,
+and before handing in, check every stop and every sideways move against the stated rig errors, in the notebook.
+
+**Why this place:** the two observed failures (an unconfirmed estimate, and a margin not checked) are both decisions
+the agent makes from information it already has. We considered a hand-in check in code (BroadBox's
+`validate_submission`), but it only sees the agent's requests, not its results, so it could not test margins.
+
+**Design:** same model (Claude Sonnet 5.5), same sandbox commit, same two hidden decks (seeds 101 and 102), one run
+per deck per arm, decided in advance: we look for higher hidden-copy pass rates and fewer crash-recovery
+experiments, without more travel.
+
+RESULTS_PLACEHOLDER
+
+## 4. What this does and does not show
+
+It shows that a current model can calibrate an unknown camera pose and plan a seven-step protocol from its own
+photos and touches, under our stated simplified physics, and that the plan survives small stated rig errors. It
+does not show that a real colony is transferred, that the real robot succeeds, or that the agent copes with real
+images. Two to four runs per condition is too few to call a difference between versions; agents are noisy. Stronger
+evidence would come from more seeds, BroadBox's own overnight runs, real nozzle-camera photos matched to simulated
+ones, and the morning-after tube check on real picks.
