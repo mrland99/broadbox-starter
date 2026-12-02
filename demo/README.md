@@ -30,6 +30,20 @@ camera beside the nozzle sees. Bottom: the seven protocol steps.
 
 ![The nozzle camera discovering the deck](media/sim_nozzle_camera_scan.gif)
 
+## A real AI agent playing the nozzle-camera sandbox (Day 2)
+
+Claude Sonnet 5 on a hidden deck it had never seen, using only the sandbox's tools. Every photo it chose to take:
+
+![Every photo the agent took](trials/sonnet5_nozzle_camera/agent_camera_photos.gif)
+
+It calibrated the camera from the printed grid (picture turned 90 degrees, camera about 27 mm in front of the
+nozzle), crashed once into the tube rack and raised its travel height, measured heights by touch, and in
+experiment 11 replayed a full protocol with no crash: colony C01 into T1, ethanol, colony C02 into T2, ethanol, back
+to the start (17 moves, about 1,184 mm). Our trial setup gave it no way to write the answer file, so it was never
+formally handed in; this is a rough look, never an official score. Its notebook is in
+`trials/sonnet5_nozzle_camera/notebook.md`. A second trial with OpenAI Codex stopped after 5 experiments when its
+account hit a spending cap.
+
 ## The HTML pages
 
 - **Showcase page**, `demo/site/index.html`: drive the nozzle yourself and see what the agent sees; the question,

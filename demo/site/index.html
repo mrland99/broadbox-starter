@@ -560,7 +560,7 @@ footer p strong { color: var(--sheet-ink); }
 <section class="block" id="scores" aria-labelledby="s-h">
   <div class="wrap score">
     <h2 id="s-h">Scoreboard</h2>
-    <p>Each bar is the nozzle's total travel for a protocol that completed all seven steps. Shorter is better. A protocol that crashed or missed a step is shown as failed, because it counts as 100,000 mm. <span id="pendingNote"><strong>No result has been filled in yet.</strong> </span>Every row says pending until it is measured; nothing here is estimated.</p>
+    <p>Each bar is the nozzle's total travel for a protocol that completed all seven steps. Shorter is better. A protocol that crashed or missed a step is shown as failed, because it counts as 100,000 mm. <span id="pendingNote"><strong>No result has been filled in yet.</strong> </span>Rows marked pending are not measured yet; nothing here is estimated. The bench numbers come from 20 simulated decks with our stand-in hidden settings; the AI-agent row is one trial on one deck.</p>
     <div class="score-legend" aria-hidden="true"><span><i style="background:var(--bar)"></i>AI agent</span><span><i style="background:var(--bar-muted)"></i>References and shortcuts</span></div>
     <div id="scoreRows"></div>
     <div class="saxis" id="scoreAxis" aria-hidden="true"></div>
@@ -574,17 +574,102 @@ footer p strong { color: var(--sheet-ink); }
 <!-- The scoreboard reads only this block. Replace null with numbers and "pending" with "measured" to fill it in. -->
 <script type="application/json" id="scoreboard-data">
 {
-  "updated": "pending",
-  "failure_value_mm": 100000,
-  "rows": [
-    {"id": "truth", "name": "Hidden true answer", "detail": "The reference protocol planned with the true deck: the shortest travel we know is possible.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
-    {"id": "scripted", "name": "Scripted reference strategy", "detail": "A program with no AI model that looks, calibrates, touches, then writes the protocol.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
-    {"id": "agent", "name": "AI agent, Day 2 runs", "detail": "The agent driving the nozzle camera on hidden decks.", "emphasis": true, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
-    {"id": "shortcut_layout", "name": "Shortcut: guess a typical layout", "detail": "Ignores the photos and aims where things usually sit. Should fail.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null},
-    {"id": "shortcut_flat", "name": "Shortcut: treat everything as flat", "detail": "Maps photos with the grid alone and ignores heights, so raised targets are missed. Should fail.", "emphasis": false, "status": "pending", "distance_mm": null, "moves_used": null, "experiments_used": null, "steps_done": null, "crashed": null, "tubes_pure": null}
-  ]
+ "updated": "2 December 2026, local bench on 20 simulated decks (nozzle-camera version, stand-in hidden settings) and one real AI-agent trial",
+ "failure_value_mm": 100000,
+ "rows": [
+  {
+   "id": "truth",
+   "name": "Reference answer (true deck)",
+   "detail": "Planned on the true deck by the same route planner the scripted strategy uses. Mean of 20 decks.",
+   "emphasis": false,
+   "status": "measured",
+   "distance_mm": 1125,
+   "moves_used": null,
+   "experiments_used": 0,
+   "steps_done": 1,
+   "crashed": 0,
+   "tubes_pure": 1
+  },
+  {
+   "id": "scripted",
+   "name": "Scripted reference strategy",
+   "detail": "A program with no AI model: one photo sweep, calibrates the camera from the grid and the pin, maps the deck, tests the protocol once. Succeeded on 20 of 20 decks; mean shown.",
+   "emphasis": false,
+   "status": "measured",
+   "distance_mm": 1111,
+   "moves_used": 25,
+   "experiments_used": 2,
+   "steps_done": 1,
+   "crashed": 0,
+   "tubes_pure": 1
+  },
+  {
+   "id": "agent",
+   "name": "AI agent: Claude Sonnet 5 (one trial)",
+   "detail": "A real AI agent on its own hidden deck. In experiment 11 it replayed a full protocol: all seven steps, no crash, colony C01 into T1 and C02 into T2. Our trial setup gave it no way to write the answer file, so it was never formally handed in. Rough look only.",
+   "emphasis": true,
+   "status": "measured",
+   "distance_mm": 1184,
+   "moves_used": 17,
+   "experiments_used": 11,
+   "steps_done": 1,
+   "crashed": 0,
+   "tubes_pure": 1
+  },
+  {
+   "id": "shortcut_layout",
+   "name": "Shortcut: guess a typical layout",
+   "detail": "Ignores the photos and aims where things usually sit. Failed on 20 of 20 decks (crashed every time).",
+   "emphasis": false,
+   "status": "measured",
+   "distance_mm": 100000,
+   "moves_used": 200,
+   "experiments_used": 0,
+   "steps_done": 0,
+   "crashed": 1,
+   "tubes_pure": 0
+  },
+  {
+   "id": "shortcut_flat",
+   "name": "Shortcut: treat everything as flat",
+   "detail": "Maps photos with the grid alone and ignores heights, so raised targets are missed. Failed on 20 of 20 decks.",
+   "emphasis": false,
+   "status": "measured",
+   "distance_mm": 100000,
+   "moves_used": 200,
+   "experiments_used": 2,
+   "steps_done": 0.11,
+   "crashed": 0,
+   "tubes_pure": 0
+  }
+ ]
 }
 </script>
+
+<!-- =================================================================================================== AGENT TRIAL -->
+<section class="block" id="agent-trial" aria-labelledby="t-h">
+  <div class="wrap">
+    <h2 id="t-h">A real AI agent, driving the nozzle camera</h2>
+    <div class="bench">
+      <div>
+        <figure class="gifs synced">
+          <img src="../trials/sonnet5_nozzle_camera/agent_camera_photos.gif" width="560" height="490" loading="lazy" alt="Every photo Claude Sonnet 5 took with the camera beside the nozzle, in order, across its experiments: first wide views of the bed, then close looks at the dish, the tubes and the ethanol box.">
+          <figcaption>Every photo the agent chose to take, in order. Nobody told it where to look.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="lead">On Day 2 we gave Claude Sonnet 5 the nozzle-camera version of the sandbox on a hidden deck it had never seen, with only the sandbox's own tools.</p>
+        <ul class="bridge">
+          <li><b>It calibrated the camera itself</b>From its first photos it worked out that the picture is turned 90 degrees, that the camera sits about 27 mm in front of the nozzle and that its lens is about 7 mm above it, using the printed grid lines.</li>
+          <li><b>It learned from its crashes</b>Its second experiment crashed into the tube rack; it raised its travel height and, over the next experiments, measured the agar, the tube liquids and the ethanol by touch.</li>
+          <li><b>It found a working protocol</b>In experiment 11 its protocol replayed with no crash: colony C01 into T1, an ethanol rinse, colony C02 into T2, a second rinse, and back to the start, in 17 moves and about 1,184 mm of travel.</li>
+          <li><b>What went wrong</b><span class="untested">Our trial setup gave the agent no tool that could write the answer file, so it could not formally hand the protocol in, and the run has no official score. A second trial with OpenAI Codex stopped after 5 experiments when its account hit a spending cap. This is our own rough look, never an official BroadBox score.</span></li>
+        </ul>
+        <p>The agent's full notebook and its experiment records are in the repository under <code>demo/trials/</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- =================================================================================================== BENCH -->
 <section class="block" id="bench" aria-labelledby="b-h">

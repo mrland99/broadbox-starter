@@ -2,6 +2,29 @@
 
 This file is kept up to date so the team can carry on without Talha. Newest entry first.
 
+## 2026-12-02, about 7 AM: real AI-agent result, and an API limit
+
+**Done and pushed**
+- A real AI agent (Claude Sonnet 5) played the nozzle-camera sandbox on a hidden deck. It calibrated the camera
+  itself, recovered from a crash, and in experiment 11 replayed a full protocol with no crash (all seven steps,
+  tubes pure, 17 moves, about 1,184 mm). It could not formally hand it in because our trial setup gave it no tool
+  to write the answer file. Evidence: `demo/trials/sonnet5_nozzle_camera/` (notebook, reasoning record, experiments
+  1 and 11, a GIF of every photo it took). Codex stopped after 5 experiments (OpenAI spend cap).
+- The showcase page scoreboard now has measured numbers (20 simulated decks): reference answer 1,125 mm,
+  scripted strategy 1,111 mm and 20 of 20 decks, AI agent 1,184 mm (one trial), both shortcuts fail on 20 of 20.
+  A new page section, "A real AI agent, driving the nozzle camera", tells the run's story honestly.
+
+**Blocked: API usage limits**
+- The Anthropic API key in this laptop's environment hit its workspace usage limit ("regain access on
+  2027-01-01"). That stopped: the background build agents for P3/P4 (robustness score, photo costs) and P5 (Step
+  Verifier), and any further `claude -p` trial agents. The unfinished P3/P4 edit is saved, not applied, as
+  `sandboxes/colony-picker/local/P3P4_unfinished_sandbox.patch` (local only); `sandbox.py` is back at the committed
+  version, which passes `check`.
+- To unblock: raise the workspace limit in the Anthropic console (or use another key), and raise the OpenAI spend
+  cap for Codex. Then P3/P4/P5 from `demo/NEXT_LEVEL_PLAN.md` can resume.
+- Trial-harness lesson for next time: give the agent a way to write `submission/moves.jsonl` (Claude Code in
+  `--bare` mode needs `Edit(submission/**)`, not `Write(...)`, in its allowed tools).
+
 ## 2026-12-02, about 6 AM: sandbox passes check; real AI agents are playing it
 
 **Talha, when you wake up (8:30)**
