@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VerifyBench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:16px/1.5 -apple-system,Helvetica,Arial,sans-serif;max-width:1080px;margin:0 auto;padding:24px 16px;color:#172019;background:#f4f6f2}
+h1{font-size:2rem;margin:.2em 0} table{border-collapse:collapse;margin:12px 0} td,th{border:1px solid #c9d0c6;padding:6px 10px;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px} figure{margin:0} img{width:100%;border-radius:4px}
+figcaption{font-size:.85rem} .green{color:#1a7f37;font-weight:700} .amber{color:#b45309;font-weight:700} .red{color:#c62828;font-weight:700}
+</style></head><body>
+<h1>VerifyBench: did the step really happen?</h1>
+<p>Each frame is what the camera beside the nozzle sees at the bottom of a move. Half the moves are faulty. The truth
+comes from the simulation's physics, not from a person labelling frames: the move is replayed and the step counts as
+done only if the sandbox reports the pick, the dip into the tube's liquid or the ethanol, with no crash.</p>
+<h3>cli:sonnet</h3>
+<p>48 frames; 79% judged right (green when the step was done, amber or red when it was
+not); 0 of 30 faulty frames passed as green; 5.709 s per frame.</p>
+<table><tr><th></th><th>green</th><th>amber</th><th>red</th></tr>
+<tr><th>step done</th><td>8</td><td>9</td><td>1</td></tr>
+<tr><th>step not done</th><td>0</td><td>11</td><td>19</td></tr></table>
+<table><tr><th>Kind of frame</th><th>Judged right</th></tr><tr><td>pick_ok</td><td>6/6</td></tr><tr><td>pick_missed</td><td>6/6</td></tr><tr><td>dip_ok</td><td>1/6</td></tr><tr><td>dip_hover</td><td>6/6</td></tr><tr><td>dip_short</td><td>6/6</td></tr><tr><td>dip_beside</td><td>6/6</td></tr><tr><td>rinse_ok</td><td>1/6</td></tr><tr><td>rinse_skipped</td><td>6/6</td></tr></table><h3>rule</h3>
+<p>48 frames; 85% judged right (green when the step was done, amber or red when it was
+not); 2 of 30 faulty frames passed as green; 0.091 s per frame.</p>
+<table><tr><th></th><th>green</th><th>amber</th><th>red</th></tr>
+<tr><th>step done</th><td>13</td><td>5</td><td>0</td></tr>
+<tr><th>step not done</th><td>2</td><td>16</td><td>12</td></tr></table>
+<table><tr><th>Kind of frame</th><th>Judged right</th></tr><tr><td>pick_ok</td><td>6/6</td></tr><tr><td>pick_missed</td><td>6/6</td></tr><tr><td>dip_ok</td><td>1/6</td></tr><tr><td>dip_hover</td><td>6/6</td></tr><tr><td>dip_short</td><td>4/6</td></tr><tr><td>dip_beside</td><td>6/6</td></tr><tr><td>rinse_ok</td><td>6/6</td></tr><tr><td>rinse_skipped</td><td>6/6</td></tr></table>
+<h2>What each kind of frame looks like</h2><div class="grid"><figure><img src="verifybench_frames/seed01_pick_ok.png" alt="pin tip pushed into a colony"><figcaption><b>pin tip pushed into a colony</b><br>Truth: step done. Rule judge: <span class="green">green</span>, The pin tip is on a colony.</figcaption></figure><figure><img src="verifybench_frames/seed01_pick_missed.png" alt="pin tip pushed into bare agar, no colony"><figcaption><b>pin tip pushed into bare agar, no colony</b><br>Truth: step not done. Rule judge: <span class="red">red</span>, The pin tip is on agar, not on a colony.</figcaption></figure><figure><img src="verifybench_frames/seed01_dip_ok.png" alt="pin tip down in tube T1's liquid"><figcaption><b>pin tip down in tube T1's liquid</b><br>Truth: step done. Rule judge: <span class="amber">amber</span>, The pin is not in this frame, so the step cannot be judged.</figcaption></figure><figure><img src="verifybench_frames/seed01_dip_hover.png" alt="pin tip stopped 3 mm above tube T1's rim"><figcaption><b>pin tip stopped 3 mm above tube T1's rim</b><br>Truth: step not done. Rule judge: <span class="amber">amber</span>, The pin tip is over a tube opening but still visible, so it may not reach the liquid.</figcaption></figure><figure><img src="verifybench_frames/seed01_dip_short.png" alt="pin tip inside tube T1 but above the liquid"><figcaption><b>pin tip inside tube T1 but above the liquid</b><br>Truth: step not done. Rule judge: <span class="amber">amber</span>, The pin is not in this frame, so the step cannot be judged.</figcaption></figure><figure><img src="verifybench_frames/seed01_dip_beside.png" alt="pin lowered beside the tube, over the rack"><figcaption><b>pin lowered beside the tube, over the rack</b><br>Truth: step not done. Rule judge: <span class="amber">amber</span>, The pin is not in this frame, so the step cannot be judged.</figcaption></figure><figure><img src="verifybench_frames/seed01_rinse_ok.png" alt="pin tip down in the ethanol"><figcaption><b>pin tip down in the ethanol</b><br>Truth: step done. Rule judge: <span class="green">green</span>, The pin tip is in the ethanol box opening.</figcaption></figure><figure><img src="verifybench_frames/seed01_rinse_skipped.png" alt="pin over the agar dish instead of the ethanol"><figcaption><b>pin over the agar dish instead of the ethanol</b><br>Truth: step not done. Rule judge: <span class="red">red</span>, The pin is over agar, not in the ethanol.</figcaption></figure></div>
+<h2>What this does and does not show</h2>
+<p>The rule judge reads flat simulated colours, so its score is an upper bound for real camera images. Some faults
+cannot be seen from above at all: a tip that is inside the tube but stops above the liquid looks the same as one in
+the liquid, and only a touch sensor or the morning-after tube check can tell them apart. The vision-model judges
+are listed only when the benchmark could call the API.</p>
+</body></html>

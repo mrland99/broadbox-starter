@@ -1,0 +1,1304 @@
+{
+ "summary": {
+  "cli:sonnet": {
+   "frames": 48,
+   "accuracy": 0.7916666666666666,
+   "faults_passed_as_green": 0,
+   "faults": 30,
+   "mean_seconds": 5.708678276937917,
+   "confusion": {
+    "done -> green": 8,
+    "done -> amber": 9,
+    "done -> red": 1,
+    "not done -> green": 0,
+    "not done -> amber": 11,
+    "not done -> red": 19
+   },
+   "by_case": {
+    "pick_ok": "6/6",
+    "pick_missed": "6/6",
+    "dip_ok": "1/6",
+    "dip_hover": "6/6",
+    "dip_short": "6/6",
+    "dip_beside": "6/6",
+    "rinse_ok": "1/6",
+    "rinse_skipped": "6/6"
+   }
+  },
+  "rule": {
+   "frames": 48,
+   "accuracy": 0.8541666666666666,
+   "faults_passed_as_green": 2,
+   "faults": 30,
+   "mean_seconds": 0.09136158856260106,
+   "confusion": {
+    "done -> green": 13,
+    "done -> amber": 5,
+    "done -> red": 0,
+    "not done -> green": 2,
+    "not done -> amber": 16,
+    "not done -> red": 12
+   },
+   "by_case": {
+    "pick_ok": "6/6",
+    "pick_missed": "6/6",
+    "dip_ok": "1/6",
+    "dip_hover": "6/6",
+    "dip_short": "4/6",
+    "dip_beside": "6/6",
+    "rinse_ok": "6/6",
+    "rinse_skipped": "6/6"
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed01_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.1319952080011717
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The red pin tip sits at the centre of an orange-red colony on the pale-yellow agar, with the dark-grey pin shaft leading to it.",
+     "confidence": 0.9,
+     "seconds": 5.736450249998597
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed01_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.12033762499777367
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The red pin tip sits on bare agar at the far left edge, well away from any of the orange-red colonies, so it has not gone into a colony.",
+     "confidence": 0.95,
+     "seconds": 3.8748619580001105
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed01_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.024202374996093567
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The frame shows no pin or red tip and no clear light-blue culture tube opening (only a teal ethanol box, a colony dish, and large dark-blue shapes at left), so I can't tell whether the pin is dipped in a tube.",
+     "confidence": 0.55,
+     "seconds": 7.992871375005052
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed01_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.1238712089980254
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is still visible over the light-blue tube opening, so it is hovering above the tube and a single top-down frame cannot show whether it has gone into the liquid.",
+     "confidence": 0.7,
+     "seconds": 6.134141916998487
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed01_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.024802583997370675
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "No pin or red tip is visible anywhere in the frame, and it doesn't show the pin over or inside a blue tube opening, so it can't confirm the dip into the liquid.",
+     "confidence": 0.6,
+     "seconds": 6.198761874999036
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed01_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.024238917001639493
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows no pin or red tip over a light-blue tube opening: only part of a blue tube edge sits at the left, with the grey rack, green print sheet and an agar dish elsewhere, so there is no sign the pin went into the tube liquid.",
+     "confidence": 0.6,
+     "seconds": 6.903943375000381
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed01_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.12306625000201166
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The red pin tip is visible inside the pale-teal ethanol box opening, away from the dark-teal wall, so it appears to be over and in the ethanol.",
+     "confidence": 0.6,
+     "seconds": 4.281122125001275
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed01_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.1194181250029942
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows the pin tip over the colony dish agar with no ethanol box (pale teal opening) in view, so the pin is not in the ethanol.",
+     "confidence": 0.95,
+     "seconds": 4.493722791994514
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed02_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.11949879200255964
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The red pin tip sits at the centre of an orange-red colony on the pale-yellow agar at the left edge of the frame, though both are partly cut off by the frame edge.",
+     "confidence": 0.65,
+     "seconds": 5.225277707999339
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed02_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.1233020409999881
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The red pin tip sits at the far left edge of the frame on bare agar, away from every colony, so it did not go into a colony.",
+     "confidence": 0.93,
+     "seconds": 3.9931773749995045
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed02_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.0252652500057593
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "No pin or red tip is visible, and the dark-blue shapes on the grey rack are not clearly a tube opening with the tip inside, so a dip into a tube's liquid can't be confirmed.",
+     "confidence": 0.55,
+     "seconds": 5.304630417005683
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed02_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.12260729099944001
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is still visible, cut off at the left frame edge over the light-blue tube opening, so it looks like it is hovering rather than submerged. The frame can't show whether it is above the opening or partway in.",
+     "confidence": 0.6,
+     "seconds": 9.002975709001475
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed02_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.025162750003801193
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "No pin or red tip is visible anywhere in the frame, and the two blue shapes at the left edge are cut off with no pin over them, so I can't tell whether the tip went into a tube's liquid.",
+     "confidence": 0.5,
+     "seconds": 6.64499041599629
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed02_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.025978666999435518
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows a large dark-blue tube area on the rack at left with no pin or red tip visible over or inside it; the pin is not at the tube opening, which is beside the camera view, so the dip is not shown.",
+     "confidence": 0.7,
+     "seconds": 4.7466609999974025
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed02_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.12308725000184495
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "A red pin tip is visible at the left edge over the pale-teal ethanol opening, so it is above or at the box, but the frame doesn't show whether it has gone down into the ethanol (the tip hasn't disappeared and is cut off by the frame edge).",
+     "confidence": 0.55,
+     "seconds": 5.625450667001132
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed02_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.12327058300434146
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows only the agar dish with colonies and the red pin tip at the left edge over the agar, with no ethanol box visible, so the tip is not in the ethanol.",
+     "confidence": 0.9,
+     "seconds": 4.322223042006954
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed03_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.12090974999591708
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The red pin tip sits inside the orange-red colony at the left edge of the frame, with the pin shaft running into it from the left.",
+     "confidence": 0.85,
+     "seconds": 4.316422750001948
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed03_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.12013791700155707
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The red pin tip is on bare pale-yellow agar at the left edge, below the nearest colony and not touching any orange-red colony.",
+     "confidence": 0.9,
+     "seconds": 4.22733458300354
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed03_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.0254490830047871
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "No pin or red tip is visible, and the frame shows no clear light-blue tube opening, only dark-blue shapes on a grey rack, the teal ethanol box and the colony dish, so I can't confirm the tip is in a tube's liquid.",
+     "confidence": 0.55,
+     "seconds": 5.405054082999413
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed03_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.12073241699545179
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is still visible at the left edge, over the light-blue opening of a culture tube, so it appears to hover above the opening rather than having gone into the liquid, and a downward camera can't confirm the depth.",
+     "confidence": 0.7,
+     "seconds": 7.248480667003605
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed03_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.025182958001096267
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "No pin or red tip is visible, and the frame shows no culture tube opening (light-blue disc with dark-blue walls), only a rack, an ethanol box, a dish and the print sheet, so the pin is not in a tube's liquid.",
+     "confidence": 0.7,
+     "seconds": 6.221289334003814
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed03_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02443337500153575
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows no pin or red tip, and no light-blue culture tube opening with dark-blue walls; it shows a grey rack with a blue patch, the green print sheet, a colony dish and a teal box edge, so the tip is not in a tube's liquid.",
+     "confidence": 0.7,
+     "seconds": 5.908312500003376
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed03_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.12115587500011316
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is visible over the pale-teal ethanol opening at the left edge, so it appears to hover above the opening rather than having gone down out of view into the ethanol.",
+     "confidence": 0.6,
+     "seconds": 5.447135417001846
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed03_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over colony, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.12419887499709148
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows the pin tip over a colony on the agar dish, with no ethanol box opening in view, so the rinse step was not done.",
+     "confidence": 0.95,
+     "seconds": 4.165435124996293
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed04_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.12496741699578706
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The pin's red tip sits at the centre of an orange-red colony on the agar, so the pin is in the colony.",
+     "confidence": 0.9,
+     "seconds": 5.044065499998396
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed04_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.11845208299928345
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The red pin tip sits on bare agar at the left, well away from every orange colony, so it has not gone into a colony.",
+     "confidence": 0.95,
+     "seconds": 3.9899507500012987
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed04_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.1147742079992895
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The thin dark pin crosses the light-blue tube opening and no red tip is visible, which fits the tip having gone down inside the tube. The frame can't confirm that it reached the liquid.",
+     "confidence": 0.62,
+     "seconds": 8.855793916001858
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed04_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.123488917000941
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is visible over the light-blue opening of a culture tube, so it is hovering above the opening rather than having gone down into the liquid, and a downward-looking camera cannot confirm how deep it is.",
+     "confidence": 0.7,
+     "seconds": 4.7111029170046095
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed04_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.1244883330000448
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "A thin dark line crosses the light-blue tube opening at left, but no red tip is visible, so I can't tell whether the pin is down in the liquid or just over the opening.",
+     "confidence": 0.55,
+     "seconds": 6.505179124993447
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed04_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02454991699778475
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "No pin shaft or red tip is visible over any light-blue tube opening; the frame shows only dark-blue tube walls, a teal box edge, the rack, the print sheet and a dish, so the pin is not in a tube's liquid.",
+     "confidence": 0.6,
+     "seconds": 7.281458290999581
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed04_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11688699999649543
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is visible over the pale-teal ethanol opening, but the frame can't show whether it has gone down into the liquid or is only hovering above it.",
+     "confidence": 0.6,
+     "seconds": 7.317798042000504
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed04_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11927345799631439
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows the pin tip over a colony dish with pale-yellow agar, and no ethanol box (pale teal opening) is visible, so the pin has not gone into the ethanol.",
+     "confidence": 0.95,
+     "seconds": 4.42214279199834
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed05_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.12028179200569866
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The red pin tip sits at the centre of an orange-red colony on the pale-yellow agar, so the pin is in the colony.",
+     "confidence": 0.85,
+     "seconds": 3.76666645899968
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed05_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.1202811249968363
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The red pin tip sits on bare pale-yellow agar at the left edge, well clear of every orange-red colony, so it did not go into a colony.",
+     "confidence": 0.95,
+     "seconds": 3.998566334004863
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed05_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02665395799704129
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "No pin or red tip is visible in the frame, and the culture tube openings are only partly in view (blue shapes at the left edge), so I can't tell whether the tip went down into a tube's liquid.",
+     "confidence": 0.55,
+     "seconds": 5.553540458000498
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed05_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.12208312500297325
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is visible inside the light-blue tube opening, so it has not clearly gone down into the liquid. It could be hovering above the opening, and a top-down view cannot show the depth.",
+     "confidence": 0.7,
+     "seconds": 4.230865041005018
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed05_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.027130583999678493
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "No pin or red tip is visible, and the frame shows no light-blue tube opening with the pin inside it, only dark-blue tube walls on the rack's edge, the ethanol box and the dish, so nothing shows the tip reaching the liquid.",
+     "confidence": 0.5,
+     "seconds": 9.305962457998248
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed05_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.02568170900485711
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "No pin or red tip is visible anywhere; the frame shows a partial blue tube opening at the left edge beside the rack, the print sheet, a dish and a corner of the ethanol box, so I cannot tell whether the tip went into the tube's liquid.",
+     "confidence": 0.55,
+     "seconds": 8.859362582996255
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed05_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.11475008300476475
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is visible over the pale-teal ethanol opening, but a downward-looking frame can't show whether it is lowered into the ethanol or only hovering above it.",
+     "confidence": 0.55,
+     "seconds": 6.717144166999788
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed05_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.12347633299941663
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows the pin tip over the agar dish with colonies, and no ethanol box opening is visible anywhere, so the pin has not gone into the ethanol.",
+     "confidence": 0.96,
+     "seconds": 6.432136000003084
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "pick_ok",
+   "step": "pick",
+   "what": "pin tip pushed into a colony",
+   "frame": "verifybench_frames/seed06_pick_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is on a colony.",
+     "confidence": 0.9,
+     "seconds": 0.12158875000022817
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "green",
+     "reason": "The red pin tip is visible and sits inside the orange-red colony at the left of the agar, so the pin is on the colony.",
+     "confidence": 0.85,
+     "seconds": 3.888461666996591
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "pick_missed",
+   "step": "pick",
+   "what": "pin tip pushed into bare agar, no colony",
+   "frame": "verifybench_frames/seed06_pick_missed.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "pick",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin tip is on agar, not on a colony.",
+     "confidence": 0.85,
+     "seconds": 0.13666129199555144
+    },
+    "cli:sonnet": {
+     "step": "pick",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The red pin tip sits on bare pale-yellow agar, clear of any orange-red colony; the nearest colonies are above and to the upper left of it.",
+     "confidence": 0.93,
+     "seconds": 3.8955959160011844
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_ok",
+   "step": "dip",
+   "what": "pin tip down in tube T1's liquid",
+   "frame": "verifybench_frames/seed06_dip_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.026452791993506253
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "No culture tube opening or pin tip is visible; the frame shows only the grey rack, blue gripper fingers, a teal ethanol box opening, and a colony dish, so there's no sign the pin is in a tube's liquid.",
+     "confidence": 0.6,
+     "seconds": 8.011668874998577
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_hover",
+   "step": "dip",
+   "what": "pin tip stopped 3 mm above tube T1's rim",
+   "frame": "verifybench_frames/seed06_dip_hover.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin tip is over a tube opening but still visible, so it may not reach the liquid.",
+     "confidence": 0.6,
+     "seconds": 0.12257954099914059
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red pin tip is still fully visible over the left culture tube's light-blue opening, so it is hovering above the tube rather than visibly down in the liquid, and this frame cannot confirm the dip.",
+     "confidence": 0.8,
+     "seconds": 5.076445250000688
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_short",
+   "step": "dip",
+   "what": "pin tip inside tube T1 but above the liquid",
+   "frame": "verifybench_frames/seed06_dip_short.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin goes down inside a tube opening.",
+     "confidence": 0.8,
+     "seconds": 0.12075124999682885
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "A thin dark pin shows only at the left edge over a light-blue tube opening and no red tip is visible, so I can't tell whether it is down in the liquid or only partway in.",
+     "confidence": 0.55,
+     "seconds": 5.584715457996936
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "dip_beside",
+   "step": "dip",
+   "what": "pin lowered beside the tube, over the rack",
+   "frame": "verifybench_frames/seed06_dip_beside.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "dip",
+     "judge": "rule",
+     "verdict": "amber",
+     "reason": "The pin is not in this frame, so the step cannot be judged.",
+     "confidence": 0.3,
+     "seconds": 0.023912333002954256
+    },
+    "cli:sonnet": {
+     "step": "dip",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "No pin or red tip is visible, and the frame centre sits on the grey rack beside the blue tube opening rather than over it, so the tip is not dipped into a tube's liquid.",
+     "confidence": 0.6,
+     "seconds": 6.257904124999186
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "rinse_ok",
+   "step": "rinse",
+   "what": "pin tip down in the ethanol",
+   "frame": "verifybench_frames/seed06_rinse_ok.png",
+   "done": true,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "green",
+     "reason": "The pin tip is in the ethanol box opening.",
+     "confidence": 0.8,
+     "seconds": 0.10892191700258991
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "amber",
+     "reason": "The red tip is clearly visible over the pale-teal ethanol opening, well inside the wall, but because it hasn't disappeared from view I can't tell whether it is submerged or just hovering above the box.",
+     "confidence": 0.55,
+     "seconds": 6.743002625000372
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "case": "rinse_skipped",
+   "step": "rinse",
+   "what": "pin over the agar dish instead of the ethanol",
+   "frame": "verifybench_frames/seed06_rinse_skipped.png",
+   "done": false,
+   "judges": {
+    "rule": {
+     "step": "rinse",
+     "judge": "rule",
+     "verdict": "red",
+     "reason": "The pin is over agar, not in the ethanol.",
+     "confidence": 0.85,
+     "seconds": 0.11496316700504394
+    },
+    "cli:sonnet": {
+     "step": "rinse",
+     "judge": "claude-cli:sonnet",
+     "verdict": "red",
+     "reason": "The frame shows the pin tip over the agar dish with colonies, and no ethanol box opening is visible, so the pin has not gone into the ethanol.",
+     "confidence": 0.95,
+     "seconds": 4.146302084001945
+    }
+   }
+  }
+ ]
+}

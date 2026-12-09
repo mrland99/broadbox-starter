@@ -1,0 +1,1 @@
+{"events": [{"move": 3, "event": "the pin tip touched the agar", "nozzle_z": 39.96}], "crashed_in_move": 3, "final_position": [89.0, 36.91, 37.8], "photos": [{"move": 2, "nozzle": [89.0, 36.91, 149.8], "image": "lab/experiments/0004/photo_move02.png"}], "end_photo": "lab/experiments/0004/photo_end.png"}

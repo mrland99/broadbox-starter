@@ -1,0 +1,6 @@
+screens/*
+!screens/desktop-hero.png
+!screens/desktop-agent-view.png
+!screens/desktop-crash.png
+!screens/phone-hero.png
+!screens/desktop-scores.png

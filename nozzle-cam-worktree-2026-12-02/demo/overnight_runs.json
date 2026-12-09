@@ -1,0 +1,2523 @@
+[
+ {
+  "variant": "heights_given",
+  "config": "Claude Opus 5.5, low effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 180.9,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 16,
+    "travel_mm": 1207.6,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 1212.5,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 1626
+ },
+ {
+  "variant": "heights_given",
+  "config": "Claude Opus 5.5, maximum effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 12,
+    "travel_mm": 662.2,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 23,
+    "travel_mm": 1200.6,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 6,
+    "crashed": false,
+    "pure": true,
+    "moves": 26,
+    "travel_mm": 1173.8,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 28,
+    "travel_mm": 1156.4,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 29,
+    "travel_mm": 1151.7,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 29,
+    "travel_mm": 1169.2,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 29,
+    "travel_mm": 1133.7,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 19731
+ },
+ {
+  "variant": "heights_given",
+  "config": "Claude Sonnet 5.5, low effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 80.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 19,
+    "travel_mm": 1477.1,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 5,
+    "travel_mm": 232.2,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 5,
+    "travel_mm": 228.6,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1120.4,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 3,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1116.4,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1132.5,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1135.6,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 19,
+    "travel_mm": 1145.1,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 885
+ },
+ {
+  "variant": "heights_given",
+  "config": "Claude Sonnet 5.5, maximum effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 176.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 6,
+    "crashed": false,
+    "pure": true,
+    "moves": 22,
+    "travel_mm": 1547.0,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 1167.9,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 1168.3,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 31,
+    "travel_mm": 1376.7,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 6,
+    "crashed": true,
+    "pure": false,
+    "moves": 37,
+    "travel_mm": 1559.8,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 28,
+    "travel_mm": 1171.3,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 977.6,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 978.9,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 976.5,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 977.5,
+    "cost": 1
+   },
+   {
+    "n": 12,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 977.5,
+    "cost": 1
+   },
+   {
+    "n": 13,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 976.4,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 15956
+ },
+ {
+  "variant": "heights_given",
+  "config": "DeepSeek V4.1 Flash (OpenCode)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 119.8,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 134.3,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 16,
+    "travel_mm": 1063.5,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 5,
+    "travel_mm": 622.9,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 7,
+    "travel_mm": 682.2,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 32,
+    "travel_mm": 3388.6,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 37,
+    "travel_mm": 3021.9,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 13,
+    "travel_mm": 897.1,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 16,
+    "travel_mm": 1650.4,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 9,
+    "travel_mm": 461.0,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 10,
+    "travel_mm": 462.3,
+    "cost": 1
+   },
+   {
+    "n": 12,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 1082.6,
+    "cost": 1
+   },
+   {
+    "n": 13,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1080.0,
+    "cost": 1
+   },
+   {
+    "n": 14,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 17,
+    "travel_mm": 1079.9,
+    "cost": 1
+   },
+   {
+    "n": 15,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 19,
+    "travel_mm": 1011.3,
+    "cost": 1
+   },
+   {
+    "n": 16,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 23,
+    "travel_mm": 1021.1,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 12082
+ },
+ {
+  "variant": "heights_given",
+  "config": "GLM-5.3, maximum effort (OpenCode)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 10,
+    "travel_mm": 798.9,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 16,
+    "travel_mm": 1083.4,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 38,
+    "travel_mm": 574.0,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 1124.4,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 5127
+ },
+ {
+  "variant": "heights_given",
+  "config": "GPT-6 Astra, low effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 162.4,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 194.6,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 1003.4,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 173.8,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 1009.2,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1009.5,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 19,
+    "travel_mm": 1010.0,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 977.8,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 975.6,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 3781
+ },
+ {
+  "variant": "heights_given",
+  "config": "GPT-6 Astra, maximum effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 176.6,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 126.5,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 23,
+    "travel_mm": 979.1,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 169.3,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 23,
+    "travel_mm": 980.2,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 3,
+    "crashed": true,
+    "pure": false,
+    "moves": 25,
+    "travel_mm": 980.8,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 981.3,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 974.2,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 972.3,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 3,
+    "travel_mm": 180.5,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 971.6,
+    "cost": 1
+   },
+   {
+    "n": 12,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 27,
+    "travel_mm": 969.6,
+    "cost": 1
+   },
+   {
+    "n": 13,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 969.8,
+    "cost": 1
+   },
+   {
+    "n": 14,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 969.1,
+    "cost": 1
+   },
+   {
+    "n": 15,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 969.0,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 10104
+ },
+ {
+  "variant": "heights_given",
+  "config": "GPT-6.2 Astra, low effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 194.7,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 159.6,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 967.5,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 22,
+    "travel_mm": 972.8,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 973.2,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 976.5,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 26,
+    "travel_mm": 977.0,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 971.0,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 969.8,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 1616
+ },
+ {
+  "variant": "heights_given",
+  "config": "GPT-6.2 Astra, maximum effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 8,
+    "travel_mm": 375.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 9,
+    "travel_mm": 377.8,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 23,
+    "travel_mm": 1129.8,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 31,
+    "travel_mm": 1142.8,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 3,
+    "crashed": true,
+    "pure": false,
+    "moves": 22,
+    "travel_mm": 970.1,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 39,
+    "travel_mm": 1130.0,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 23,
+    "travel_mm": 969.2,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 4895
+ },
+ {
+  "variant": "heights_given",
+  "config": "GPT-6.2 Sol, maximum effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 80.8,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 117.3,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 184.8,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 977.1,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 40,
+    "travel_mm": 1137.6,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 40,
+    "travel_mm": 1122.8,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 969.7,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 4182
+ },
+ {
+  "variant": "heights_given",
+  "config": "Gemini 4 Carbon, low effort (Antigravity CLI)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 11,
+    "travel_mm": 647.2,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 4,
+    "travel_mm": 262.9,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 4,
+    "travel_mm": 243.0,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 11,
+    "travel_mm": 496.9,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 23,
+    "travel_mm": 648.2,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 14,
+    "travel_mm": 383.1,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 16,
+    "travel_mm": 1009.3,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 1012.3,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 18,
+    "travel_mm": 383.2,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 999.6,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 996.9,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 12536
+ },
+ {
+  "variant": "heights_given",
+  "config": "Gemini 4 Neon, low effort (Antigravity CLI)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 165.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 120.5,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 21,
+    "travel_mm": 1017.5,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 1018.7,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 991.7,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 996.6,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 4606
+ },
+ {
+  "variant": "heights_given",
+  "config": "Gemini 4 Neon, maximum effort (Antigravity CLI)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 14,
+    "travel_mm": 662.9,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 12,
+    "travel_mm": 515.2,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 40,
+    "travel_mm": 1951.9,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 23,
+    "travel_mm": 1178.1,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 1179.1,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 971.2,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 22783
+ },
+ {
+  "variant": "heights_given",
+  "config": "gpt-oss-120b (OpenCode)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 120.1,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 1408
+ },
+ {
+  "variant": "image_only",
+  "config": "Claude Opus 5.5, low effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 1172.4,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 1169.3,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 16,
+    "travel_mm": 1170.9,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 16,
+    "travel_mm": 1114.9,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 1454
+ },
+ {
+  "variant": "image_only",
+  "config": "Claude Opus 5.5, maximum effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 10.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 1188.9,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 23,
+    "travel_mm": 1133.6,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 1143.9,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 36,
+    "travel_mm": 1122.3,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 35,
+    "travel_mm": 1131.9,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 33,
+    "travel_mm": 1113.7,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 34,
+    "travel_mm": 1118.1,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 40,
+    "travel_mm": 971.3,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 34,
+    "travel_mm": 1130.6,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 6,
+    "crashed": false,
+    "pure": true,
+    "moves": 38,
+    "travel_mm": 1133.1,
+    "cost": 1
+   },
+   {
+    "n": 12,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 33,
+    "travel_mm": 1105.1,
+    "cost": 1
+   },
+   {
+    "n": 13,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 33,
+    "travel_mm": 1104.4,
+    "cost": 1
+   },
+   {
+    "n": 14,
+    "steps": 6,
+    "crashed": false,
+    "pure": true,
+    "moves": 33,
+    "travel_mm": 1155.5,
+    "cost": 1
+   },
+   {
+    "n": 15,
+    "steps": 6,
+    "crashed": false,
+    "pure": true,
+    "moves": 26,
+    "travel_mm": 1155.1,
+    "cost": 1
+   },
+   {
+    "n": 16,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 37,
+    "travel_mm": 1170.1,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 32695
+ },
+ {
+  "variant": "image_only",
+  "config": "Claude Sonnet 5.5, low effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 19,
+    "travel_mm": 1573.9,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 249.0,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 19,
+    "travel_mm": 1295.8,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 19,
+    "travel_mm": 1361.5,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 691
+ },
+ {
+  "variant": "image_only",
+  "config": "Claude Sonnet 5.5, maximum effort (Claude Code)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 13,
+    "travel_mm": 807.7,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 22,
+    "travel_mm": 1001.0,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 1008.7,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 992.8,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 988.1,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 983.5,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 980.5,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 14749
+ },
+ {
+  "variant": "image_only",
+  "config": "DeepSeek V4.1 Flash (OpenCode)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 8,
+    "travel_mm": 894.0,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 8,
+    "travel_mm": 803.0,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 1203.0,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1221.3,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 19,
+    "travel_mm": 1222.4,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 1226.9,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 1109.5,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 1076.4,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 1057.6,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 1053.9,
+    "cost": 1
+   },
+   {
+    "n": 12,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 1049.7,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 4835
+ },
+ {
+  "variant": "image_only",
+  "config": "GLM-5.3, maximum effort (OpenCode)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 25,
+    "travel_mm": 1077.3,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 1078.3,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 1064.8,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 3009
+ },
+ {
+  "variant": "image_only",
+  "config": "GPT-6 Astra, low effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 1,
+    "crashed": false,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 193.9,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 996.2,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 22,
+    "travel_mm": 997.0,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 22,
+    "travel_mm": 1002.9,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 986.9,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 3288
+ },
+ {
+  "variant": "image_only",
+  "config": "GPT-6 Astra, maximum effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 26,
+    "travel_mm": 981.4,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 188.8,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 24,
+    "travel_mm": 981.2,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 3,
+    "crashed": true,
+    "pure": false,
+    "moves": 26,
+    "travel_mm": 981.8,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 28,
+    "travel_mm": 983.2,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 28,
+    "travel_mm": 977.4,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 40,
+    "travel_mm": 977.3,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 25,
+    "travel_mm": 976.0,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 9463
+ },
+ {
+  "variant": "image_only",
+  "config": "GPT-6.2 Astra, low effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 972.9,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 2,
+    "travel_mm": 172.9,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 19,
+    "travel_mm": 983.9,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 3,
+    "crashed": true,
+    "pure": false,
+    "moves": 23,
+    "travel_mm": 984.3,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 984.6,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 24,
+    "travel_mm": 976.4,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 1613
+ },
+ {
+  "variant": "image_only",
+  "config": "GPT-6.2 Astra, maximum effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 976.6,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 40,
+    "travel_mm": 971.8,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 40,
+    "travel_mm": 1130.8,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 969.7,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 3906
+ },
+ {
+  "variant": "image_only",
+  "config": "GPT-6.2 Sol, low effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 14,
+    "travel_mm": 1004.3,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 15,
+    "travel_mm": 1042.5,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 18,
+    "travel_mm": 1044.9,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 17,
+    "travel_mm": 1069.3,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 18,
+    "travel_mm": 1083.5,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 1020.2,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 1007.9,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 19,
+    "travel_mm": 997.8,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 996.2,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 5,
+    "crashed": true,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 992.1,
+    "cost": 1
+   },
+   {
+    "n": 12,
+    "steps": 5,
+    "crashed": true,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 992.2,
+    "cost": 1
+   },
+   {
+    "n": 13,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 18,
+    "travel_mm": 992.2,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 2482
+ },
+ {
+  "variant": "image_only",
+  "config": "GPT-6.2 Sol, maximum effort (Codex)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 976.4,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 21,
+    "travel_mm": 970.5,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 40,
+    "travel_mm": 971.7,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 21,
+    "travel_mm": 969.8,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 21,
+    "travel_mm": 970.2,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 4825
+ },
+ {
+  "variant": "image_only",
+  "config": "Gemini 4 Carbon, low effort (Antigravity CLI)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 180.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 1145.3,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 1218.0,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 19,
+    "travel_mm": 1049.0,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 23,
+    "travel_mm": 1051.7,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 23,
+    "travel_mm": 1038.8,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 28546
+ },
+ {
+  "variant": "image_only",
+  "config": "Gemini 4 Neon, low effort (Antigravity CLI)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 1,
+    "crashed": true,
+    "pure": false,
+    "moves": 18,
+    "travel_mm": 1045.2,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 3,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 1045.8,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 1049.7,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 5,
+    "crashed": true,
+    "pure": true,
+    "moves": 22,
+    "travel_mm": 1049.9,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 23,
+    "travel_mm": 1056.7,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 1029.4,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 7955
+ },
+ {
+  "variant": "image_only",
+  "config": "Gemini 4 Neon, maximum effort (Antigravity CLI)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 0.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 1410.7,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 28,
+    "travel_mm": 924.2,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 26,
+    "travel_mm": 1134.5,
+    "cost": 1
+   },
+   {
+    "n": 5,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 1163.1,
+    "cost": 1
+   },
+   {
+    "n": 6,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 27,
+    "travel_mm": 1134.3,
+    "cost": 1
+   },
+   {
+    "n": 7,
+    "steps": 3,
+    "crashed": true,
+    "pure": false,
+    "moves": 27,
+    "travel_mm": 1133.9,
+    "cost": 1
+   },
+   {
+    "n": 8,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 27,
+    "travel_mm": 1133.4,
+    "cost": 1
+   },
+   {
+    "n": 9,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 1133.8,
+    "cost": 1
+   },
+   {
+    "n": 10,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 27,
+    "travel_mm": 1125.5,
+    "cost": 1
+   },
+   {
+    "n": 11,
+    "steps": 6,
+    "crashed": true,
+    "pure": true,
+    "moves": 27,
+    "travel_mm": 1125.6,
+    "cost": 1
+   },
+   {
+    "n": 12,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 967.7,
+    "cost": 1
+   },
+   {
+    "n": 13,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 968.0,
+    "cost": 1
+   },
+   {
+    "n": 14,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 967.0,
+    "cost": 1
+   },
+   {
+    "n": 15,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 967.2,
+    "cost": 1
+   },
+   {
+    "n": 16,
+    "steps": 2,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 967.4,
+    "cost": 1
+   },
+   {
+    "n": 17,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 967.5,
+    "cost": 1
+   },
+   {
+    "n": 18,
+    "steps": 0,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 967.0,
+    "cost": 1
+   },
+   {
+    "n": 19,
+    "steps": 4,
+    "crashed": true,
+    "pure": false,
+    "moves": 20,
+    "travel_mm": 967.3,
+    "cost": 1
+   },
+   {
+    "n": 20,
+    "steps": 7,
+    "crashed": false,
+    "pure": true,
+    "moves": 20,
+    "travel_mm": 967.4,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 43179
+ },
+ {
+  "variant": "image_only",
+  "config": "gpt-oss-120b (OpenCode)",
+  "experiments": [
+   {
+    "n": 1,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 80.0,
+    "cost": 1
+   },
+   {
+    "n": 2,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 140.0,
+    "cost": 1
+   },
+   {
+    "n": 3,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 142.5,
+    "cost": 1
+   },
+   {
+    "n": 4,
+    "steps": 0,
+    "crashed": false,
+    "pure": false,
+    "moves": 1,
+    "travel_mm": 130.0,
+    "cost": 1
+   }
+  ],
+  "notebook_chars": 1144
+ }
+]

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E. Colinator pitch</title>
+<meta name="description" content="E. Colinator at the BroadBox Science Hackathon: an AI agent calibrates a 3D-printer colony picker, in simulation and on the real printer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pei: #2c3530;        /* the printer's steel sheet, as drawn in our simulator */
+  --pei-line: #46524b;
+  --agar: #f1db8b;
+  --colony: #c2453d;
+  --prusa: #ee6a24;      /* the printer's frame orange */
+  --tube: #8cc1f2;
+  --ink: #18201c;
+  --muted: #5b6760;
+  --rule: #d9dfdb;
+  --grid: #eef1ef;
+  --paper: #ffffff;
+  --data: #1757ac;       /* the same blue as the overnight map's 7-step cells */
+  --w: 1600px; --h: 900px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #101412; }
+body { font-family: "Archivo", Arial, sans-serif; color: var(--ink); font-variation-settings: "wdth" 100;
+       -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+/* ---------- stage: a 1600 x 900 canvas scaled to the window ---------- */
+.stage { position: fixed; inset: 0; display: grid; place-items: center; }
+.deck { width: var(--w); height: var(--h); position: relative; transform-origin: center center; }
+.slide { position: absolute; inset: 0; background: var(--paper); padding: 72px 88px 84px; display: none;
+         overflow: hidden; }
+.slide.on { display: block; }
+.slide.paper { background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px; background-position: -1px -1px; }
+.slide.dark { background: var(--pei); color: #f4f6f4;
+  background-image: linear-gradient(var(--pei-line) 1px, transparent 1px), linear-gradient(90deg, var(--pei-line) 1px, transparent 1px);
+  background-size: 80px 80px; background-position: -1px -1px; }
+
+/* ---------- type ---------- */
+h1, h2 { font-variation-settings: "wdth" 72; font-weight: 760; letter-spacing: -0.01em; margin: 0; line-height: 1.02; }
+h1 { font-size: 78px; max-width: 15ch; }
+h2 { font-size: 56px; max-width: 26ch; }
+.lede { font-size: 27px; line-height: 1.42; color: var(--muted); max-width: 52ch; margin: 22px 0 0; }
+.dark .lede { color: #c9d2cc; }
+p, li { font-size: 23px; line-height: 1.45; }
+.small { font-size: 19px; line-height: 1.45; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+strong { font-weight: 680; }
+figure { margin: 0; }
+figcaption { font-size: 18px; line-height: 1.4; color: var(--muted); margin-top: 10px; }
+img { display: block; max-width: 100%; }
+.fixh img { width: 100%; object-fit: cover; }
+.frame { background: #fff; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+
+/* ---------- slide chrome: who we are and where we are ---------- */
+.foot { position: absolute; left: 88px; right: 88px; bottom: 30px; display: flex; justify-content: space-between;
+        font-size: 16px; color: var(--muted); }
+.dark .foot { color: #9fb0a6; }
+.foot .pos { font-variant-numeric: tabular-nums; }
+
+/* ---------- layouts ---------- */
+.cols { display: grid; gap: 56px; align-items: start; }
+.c-46 { grid-template-columns: 4fr 6fr; }
+.c-55 { grid-template-columns: 1fr 1fr; }
+.c-64 { grid-template-columns: 6fr 4fr; }
+.mt-l { margin-top: 44px; } .mt-m { margin-top: 28px; } .mt-s { margin-top: 14px; }
+
+/* title slide */
+.title-grid { display: grid; grid-template-columns: 1fr 640px; gap: 40px; height: 100%; align-items: center; }
+.team { margin-top: 32px; font-size: 24px; line-height: 1.5; color: #c9d2cc; }
+.team b { color: #fff; font-weight: 640; }
+#route path.trail { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 4.2s ease-in-out .5s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+#route .stop { opacity: 0; animation: pop .3s ease-out forwards; }
+@keyframes pop { to { opacity: 1; } }
+
+/* facts list used on the sandbox slide */
+.facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.facts li { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 210px 1fr; gap: 18px; }
+.facts li span:first-child { color: var(--muted); }
+
+table.versions { border-collapse: collapse; width: 100%; font-size: 20px; line-height: 1.4; }
+table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); }
+table.versions th { font-weight: 640; color: var(--muted); font-size: 18px; }
+
+/* the seven steps: a true sequence, so it is numbered */
+.steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 34px 0 0; padding: 0; list-style: none; }
+.steps li { border-top: 4px solid var(--data); padding-top: 12px; font-size: 20px; line-height: 1.3; }
+.steps li b { display: block; font-variation-settings: "wdth" 72; font-size: 30px; color: var(--data); margin-bottom: 4px; }
+
+/* result callouts */
+.callouts { display: grid; gap: 22px; }
+.callout { border-left: 4px solid var(--prusa); padding: 4px 0 4px 20px; }
+.callout .big { font-variation-settings: "wdth" 70; font-weight: 760; font-size: 56px; line-height: 1; }
+.callout .what { font-size: 20px; line-height: 1.4; color: var(--muted); margin-top: 6px; max-width: 30ch; }
+.dark .callout .what { color: #c9d2cc; }
+
+/* chart */
+#scores { width: 100%; height: auto; overflow: visible; }
+#scores text { font-family: inherit; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 17px; padding: 8px 12px;
+       border-radius: 4px; white-space: nowrap; opacity: 0; transition: opacity .12s; z-index: 5; }
+
+/* navigation buttons (also keyboard and swipe) */
+.nav { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; z-index: 10; opacity: 0; transition: opacity .25s; }
+.nav.show, .nav:focus-within { opacity: 1; }
+.nav button { font: 600 15px "Archivo", Arial, sans-serif; color: #e8ece9; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.22); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+.nav button:hover { background: rgba(255,255,255,.16); }
+.nav button:focus-visible, a:focus-visible { outline: 3px solid var(--prusa); outline-offset: 2px; }
+a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  #route path.trail { animation: none; stroke-dashoffset: 0; }
+  #route .stop { animation: none; opacity: 1; }
+}
+
+/* ---------- print: one slide per page, 16 x 9 in ---------- */
+@media print {
+  @page { size: 16in 9in; margin: 0; }
+  html, body { background: #fff; overflow: visible; height: auto; }
+  .stage { position: static; display: block; }
+  .deck { transform: none !important; width: 16in; height: auto; }
+  .slide { display: block !important; position: relative; width: 16in; height: 9in; page-break-after: always; break-after: page;
+           zoom: 0.96; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nav, .tip { display: none !important; }
+  #route path.trail { animation: none; stroke-dashoffset: 0; } #route .stop { animation: none; opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 ─ title -->
+<section class="slide dark" aria-label="Title">
+  <div class="title-grid">
+    <div>
+      <h1>Teaching an AI agent to pick bacterial colonies with a 3D printer</h1>
+      <p class="lede">A hobby printer, a steel pin and a camera can do the job of a laboratory colony picker, once the robot knows where everything is to the millimetre. We built a sandbox where AI agents have to work that out by experiment, then ran one on the real printer.</p>
+      <p class="team"><b>Team E. Colinator:</b> Max, Meril and Talha<br>BroadBox Science Hackathon, Broad Institute, December 1 and 2, 2026</p>
+    </div>
+    <svg id="route" viewBox="0 0 640 560" role="img" aria-label="Drawing of the printer deck: an agar dish with colonies, two culture tubes, an ethanol box, and the seven-stop route the nozzle must travel">
+      <rect x="0" y="0" width="640" height="560" rx="10" fill="#26302b" stroke="#53615a"/>
+      <g stroke="#3f4b45" stroke-width="1">
+        <path d="M0 140H640M0 280H640M0 420H640M160 0V560M320 0V560M480 0V560"/>
+      </g>
+      <!-- rack with tubes T1 and T2 -->
+      <rect x="110" y="48" width="200" height="88" rx="6" fill="#a7b1ad"/>
+      <circle cx="165" cy="92" r="27" fill="var(--tube)" stroke="#2f6fb6" stroke-width="3"/>
+      <circle cx="255" cy="92" r="27" fill="var(--tube)" stroke="#2f6fb6" stroke-width="3"/>
+      <text x="165" y="99" text-anchor="middle" font-size="19" font-weight="700" fill="#173b66">T1</text>
+      <text x="255" y="99" text-anchor="middle" font-size="19" font-weight="700" fill="#173b66">T2</text>
+      <!-- ethanol box -->
+      <rect x="380" y="44" width="150" height="96" rx="4" fill="#7fd6c8" stroke="#2f8f80" stroke-width="3"/>
+      <text x="455" y="64" text-anchor="middle" font-size="17" fill="#17564c">ethanol</text>
+      <!-- agar dish and colonies -->
+      <circle cx="250" cy="370" r="140" fill="var(--agar)" stroke="#c9ad57" stroke-width="5"/>
+      <g fill="var(--colony)">
+        <circle cx="205" cy="318" r="7"/><circle cx="290" cy="300" r="6"/><circle cx="235" cy="410" r="8"/>
+        <circle cx="318" cy="380" r="6"/><circle cx="180" cy="372" r="5"/><circle cx="268" cy="448" r="6"/>
+        <circle cx="300" cy="430" r="5"/><circle cx="215" cy="455" r="5"/><circle cx="330" cy="335" r="5"/>
+      </g>
+      <!-- start position -->
+      <circle cx="580" cy="370" r="13" fill="var(--prusa)"/>
+      <text x="580" y="408" text-anchor="middle" font-size="17" fill="#c9d2cc">start</text>
+      <!-- the route: pick, T1, ethanol, another colony, T2, ethanol, home -->
+      <path class="trail" d="M580 370 L205 318 L165 92 L440 92 L235 410 L255 92 L505 120 L580 370" fill="none"
+            stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <g font-size="15" font-weight="700" text-anchor="middle">
+        <g class="stop" style="animation-delay:.9s"><circle cx="205" cy="318" r="14" fill="#fff"/><text x="205" y="323" fill="var(--ink)">1</text></g>
+        <g class="stop" style="animation-delay:1.5s"><circle cx="165" cy="92" r="14" fill="#fff"/><text x="165" y="97" fill="var(--ink)">2</text></g>
+        <g class="stop" style="animation-delay:2.1s"><circle cx="440" cy="92" r="14" fill="#fff"/><text x="440" y="97" fill="var(--ink)">3</text></g>
+        <g class="stop" style="animation-delay:2.8s"><circle cx="235" cy="410" r="14" fill="#fff"/><text x="235" y="415" fill="var(--ink)">4</text></g>
+        <g class="stop" style="animation-delay:3.4s"><circle cx="255" cy="92" r="14" fill="#fff"/><text x="255" y="97" fill="var(--ink)">5</text></g>
+        <g class="stop" style="animation-delay:3.9s"><circle cx="505" cy="120" r="14" fill="#fff"/><text x="505" y="125" fill="var(--ink)">6</text></g>
+        <g class="stop" style="animation-delay:4.5s"><circle cx="580" cy="370" r="14" fill="#fff"/><text x="580" y="375" fill="var(--ink)">7</text></g>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>E. Colinator</span><span class="pos"></span></div>
+</section>
+
+<!-- 2 ─ why it matters -->
+<section class="slide paper" aria-label="Why it matters">
+  <div class="cols c-46">
+    <div>
+      <h2>A few-hundred-dollar printer can pick colonies, if it can calibrate itself</h2>
+      <p class="lede">Colony pickers are dedicated instruments that cost tens of thousands of dollars. A Prusa printer with a pin and a camera moves just as precisely, but only if it knows where the agar, each colony and each tube opening really are.</p>
+      <div class="callouts mt-l">
+        <div class="callout"><div class="big">1 mm</div><div class="what">An error this small misses the colony, contaminates a tube, or drives the pin into the hardware.</div></div>
+      </div>
+      <p class="mt-m">So before an autonomous lab agent can do any experiment, it has to calibrate first and then act. We test exactly that.</p>
+    </div>
+    <figure>
+      <div class="frame"><img src="assets/real_rig_two_views.jpg" alt="Our Prusa i3 MK3S colony picker: an agar dish, two culture tubes in yellow printed holders, and an ethanol box on the print sheet"></div>
+      <figcaption>Our rig: a Prusa i3 MK3S with a steel pin below the nozzle, an agar dish, two culture tubes and an ethanol box.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Why it matters</span><span class="pos"></span></div>
+</section>
+
+<!-- 3 ─ the sandbox -->
+<section class="slide paper" aria-label="The sandbox">
+  <h2>Our sandbox hides the deck, so the agent has to find it by experiment</h2>
+  <div class="cols c-55 mt-m">
+    <div>
+      <ul class="facts">
+        <li><span>The world</span><span>A simulation of our picker. Camera pose, dish, tubes, box, agar and liquid levels change with every seed.</span></li>
+        <li><span>One experiment</span><span>Up to 40 nozzle moves, replayed until they finish or the pin hits something.</span></li>
+        <li><span>What comes back</span><span>What the pin touched or picked on the way, where it stopped, and what the camera sees there.</span></li>
+        <li><span>What it is not told</span><span>What counts as a crash, or how deep a pick must go. It works that out from the reports.</span></li>
+        <li><span>Budget</span><span class="num">20 experiments, then it hands in one protocol of up to 200 moves.</span></li>
+      </ul>
+    </div>
+    <div>
+      <figure><div class="frame"><img src="assets/sandbox_two_versions.png" alt="What the agent sees in each version: for heights given, labware boxes in millimetres and colony positions in camera pixels; for image only, a top and a side picture"></div></figure>
+      <table class="versions mt-m">
+        <tr><th style="width:24%">Version</th><th>Given in millimetres</th><th>Seen only in pictures</th></tr>
+        <tr><td><strong>Heights given</strong></td><td>Labware boxes and heights, grid, pin length</td><td>Colonies, in camera pixels. The agar sits above the sheet, so parallax moves them a few mm.</td></tr>
+        <tr><td><strong>Image only</strong></td><td>Grid and pin length</td><td>Everything else, from a top and a side picture with one unknown scale.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Day 1: the sandbox</span><span class="pos"></span></div>
+</section>
+
+<!-- 4 ─ success and scoring -->
+<section class="slide paper" aria-label="What counts as success">
+  <div class="cols c-55">
+    <div>
+      <h2>A protocol counts only if it finishes all seven steps without a crash</h2>
+      <p class="lede">The score is how far the nozzle travels, so shorter is better. A protocol that crashes or skips a step fails outright. Shortcuts fail too: mapping the photo with the flat grid misses colonies through parallax, and guessing a typical layout misses colonies and tube openings.</p>
+    </div>
+    <figure>
+      <div class="frame"><img src="assets/sim_successful_protocol.gif" alt="Animation of a successful agent protocol in the simulator, top view and side view, move by move"></div>
+      <figcaption>A successful agent protocol, replayed move by move in our simulator.</figcaption>
+    </figure>
+  </div>
+  <ol class="steps" aria-label="The seven protocol steps">
+    <li><b>1</b>Pick a colony</li>
+    <li><b>2</b>Dip it into tube T1</li>
+    <li><b>3</b>Rinse the pin in ethanol</li>
+    <li><b>4</b>Pick a different colony</li>
+    <li><b>5</b>Dip it into tube T2</li>
+    <li><b>6</b>Rinse again</li>
+    <li><b>7</b>Return to start</li>
+  </ol>
+  <div class="foot"><span>Day 1: scoring</span><span class="pos"></span></div>
+</section>
+
+<!-- 5 ─ overnight scores -->
+<section class="slide paper" aria-label="Overnight results">
+  <h2>Overnight, agents from six AI developers all handed in working protocols</h2>
+  <div class="cols c-64 mt-m">
+    <div style="position:relative">
+      <svg id="scores" viewBox="0 0 900 470" role="img" aria-label="Dot plot of nozzle travel for every overnight run, by sandbox version"></svg>
+      <div class="tip" id="tip"></div>
+      <p class="small">Each dot is one agent setup playing one version once, on BroadBox's machines, with no access to our hidden files. Hover a dot for its setup.</p>
+    </div>
+    <div class="callouts">
+      <div class="callout"><div class="big num">31 of 33</div><div class="what">overnight runs handed in a protocol that beat random answers. The two that did not were both gpt-oss-120b.</div></div>
+      <div class="callout"><div class="big num">967 mm</div><div class="what">shortest route, by Gemini 4 Neon at maximum effort on image only. Most runs landed between 967 and 1,000 mm.</div></div>
+      <div class="callout"><div class="big num">1,362 mm</div><div class="what">longest working route, by Claude Sonnet 5.5 at low effort. Low effort cost the Claude models the most.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Overnight BroadBox results, December 2, 10:38 AM update</span><span class="pos"></span></div>
+</section>
+
+<!-- 6 ─ how they learned -->
+<section class="slide paper" aria-label="How agents learned">
+  <h2>The shortest routes came from agents that kept probing after their first working protocol</h2>
+  <div class="cols c-64 mt-m" style="grid-template-columns: 1020px 1fr; gap:36px">
+    <figure>
+      <div class="frame" style="padding:10px"><img src="assets/overnight_steps_map.png" alt="Experiment-by-experiment map of 31 overnight runs: each cell is shaded by how many of the seven steps that experiment reached, with a cross where it crashed"></div>
+      <figcaption>One row per run, one cell per experiment. Darker cells got further through the seven steps; a cross marks a crash.</figcaption>
+    </figure>
+    <div>
+      <p>Agents learned the deck by crashing early, then switching to full protocols.</p>
+      <p class="mt-s">Gemini 4 Neon used all 20 experiments, crashing in 15, for the best route of the night. GPT-6 Astra used 15 to reach 969 mm.</p>
+      <p class="mt-s">Many of those late experiments failed, which suggests the agents were testing the edges of the deck for a shorter path rather than repeating what worked.</p>
+      <p class="small mt-s">In all, 116 of 256 experiments crashed (45%).</p>
+    </div>
+  </div>
+  <div class="foot"><span>Overnight BroadBox results</span><span class="pos"></span></div>
+</section>
+
+<!-- 7 ─ real world: what the agent sees and decides -->
+<section class="slide paper" aria-label="Real-world test">
+  <h2>On the real printer, the agent works from two phone photos</h2>
+  <p class="lede" style="max-width:70ch">As in the image-only version, it gets a top view and a side view. It chooses which colony to pick, then works out how far the camera is tilted, because neither photo is square on.</p>
+  <div class="cols mt-m" style="grid-template-columns: 1fr 1fr; gap: 32px">
+    <figure>
+      <div class="frame"><img src="assets/agent_colony_choice.jpg" alt="The agent's pick plan on a photo of the real plate: candidate colonies circled, the chosen colony marked, with the printer coordinates of the pick"></div>
+      <figcaption>Step one: choose the colony and plan the scoop, in printer coordinates.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="assets/agent_camera_offset.jpg" alt="The agent's grid overlay on a close photo of the two culture tubes, used to correct for the camera's angle"></div>
+      <figcaption>Step two: fit a grid to the photo to correct for the camera's angle before aiming at the tubes.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Day 2: the real colony picker</span><span class="pos"></span></div>
+</section>
+
+<!-- 8 ─ extra calibration and the agent in action -->
+<section class="slide paper" aria-label="Extra calibration">
+  <div class="cols" style="grid-template-columns: 1fr 330px; gap: 56px">
+    <div>
+      <h2>Real agar sits above the sheet, so the agent pokes three dimples to calibrate</h2>
+      <p class="lede">With photos alone, real picks were still off by a few millimetres, from the camera angle and the raised agar. So the agent presses three small dimples around its target, photographs them, and maps pixels to millimetres before it picks.</p>
+      <figure class="mt-m">
+        <div class="frame" style="padding:10px 18px"><img style="height:300px; width:auto; margin:auto" src="assets/dimple_calibration.png" alt="Left: three dimples around the target colony, in camera pixels. Right: the same dimples in millimetres, giving the pick position 131.0, 92.0 mm"></div>
+      </figure>
+    </div>
+    <figure>
+      <div class="frame"><img style="height:600px; width:100%; object-fit:cover" src="assets/agent_in_action.gif" alt="Video of the real Prusa printer running the agent's protocol: picking from the plate, dipping into the tubes and rinsing"></div>
+      <figcaption>The agent's protocol running on the real printer.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Day 2: the real colony picker</span><span class="pos"></span></div>
+</section>
+
+<!-- 9 ─ the result -->
+<section class="slide paper" aria-label="Result">
+  <div class="cols c-46" style="align-items:center; height:100%">
+    <div>
+      <h2>The agent's protocol ran, and the bacteria it picked grew overnight</h2>
+      <p class="lede">We cultured both tubes overnight, then spun them down. This is one real run, so it shows the agent can do it, not how often it succeeds.</p>
+    </div>
+    <figure>
+      <div class="frame"><img src="assets/cultured_tubes.jpg" alt="Two culture tubes after overnight growth and centrifugation, held up to the light"></div>
+      <figcaption>Tubes after overnight culture and centrifugation.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Day 2: the real colony picker</span><span class="pos"></span></div>
+</section>
+
+<!-- 10 ─ the camera on the nozzle -->
+<section class="slide paper" aria-label="Camera on the nozzle">
+  <h2>Next, the agent drives its own camera, mounted on the nozzle</h2>
+  <p class="lede" style="max-width:72ch">With no fixed camera, the agent moves the nozzle to look, and each photo costs budget. We built this as a second sandbox version, and connected a live camera on the real printer.</p>
+  <div class="cols mt-m fixh" style="grid-template-columns: 1.05fr 1fr 0.72fr; gap: 28px">
+    <figure>
+      <div class="frame"><img style="height:250px" src="assets/nozzle_camera_mount.jpg" alt="The camera mounted beside the nozzle on the real Prusa printer, from two angles"></div>
+      <figcaption>The camera beside the nozzle.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img style="height:250px" src="assets/live_nozzle_camera.gif" alt="Live feed from the nozzle camera as it moves over the tube holders and the ethanol box"></div>
+      <figcaption>What the live camera sees as the nozzle moves.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img style="height:250px" src="assets/agent_nozzle_camera_view.gif" alt="The photos Claude Sonnet 5.5 took with the simulated nozzle camera during a scored run"></div>
+      <figcaption>The photos an agent took in simulation.</figcaption>
+    </figure>
+  </div>
+  <div class="cols mt-s" style="grid-template-columns: repeat(3, 1fr); gap: 28px">
+    <div class="callout"><div class="big num" style="font-size:48px">2 of 2</div><div class="what">scored Claude Sonnet 5.5 runs: a working protocol that survives small rig errors.</div></div>
+    <div class="callout"><div class="big num" style="font-size:48px">0 of 20</div><div class="what">decks solved by shortcuts that skip calibration.</div></div>
+    <div class="callout"><div class="big num" style="font-size:48px">0 of 30</div><div class="what">faulty steps passed by our vision step checker.</div></div>
+  </div>
+  <div class="foot"><span>Day 2: the camera on the nozzle</span><span class="pos"></span></div>
+</section>
+
+<!-- 11 ─ what it shows -->
+<section class="slide dark" aria-label="What this shows">
+  <h2 style="max-width:30ch">An AI agent can calibrate a cheap robot from its own experiments, then use it on real bacteria</h2>
+  <div class="cols c-55 mt-l" style="gap:72px">
+    <div>
+      <p><strong>What we showed.</strong> In simulation, agents from six developers worked out an unknown deck by experiment and handed in protocols that finish every step. On the real printer, an agent picked colonies from photos and three calibration pokes, and the cultures grew.</p>
+    </div>
+    <div>
+      <p><strong>What it does not show yet.</strong> One real run is not a success rate, and we have not checked that each tube holds exactly one strain. The simulator also simplifies the physics. Next we run the nozzle-camera agent end to end on the real picker, with a purity check the morning after.</p>
+    </div>
+  </div>
+  <p class="team mt-l">Code, sandbox and results: <a href="https://github.com/mrland99/broadbox-starter/tree/talha/nozzle-camera">github.com/mrland99/broadbox-starter</a>, branch talha/nozzle-camera</p>
+  <div class="foot"><span>E. Colinator: Max, Meril and Talha</span><span class="pos"></span></div>
+</section>
+
+</div></div>
+
+<div class="nav" aria-label="Slide navigation">
+  <button id="prev" aria-label="Previous slide">Previous</button>
+  <button id="next" aria-label="Next slide">Next</button>
+</div>
+
+<script>
+/* ---------- overnight scores (organizers' update, Dec 2, 10:38 AM); 100,000 mm = failed protocol ---------- */
+const RUNS = {
+  "Image only": [
+    ["Claude Opus 5.5, max effort", 969], ["GPT-6 Astra, max effort", 976], ["Claude Opus 5.5, low effort", 1115],
+    ["GPT-6 Astra, low effort", 987], ["gpt-oss-120b", 100000], ["DeepSeek V4.1 Flash", 1050], ["GLM-5.3, max effort", 1065],
+    ["Qwen4-Max, high effort", 1099], ["Claude Sonnet 5.5, max effort", 980], ["Claude Sonnet 5.5, low effort", 1362],
+    ["Gemini 4 Neon, low effort", 1029], ["Gemini 4 Neon, max effort", 967], ["Gemini 4 Carbon, low effort", 1039],
+    ["GPT-6.2 Sol, max effort", 970], ["GPT-6.2 Sol, low effort", 992], ["GPT-6.2 Astra, max effort", 970], ["GPT-6.2 Astra, low effort", 976]],
+  "Heights given": [
+    ["Claude Opus 5.5, max effort", 975], ["GPT-6 Astra, max effort", 969], ["Claude Opus 5.5, low effort", 1213],
+    ["GPT-6 Astra, low effort", 976], ["gpt-oss-120b", 100000], ["DeepSeek V4.1 Flash", 1021], ["GLM-5.3, max effort", 1124],
+    ["Qwen4-Max, high effort", 1141], ["Claude Sonnet 5.5, max effort", 976], ["Claude Sonnet 5.5, low effort", 1145],
+    ["Gemini 4 Neon, low effort", 997], ["Gemini 4 Neon, max effort", 971], ["Gemini 4 Carbon, low effort", 997],
+    ["GPT-6.2 Sol, max effort", 970], ["GPT-6.2 Astra, max effort", 969], ["GPT-6.2 Astra, low effort", 970]]
+};
+(function chart() {
+  const svg = document.getElementById("scores"), NS = "http://www.w3.org/2000/svg", tip = document.getElementById("tip");
+  const X0 = 150, X1 = 760, LO = 950, HI = 1400, FAILX = 850;
+  const x = v => X0 + (v - LO) / (HI - LO) * (X1 - X0);
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+  // axis and recessive grid
+  for (let v = 950; v <= 1400; v += 50) {
+    el("line", { x1: x(v), x2: x(v), y1: 30, y2: 400, stroke: "#e3e8e5", "stroke-width": 1 });
+    el("text", { x: x(v), y: 428, "text-anchor": "middle", "font-size": 19, fill: "#5b6760", class: "num" }, v.toLocaleString("en-US"));
+  }
+  el("text", { x: (X0 + X1) / 2, y: 462, "text-anchor": "middle", "font-size": 20, fill: "#18201c" }, "Nozzle travel of the handed-in protocol (mm), shorter is better");
+  el("line", { x1: FAILX, x2: FAILX, y1: 30, y2: 400, stroke: "#e3e8e5", "stroke-dasharray": "4 4" });
+  el("text", { x: FAILX, y: 428, "text-anchor": "middle", "font-size": 19, fill: "#5b6760" }, "failed");
+  const lanes = Object.keys(RUNS), laneY = [130, 310];
+  lanes.forEach((lane, li) => {
+    const y0 = laneY[li];
+    el("text", { x: 0, y: y0 + 6, "font-size": 23, "font-weight": 680, fill: "#18201c" }, lane);
+    el("text", { x: 0, y: y0 + 30, "font-size": 18, fill: "#5b6760" }, RUNS[lane].length + " runs");
+    // stack runs that share a distance (within 3 mm) so every dot stays visible
+    const sorted = [...RUNS[lane]].sort((a, b) => a[1] - b[1]); const placed = [];
+    sorted.forEach(([name, d]) => {
+      const cx = d >= 100000 ? FAILX : x(d);
+      const k = placed.filter(p => Math.abs(p - cx) < 14).length; placed.push(cx);
+      const cy = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 17;
+      const failed = d >= 100000;
+      const c = el("circle", { cx, cy, r: 8, fill: failed ? "#fff" : "var(--data)", stroke: failed ? "#5b6760" : "#fff",
+        "stroke-width": 2, tabindex: 0, role: "img",
+        "aria-label": `${lane}: ${name}, ${failed ? "failed" : d.toLocaleString("en-US") + " mm"}` });
+      const show = () => { tip.textContent = `${name}: ${failed ? "failed" : d.toLocaleString("en-US") + " mm"}`;
+        const r = svg.getBoundingClientRect(), s = r.width / 900, deckScale = window.__scale || 1;
+        tip.style.left = (cx * s / deckScale + 12) + "px"; tip.style.top = (cy * s / deckScale - 44) + "px"; tip.style.opacity = 1; };
+      c.addEventListener("mouseenter", show); c.addEventListener("focus", show);
+      c.addEventListener("mouseleave", () => tip.style.opacity = 0); c.addEventListener("blur", () => tip.style.opacity = 0);
+    });
+  });
+  // selective direct labels: best and longest working route overall
+  el("text", { x: x(967) - 4, y: 70, "font-size": 18, fill: "#18201c" }, "best: Gemini 4 Neon, 967 mm");
+  el("line", { x1: x(967), x2: x(967), y1: 76, y2: 112, stroke: "#5b6760", "stroke-width": 1 });
+  el("text", { x: x(1362), y: 90, "text-anchor": "middle", "font-size": 18, fill: "#18201c" }, "Claude Sonnet 5.5, low effort");
+  el("line", { x1: x(1362), x2: x(1362), y1: 96, y2: 120, stroke: "#5b6760", "stroke-width": 1 });
+})();
+
+/* ---------- slide navigation: keys, buttons, swipe, #hash ---------- */
+const slides = [...document.querySelectorAll(".slide")], deck = document.getElementById("deck");
+slides.forEach((s, i) => { const p = s.querySelector(".pos"); if (p) p.textContent = `${i + 1} / ${slides.length}`; });
+let cur = Math.min(Math.max(parseInt(location.hash.slice(1)) || 1, 1), slides.length) - 1;
+function show(i) {
+  cur = Math.min(Math.max(i, 0), slides.length - 1);
+  slides.forEach((s, j) => s.classList.toggle("on", j === cur));
+  history.replaceState(null, "", "#" + (cur + 1));
+}
+function fit() {
+  const s = Math.min(innerWidth / 1600, innerHeight / 900); window.__scale = s;
+  deck.style.transform = `scale(${s})`;
+}
+addEventListener("resize", fit); fit(); show(cur);
+addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " ", "ArrowDown"].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowLeft", "PageUp", "ArrowUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === "Home") show(0); else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === "f") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+});
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("prev").onclick = () => show(cur - 1);
+const nav = document.querySelector(".nav"); let navT;
+addEventListener("mousemove", () => { nav.classList.add("show"); clearTimeout(navT); navT = setTimeout(() => nav.classList.remove("show"), 1800); });
+let tx = null;
+addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+addEventListener("touchend", e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); tx = null; });
+</script>
+</body>
+</html>

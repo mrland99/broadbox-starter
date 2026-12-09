@@ -1,0 +1,7 @@
+Two working rules for this run. First, before you rely on a position or height that you read from a photo, confirm
+it with a touch: lower the pin straight down onto it once. Second, before you hand in, check every stop of your
+protocol against the stated rig errors: each pick should go deep enough below the agar contact you measured, and
+shallow enough, that it stays inside the pick window even if the printer, the pin and the agar tilt are all off by
+their stated amounts at once; each dip should go far enough below the liquid surface you measured to stay in the
+liquid under the same errors; and every sideways move should pass over rims and the rack by more than those errors.
+Write this check in your notebook, stop by stop, before you hand in.

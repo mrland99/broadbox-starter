@@ -1,0 +1,7 @@
+# Secrets: Slack webhook and bot token live only here or in the environment.
+.env
+# GIFs made from the app (the chosen one is copied to media/demo_run.gif).
+exports/
+# Scratch files from local testing (screenshots, a test lab folder, a browser profile).
+work/
+__pycache__/
